@@ -1,0 +1,5 @@
+# 改檔前的備份不進版控
+*.bak-*
+*.displayfix-*
+.env
+.env.*

@@ -1,0 +1,127 @@
+<?php
+// 新版台灣聖經網：共用頁首、左選單、手機版抽屜
+declare(strict_types=1);
+
+const TB_VERSION_LABEL = 'v4.0.0-preview.1';
+
+/** 左選單項目：[key, 文字, 網址(null=尚未做), 圖示] */
+function tb_nav_items(): array {
+    return [
+        ['dash',   '個人儀表板', 'dashboard.php', 'home'],
+        ['social', '社群動態牆', null, 'people'],
+        ['bible',  '聖經閱讀',   'index.php', 'book'],
+        ['devo',   '每日靈修',   null, 'open-book'],
+        ['wiki',   '知識庫',     null, 'bulb'],
+        ['give',   '奉獻',       null, 'heart'],
+        ['fav',    '我的收藏',   null, 'bookmark'],
+        ['set',    '帳號設定',   null, 'gear'],
+    ];
+}
+
+function tb_icon(string $name): string {
+    // 線條圖示（currentColor），純裝飾，旁邊一定有文字，所以 aria-hidden
+    $p = [
+        'home'      => '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+        'people'    => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3.2-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 1.8 5.5 5"/>',
+        'book'      => '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M11 7v5M8.5 9.5h5"/>',
+        'open-book' => '<path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z"/><path d="M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+        'bulb'      => '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/>',
+        'heart'     => '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',
+        'bookmark'  => '<path d="M6 3h12v18l-6-4-6 4z"/>',
+        'gear'      => '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/>',
+        'menu'      => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+        'close'     => '<path d="M6 6l12 12M18 6L6 18"/>',
+        'search'    => '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
+        'bell'      => '<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/>',
+    ];
+    return '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . ($p[$name] ?? '') . '</svg>';
+}
+
+/** 左選單本體；桌機側欄與手機抽屜共用同一份輸出 */
+function tb_nav(string $current, array $user): string {
+    ob_start(); ?>
+    <div class="Nav-profile">
+      <?php if ($user['logged']): ?>
+        <img class="Nav-avatar" src="<?= h($user['avatar']) ?>" alt="" width="72" height="72">
+        <p class="Nav-name"><?= h($user['name']) ?></p>
+        <p class="Nav-points"><?= tb_icon('book') ?><?= h(number_format($user['points'])) ?> 點</p>
+      <?php else: ?>
+        <p class="Nav-greet">平安，歡迎來到台灣聖經網</p>
+        <p class="Nav-sub">每日與神同行</p>
+        <a class="Btn Btn--outline" href="/web/login.jsp">登入／註冊</a>
+      <?php endif; ?>
+    </div>
+    <ul class="Nav-list">
+      <?php foreach (tb_nav_items() as [$key, $label, $href, $icon]): ?>
+        <li>
+          <?php if ($href === null): ?>
+            <span class="Nav-item is-soon"><?= tb_icon($icon) ?><?= h($label) ?><small>即將推出</small></span>
+          <?php else: ?>
+            <a class="Nav-item" href="<?= h($href) ?>"<?= $key === $current ? ' aria-current="page"' : '' ?>><?= tb_icon($icon) ?><?= h($label) ?></a>
+          <?php endif; ?>
+        </li>
+      <?php endforeach; ?>
+    </ul>
+    <div class="Nav-foot">
+      <p><a href="/web/about/privacy.jsp">隱私政策</a>｜<a href="/web/about/terms.jsp">服務條款</a></p>
+      <p>網站服務由 中華基督教網路發展協會 提供</p>
+      <p class="Nav-ver">新版預覽 <?= TB_VERSION_LABEL ?></p>
+    </div>
+    <?php return ob_get_clean();
+}
+
+function tb_page_start(string $title, string $current, array $user): void { ?>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title><?= h($title) ?>｜台灣聖經網（新版預覽）</title>
+<link rel="stylesheet" href="assets/app.css?v=3">
+<script src="assets/app.js?v=1" defer></script>
+</head>
+<body>
+<a class="Skip" href="#main">跳到主要內容</a>
+
+<dialog class="Drawer" id="drawer" aria-label="網站選單">
+  <div class="Drawer-scroller">
+    <nav class="Drawer-sheet Nav" aria-label="主選單">
+      <button type="button" class="IconBtn Drawer-close" id="drawer-close" aria-label="關閉選單" autofocus><?= tb_icon('close') ?></button>
+      <?= tb_nav($current, $user) ?>
+    </nav>
+  </div>
+</dialog>
+
+<div class="Shell">
+  <header class="Top">
+    <button type="button" class="IconBtn Top-menu" id="drawer-open" aria-label="選單" aria-expanded="false" aria-controls="drawer"><?= tb_icon('menu') ?></button>
+    <a class="Top-logo" href="index.php"><img src="/images/logo_small.jpg" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
+    <div class="Top-actions">
+      <?php if ($user['logged']): ?>
+        <a class="IconBtn" href="dashboard.php" aria-label="通知（示意）"><?= tb_icon('bell') ?></a>
+        <img class="Top-avatar" src="<?= h($user['avatar']) ?>" alt="<?= h($user['name']) ?>" width="36" height="36">
+      <?php else: ?>
+        <a class="Btn Btn--small" href="/web/login.jsp">登入</a>
+      <?php endif; ?>
+    </div>
+  </header>
+  <nav class="Side Nav" aria-label="主選單"><?= tb_nav($current, $user) ?></nav>
+  <main class="Main" id="main">
+<?php }
+
+function tb_page_end(): void { ?>
+  </main>
+</div>
+</body>
+</html>
+<?php }
+
+/** 第一版沒有接舊站登入：未登入首頁一律訪客；儀表板用示意會員 */
+function tb_guest(): array {
+    return ['logged' => false];
+}
+function tb_demo_user(): array {
+    return ['logged' => true, 'name' => '示意會員', 'points' => 1250,
+            'avatar' => 'assets/avatar-demo.svg'];
+}
