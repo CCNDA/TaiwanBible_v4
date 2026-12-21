@@ -63,7 +63,7 @@ function tb_nav(string $current, array $user): string {
       <?php endforeach; ?>
     </ul>
     <div class="Nav-foot">
-      <p><a href="/web/about/privacy.jsp">隱私政策</a>｜<a href="/web/about/terms.jsp">服務條款</a></p>
+      <p><a href="https://www.taiwanbible.com/web/about/privacy.jsp">隱私政策</a>｜<a href="https://www.taiwanbible.com/web/about/terms.jsp">服務條款</a></p>
       <p>網站服務由 中華基督教網路發展協會 提供</p>
       <p class="Nav-ver">新版預覽 <?= TB_VERSION_LABEL ?></p>
     </div>
@@ -96,7 +96,7 @@ function tb_page_start(string $title, string $current, array $user): void { ?>
 <div class="Shell">
   <header class="Top">
     <button type="button" class="IconBtn Top-menu" id="drawer-open" aria-label="選單" aria-expanded="false" aria-controls="drawer"><?= tb_icon('menu') ?></button>
-    <a class="Top-logo" href="index.php"><img src="/images/logo_small.jpg" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
+    <a class="Top-logo" href="index.php"><img src="assets/logo_small.jpg" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
     <div class="Top-actions">
       <?php if ($user['logged']): ?>
         <a class="IconBtn" href="dashboard.php" aria-label="通知（示意）"><?= tb_icon('bell') ?></a>
