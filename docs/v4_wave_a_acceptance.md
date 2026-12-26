@@ -73,11 +73,19 @@
 
 `bash tests/prod_acceptance.sh none`：`/chapter/JHN/3` 等不再是 v4 頁、`/assets/app.css` 不是 v4 的檔、舊網址不轉。（`--to pre` 的回滾用 `prod_acceptance.sh pre` 驗。）
 
-## 四、模擬結果（bruno-lab，2026-12-26 20:0x）
+## 四、模擬結果（bruno-lab，2026-12-26 20:11～20:13，第 5 輪 62 項全過）
 
 `tests/deploy_sim/run_sim.sh`：用**同一支**部署腳本、`--env-file` 指到模擬環境（`/opt/tbv4sim`、127.0.0.1:8094、獨立 php-fpm master、site 檔照 vm05 結構：server 層 regex location 在 server_name 前、靜態檔 regex＋`try_files @tomcat`、`location /` 在最後），跑完自動拆除。不碰 8093、tb-v4、tb-v4-next、系統 php8.5-fpm。
 
-涵蓋：code／fpm／nginx-pre／nginx-live 各跑兩次（第二次無變更、受管檔案指紋不變）；第一段 53 組舊網址全部等同舊站直連；第二段完整整合測試 2,278 項（legacy_cases＋sample_cases，`NO_V4=1`）；本清單腳本 pre／live／none 三段；**真的讓 nginx -t 失敗**（proxy_pass 多一個參數）→ 自動還原、受管檔案回到改前、線上仍是第二段；換版 A→B→previous→B；release 內容被改會被擋；回滾 `--to pre`、`--to none` 各兩次，site 檔與部署前**逐位元組相同**、snippets 與 pool 全清、socket 消失；回滾後可從乾淨狀態重新部署。
+涵蓋：code／fpm／nginx-pre／nginx-live 各跑兩次（第二次無變更、受管檔案指紋不變）；第一段 53 組舊網址全部等同舊站直連；第二段完整整合測試 2,278 項（legacy_cases＋sample_cases，`NO_V4=1`）；本清單腳本 pre／live／none 三段；**真的讓 nginx -t 失敗**（proxy_pass 多一個參數）→ 自動還原、受管檔案回到改前、線上仍是第二段；換版 A→B→previous→B；release 內容被改會被擋；回滾 `--to pre`、`--to none` 各兩次，site 檔與部署前**逐位元組相同**、snippets 與 pool 全清、socket 消失；回滾後可從乾淨狀態重新部署。紀錄：`~/agent-work/hostops/tbv4_deploy_sim_20261226.txt`（本機）。
+
+數字：模擬總項 62／62；第一段舊網址＋固定項目 78／78；第二段整合測試 2,278／2,278；驗收腳本 pre 36／36、live 45／45、none 5／5。
+
+模擬抓到並已修的兩個問題：
+- 換回舊版（草稿還寫舊 socket 路徑）時 nginx -t 照樣通過、上線後才 502 → render 同時認新舊寫法，並加「每個 fastcgi_pass 都要指到 v4 pool」的檢查。
+- nginx reload 是非同步的，reload 後立刻驗會打到舊 worker → 腳本 reload 後等 2 秒。
+
+⚠️ 測試副作用：交回舊站（Tomcat）的請求會讓測試站舊 JSP 漏 DB 連線（wait_timeout 8 小時）。第 4 輪部署失敗後整合測試把請求全丟給舊站，把測試站 MariaDB 151 條連線吃滿、8093 回 503；已手動 KILL 閒置的 tblab 連線恢復，並讓模擬在關鍵步驟失敗時立即中止。正式站同一批舊 JSP 也會漏，但 v4 不增加交回舊站的量（本來就打舊站的請求才會交回）。
 
 ⚠️ 沒有模擬到的：
 - **PHP 8.3**：bruno-lab 只有 8.5（`php-fpm8.5`），既有 docker 映像也都沒有 PHP；依規定不裝套件。以靜態檢查代替：程式只用到 8.1 以前的語法（`never`、`str_starts_with`／`str_contains`），grep 不到 8.4／8.5 才有的函式與語法（`array_find`／`array_any`／`mb_trim`／property hooks／`private(set)`／`|>`／`#[\NoDiscard]`／`clone with`／`new X()->`）。vm05 若有 `php8.3` CLI，`code` 步驟會自動 `php -l` 全部檔案，失敗不切換。
