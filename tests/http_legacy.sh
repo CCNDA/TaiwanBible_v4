@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # 整合測試：真的打 nginx（bruno-lab 127.0.0.1:8093）。
 #   bash tests/http_legacy.sh [v4 分流網址] [舊站直連網址] [案例檔...]
-#   案例檔預設 tests/legacy_cases.tsv；擴充抽樣：tests/sample_cases.tsv（tools/gen_sample_cases.php 產生）
+#   NO_V4=1：不測 /v4/ 預覽（正式主機版）。案例檔預設 tests/legacy_cases.tsv；擴充抽樣：tests/sample_cases.tsv（tools/gen_sample_cases.php 產生）
 # 案例的 expect：
 #   301 <新網址>  狀態 301、Location 完全相同，跟過去（去掉 #錨點）要 200
 #   old           狀態碼要和「同一個請求直接打舊站」相同，而且不是轉到新目錄
@@ -79,6 +79,7 @@ for t in "200 /chapter/" "301>/chapter/JHN/3 /chapter/jhn/3" "301>/chapter/JHN/3
          "200 /verse/JHN/3/16/en" "200 /assets/app.css" "200 /assets/logo_small.jpg" "404 /assets/nope.php" "200 /v4/assets/app.css" "200 /v4/index.php" \
          "404 /v4/pages/chapter.php" "404 /v4/inc/routes.php" "405POST /chapter/JHN/3"; do
   want=${t%% *}; path=${t#* }
+  [ -n "${NO_V4:-}" ] && [[ $path == /v4/* ]] && continue   # NO_V4=1：正式主機版（vm05 模擬）不開 /v4/ 預覽
   if [ "$want" = 405POST ]; then want=405; c=$(curl -s -o /dev/null -w '%{http_code}' -X POST --data x=1 "$BASE$path"); loc=""
   else IFS=$'\t' read -r c loc < <(req GET "$BASE$path"); fi
   if [[ $want == 301\>* ]]; then [ "$c" = 301 ] && [ "$loc" = "${want#301>}" ] && ok=1 || ok=0
@@ -88,9 +89,11 @@ for t in "200 /chapter/" "301>/chapter/JHN/3 /chapter/jhn/3" "301>/chapter/JHN/3
 done
 
 # /v4/ 預覽頁行為不變：資源仍是相對路徑 assets/、永遠 noindex、沒有 GA4、沒有 canonical
+if [ -z "${NO_V4:-}" ]; then
 curl -s "$BASE/v4/index.php" -o "$TMPB"
 if grep -q 'href="assets/app.css' "$TMPB" && grep -q 'noindex' "$TMPB" && ! grep -q 'gtag(\|rel="canonical"\|href="/assets/' "$TMPB"; then r=PASS; pass=$((pass+1)); else r=FAIL; fail=$((fail+1)); fi
 echo "$r FIX  /v4/index.php 預覽頁維持原行為（相對 assets/、noindex、無 GA4、無 canonical）"
+fi
 
 echo; echo "合計 $((pass+fail)) 項：通過 $pass、失敗 $fail"
 [ $fail = 0 ]

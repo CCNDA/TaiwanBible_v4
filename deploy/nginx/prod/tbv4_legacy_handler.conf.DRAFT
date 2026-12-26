@@ -7,3 +7,4 @@ fastcgi_param SCRIPT_NAME /legacy.php;
 fastcgi_param TB_ENV prod;
 fastcgi_pass unix:/run/php/php8.3-fpm.sock;
 fastcgi_read_timeout 10s;
+fastcgi_hide_header X-Powered-By;
