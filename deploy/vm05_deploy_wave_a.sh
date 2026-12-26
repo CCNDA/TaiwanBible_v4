@@ -124,7 +124,7 @@ TMPD=$(mktemp -d); trap 'rm -rf "$TMPD"' EXIT
 
 render() { # render <草稿檔> → stdout：把正式站寫死的路徑換成本環境的值
   sed -e "s#/var/www/tb-v4/current#$CUR#g" \
-      -e "s#unix:/run/php/php8\.3-fpm\.sock#unix:$FPM_SOCK#g" \
+      -e "s#unix:/run/php/php8\.3-fpm-tbv4\.sock#unix:$FPM_SOCK#g" \
       -e "s#fastcgi_param TB_ENV prod;#fastcgi_param TB_ENV $TB_ENV_VALUE;#g" \
       -e "s#include snippets/tbv4_front\.conf;#include $F_FRONT;#g" \
       -e "s#include snippets/tbv4_legacy_handler\.conf;#include $F_HANDLER;#g" \

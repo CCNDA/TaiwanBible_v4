@@ -149,12 +149,16 @@ awk -F'\t' 'BEGIN{OFS="\t"} /^#|^method/ {print; next} $3 ~ /^301 / {$3="old"} {
 QUIET=1 NO_V4=1 bash "$REPO/tests/http_legacy.sh" $BASE $OLD $SIM/run/pre_cases.tsv > $SIM/run/http_pre.txt 2>&1
 # 第一段的固定項目照樣要過；53 組舊網址全部應等同舊站
 chk "第一段：53 組舊網址全等同舊站＋新目錄固定項目（http_legacy.sh 全過）" grep -q '失敗 0$' $SIM/run/http_pre.txt; tail -1 $SIM/run/http_pre.txt
+bash "$REPO/tests/prod_acceptance.sh" pre $BASE --host taiwanbible.com > $SIM/run/acc_pre.txt 2>&1
+chk "上線驗收清單（第一段，正式模式 Host）全過" grep -q '失敗 0$' $SIM/run/acc_pre.txt; tail -1 $SIM/run/acc_pre.txt; grep '^FAIL' $SIM/run/acc_pre.txt
 # ── 4. nginx 第二段 ────────────────────────────────────────────
 step $DEPLOY nginx-live; chk "nginx-live 成功" [ $? = 0 ]; sleep 1
 S1=$(snap); step $DEPLOY nginx-live; chk "nginx-live 第二次：無變更" ran_quiet $L; chk "nginx-live 第二次：指紋不變" [ "$S1" = "$(snap)" ]
 QUIET=1 NO_V4=1 bash "$REPO/tests/http_legacy.sh" $BASE $OLD "$REPO/tests/legacy_cases.tsv" "$REPO/tests/sample_cases.tsv" > $SIM/run/http_live.txt 2>&1
 chk "第二段：完整整合測試（legacy_cases＋sample_cases）全過" grep -q '失敗 0$' $SIM/run/http_live.txt; tail -1 $SIM/run/http_live.txt
 grep '^FAIL' $SIM/run/http_live.txt | head -5
+bash "$REPO/tests/prod_acceptance.sh" live $BASE --host taiwanbible.com > $SIM/run/acc_live.txt 2>&1
+chk "上線驗收清單（第二段）全過" grep -q '失敗 0$' $SIM/run/acc_live.txt; tail -1 $SIM/run/acc_live.txt; grep '^FAIL' $SIM/run/acc_live.txt
 # ── 5. nginx -t 失敗自動還原（真的讓 nginx -t 失敗：proxy_pass 多一個參數）──────
 cp $SIM/env.sh $SIM/env_bad.sh; echo 'OLD_UPSTREAM="http://127.0.0.1:8080 bogus"' >> $SIM/env_bad.sh
 S1=$(snap)
@@ -184,10 +188,13 @@ chk "snippets 全刪" [ -z "$(ls $SIM/snippets)" ]
 chk "pool 已刪、socket 消失" bash -c "[ ! -e $SIM/fpm/pool.d/tbv4sim.conf ] && sleep 2 && [ ! -S $SIM/run/tbv4sim.sock ]"
 chk "nginx -T 沒有 tbv4sim_" bash -c "! nginx -T 2>/dev/null | grep -q tbv4sim_"
 chk "/chapter/JHN/3 回到舊站行為" [ "$(code_of "$BASE/chapter/JHN/3")" != 200 ]
+bash "$REPO/tests/prod_acceptance.sh" none $BASE --host taiwanbible.com > $SIM/run/acc_none.txt 2>&1
+chk "上線驗收清單（回滾後）全過" grep -q '失敗 0$' $SIM/run/acc_none.txt; tail -1 $SIM/run/acc_none.txt; grep '^FAIL' $SIM/run/acc_none.txt
 chk "舊站經 8094 仍可達" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
 # ── 8. 回滾後再部署（證明可從乾淨狀態重來）＋最後拆除 ────────────────
 for a in fpm nginx-pre nginx-live; do step $DEPLOY $a; done
 chk "回滾後重新部署第二段：readChapter 301" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 301 ]
+mkdir -p /opt/tbv4sim-logs; cp $SIM/run/acc_*.txt $SIM/run/http_*.txt /opt/tbv4sim-logs/ 2>/dev/null
 ls -1 $SIM/backups | grep -v '^\.' | head -40 > /opt/tbv4sim-backups-list.txt
 echo; echo "部署腳本模擬：通過 $pass、失敗 $fail"
 teardown
