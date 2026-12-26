@@ -124,7 +124,7 @@ TMPD=$(mktemp -d); trap 'rm -rf "$TMPD"' EXIT
 
 render() { # render <草稿檔> → stdout：把正式站寫死的路徑換成本環境的值
   sed -e "s#/var/www/tb-v4/current#$CUR#g" \
-      -e "s#unix:/run/php/php8\.3-fpm-tbv4\.sock#unix:$FPM_SOCK#g" \
+      -e "s#unix:/run/php/php8\.3-fpm\(-tbv4\)\{0,1\}\.sock#unix:$FPM_SOCK#g" \
       -e "s#fastcgi_param TB_ENV prod;#fastcgi_param TB_ENV $TB_ENV_VALUE;#g" \
       -e "s#include snippets/tbv4_front\.conf;#include $F_FRONT;#g" \
       -e "s#include snippets/tbv4_legacy_handler\.conf;#include $F_HANDLER;#g" \
@@ -223,6 +223,8 @@ build_nginx_files() { # build_nginx_files pre|live → $TMPD/{front,handler,lega
   # 換完不可殘留正式站寫死、但本環境不同的值
   if [ "$CUR" != /var/www/tb-v4/current ] && grep -q '/var/www/tb-v4/current' "$TMPD"/front "$TMPD"/wave; then die "render 沒換乾淨（/var/www/tb-v4/current）"; fi
   grep -q 'include snippets/tbv4_' "$TMPD/wave" && die "render 沒換乾淨（相對 snippets include）"
+  # 每個 fastcgi_pass 都要指到本環境的 pool socket（nginx -t 不檢查 socket 在不在，指錯只會在上線後 502）
+  if grep -h 'fastcgi_pass' "$TMPD"/front "$TMPD"/handler 2>/dev/null | grep -v "fastcgi_pass unix:$FPM_SOCK;" | grep -q .; then die "render 後有 fastcgi_pass 不是 unix:$FPM_SOCK"; fi
   return 0
 }
 
