@@ -56,3 +56,4 @@ GET	/web/bible/dailyverse.jsp?tool=1	old	嵌入工具版
 GET	/web/bibleenglish/englishVerse.jsp?ID=26137	old	英文單節 hold（ESV 未定）
 GET	/web/bibleenglish/dailyVerseEng.jsp?ID=26137	old	英文每日 hold
 GET	/web/bible/tbv4_no_such_page.jsp?Book=43&Chapter=3	old	沒有規則的舊路徑（舊站 404）
+GET	/web/bible/dailyverse.jsp?date=19991231	old	年份不在 v4 每日經文範圍（2000～2099）→留舊站

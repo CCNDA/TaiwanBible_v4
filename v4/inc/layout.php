@@ -1,16 +1,44 @@
 <?php
 // 新版台灣聖經網：共用頁首、左選單、手機版抽屜
+// 兩種模式：
+//   /v4/*.php（beta 預覽頁）：行為不變——永遠 noindex、沒有 GA4、資源走相對路徑 assets/、選單是 Figma 預覽版
+//   新目錄頁（front.php 先 define('TB_FRONT', true)）：正式版——noindex／GA4 依環境（inc/config.php）、canonical、
+//     資源走 /assets/（網址不含 v4）、選單是 A 波內容＋連回舊站
 declare(strict_types=1);
+require_once __DIR__ . '/config.php';
 
 const TB_VERSION_LABEL = 'v4.0.0-preview.1';
+/** 新目錄頁頁尾顯示的版本（A 波） */
+const TB_FRONT_VERSION_LABEL = 'v4.0.0-a.2';
 
-/** 舊頁（/v4/*.php）用相對路徑＝''；新目錄頁（front.php）先 define('TB_BASE', '/v4/') 讓連結與資源不跟著路徑層數走 */
+function tb_is_front(): bool {
+    return defined('TB_FRONT') && TB_FRONT === true;
+}
+
+/** 舊頁（/v4/*.php）用相對路徑＝''；舊寫法 define('TB_BASE', '/v4/') 仍支援 */
 function tb_base(): string {
     return defined('TB_BASE') ? TB_BASE : '';
 }
 
-/** 左選單項目：[key, 文字, 網址(null=尚未做), 圖示] */
+/** 靜態資源網址：新目錄頁走 /assets/，/v4/ 頁沿用原本的相對路徑 */
+function tb_asset(string $file): string {
+    return (tb_is_front() ? '/assets/' : tb_base() . 'assets/') . $file;
+}
+
+/** 左選單項目：[key, 文字, 網址(null=尚未做), 圖示]；/v4/ 頁的網址是相對路徑，新目錄頁是站內絕對路徑 */
 function tb_nav_items(): array {
+    if (tb_is_front()) {
+        // A 波：v4 已有的兩組在前；其餘照計畫「連回舊站」，各波上線後再換成新目錄
+        return [
+            ['bible',  '聖經閱讀', '/chapter/', 'book'],
+            ['daily',  '每日經文', '/daily/', 'open-book'],
+            ['lyrics', '詩歌',     '/web/lyrics/index.jsp', 'heart'],
+            ['wiki',   '聖經百科', '/web/wiki/first.jsp', 'bulb'],
+            ['blog',   '部落格',   '/web/main/blog.jsp', 'people'],
+            ['news',   '新聞',     '/web/news/first.jsp', 'bookmark'],
+            ['member', '會員功能', '/web/first.jsp', 'gear'],
+        ];
+    }
     return [
         ['dash',   '個人儀表板', 'dashboard.php', 'home'],
         ['social', '社群動態牆', null, 'people'],
@@ -62,7 +90,7 @@ function tb_nav(string $current, array $user): string {
           <?php if ($href === null): ?>
             <span class="Nav-item is-soon"><?= tb_icon($icon) ?><?= h($label) ?><small>即將推出</small></span>
           <?php else: ?>
-            <a class="Nav-item" href="<?= h(tb_base() . $href) ?>"<?= $key === $current ? ' aria-current="page"' : '' ?>><?= tb_icon($icon) ?><?= h($label) ?></a>
+            <a class="Nav-item" href="<?= h(tb_is_front() ? $href : tb_base() . $href) ?>"<?= $key === $current ? ' aria-current="page"' : '' ?>><?= tb_icon($icon) ?><?= h($label) ?></a>
           <?php endif; ?>
         </li>
       <?php endforeach; ?>
@@ -70,21 +98,50 @@ function tb_nav(string $current, array $user): string {
     <div class="Nav-foot">
       <p><a href="https://www.taiwanbible.com/web/about/privacy.jsp">隱私政策</a>｜<a href="https://www.taiwanbible.com/web/about/terms.jsp">服務條款</a></p>
       <p>網站服務由 中華基督教網路發展協會 提供</p>
-      <p class="Nav-ver">新版預覽 <?= TB_VERSION_LABEL ?></p>
+      <p class="Nav-ver"><?= tb_is_front() ? '網站版本 ' . TB_FRONT_VERSION_LABEL : '新版預覽 ' . TB_VERSION_LABEL ?></p>
     </div>
     <?php return ob_get_clean();
 }
 
-function tb_page_start(string $title, string $current, array $user): void { ?>
+/**
+ * <head> 裡依環境而定的部分（抽出來方便單元測試）。
+ * $meta：canonical＝站內路徑（例 /verse/JHN/3/16）、description、noindex＝true 表示這頁本身不收錄（例 404）
+ */
+function tb_head_meta(array $meta, ?array $server = null): string {
+    $out = '';
+    if (!tb_is_front()) {
+        return '<meta name="robots" content="noindex">' . "\n";   // /v4/ 預覽頁：永遠 noindex，沒有 GA4、沒有 canonical（原行為）
+    }
+    $prod = tb_is_prod($server);
+    if (!$prod || !empty($meta['noindex'])) {
+        $out .= '<meta name="robots" content="noindex">' . "\n";
+    }
+    if (!empty($meta['description'])) {
+        $out .= '<meta name="description" content="' . h($meta['description']) . '">' . "\n";
+    }
+    if (!empty($meta['canonical']) && empty($meta['noindex'])) {
+        $out .= '<link rel="canonical" href="' . h(tb_canonical_url($meta['canonical'])) . '">' . "\n";
+    }
+    if ($prod) {
+        $id = TB_GA4_ID;
+        $out .= '<script async src="https://www.googletagmanager.com/gtag/js?id=' . $id . '"></script>' . "\n"
+              . "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','" . $id . "');</script>\n";
+    }
+    return $out;
+}
+
+function tb_page_start(string $title, string $current, array $user, array $meta = []): void {
+    $suffix = tb_is_front() ? '｜台灣聖經網' : '｜台灣聖經網（新版預覽）';
+    $home = tb_is_front() ? '/chapter/' : tb_base() . 'index.php'; ?>
 <!DOCTYPE html>
 <html lang="zh-Hant-TW">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title><?= h($title) ?>｜台灣聖經網（新版預覽）</title>
-<link rel="stylesheet" href="<?= h(tb_base()) ?>assets/app.css?v=3">
-<script src="<?= h(tb_base()) ?>assets/app.js?v=1" defer></script>
+<?= tb_head_meta($meta) ?>
+<title><?= h($title) ?><?= h($suffix) ?></title>
+<link rel="stylesheet" href="<?= h(tb_asset('app.css')) ?>?v=4">
+<script src="<?= h(tb_asset('app.js')) ?>?v=2" defer></script>
 </head>
 <body>
 <a class="Skip" href="#main">跳到主要內容</a>
@@ -101,7 +158,7 @@ function tb_page_start(string $title, string $current, array $user): void { ?>
 <div class="Shell">
   <header class="Top">
     <button type="button" class="IconBtn Top-menu" id="drawer-open" aria-label="選單" aria-expanded="false" aria-controls="drawer"><?= tb_icon('menu') ?></button>
-    <a class="Top-logo" href="<?= h(tb_base()) ?>index.php"><img src="<?= h(tb_base()) ?>assets/logo_small.jpg" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
+    <a class="Top-logo" href="<?= h($home) ?>"><img src="<?= h(tb_asset('logo_small.jpg')) ?>" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
     <div class="Top-actions">
       <?php if ($user['logged']): ?>
         <a class="IconBtn" href="<?= h(tb_base()) ?>dashboard.php" aria-label="通知（示意）"><?= tb_icon('bell') ?></a>

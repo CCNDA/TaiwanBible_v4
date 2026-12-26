@@ -24,23 +24,35 @@ foreach (file($root . '/tests/legacy_cases.tsv', FILE_IGNORE_NEW_LINES) as $line
     $ok = $got === $expect;
     if ($ok && $d['action'] === 'redirect') {
         $p = (string)parse_url('http://x' . $d['location'], PHP_URL_PATH);
-        if (tb_route_parse($p) === null) { $ok = false; $got .= '（目標解析不了）'; }
+        $rp = tb_route_parse($p);
+        if ($rp === null || !isset($rp['page'])) { $ok = false; $got .= '（目標不是正規網址）'; }
     }
     $ok ? $pass++ : $fail++;
     printf("%s %-4s %-75s → %s%s\n", $ok ? 'PASS' : 'FAIL', $method, $uri, $got, $ok ? '' : "（預期 {$expect}）");
 }
 
-// 路由的反向檢查：正規網址可解析、非正規的回 null
+// 路由：正規網址→頁面；其他寫法→301 到正規網址；不合法→404（null）
 $routeCases = [
-    ['/chapter/JHN/3', true], ['/chapter/JHN/21', true], ['/chapter/JHN/22', false], ['/chapter/jhn/3', false],
-    ['/chapter/JHN/03', false], ['/verse/JHN/3/16', true], ['/verse/XXX/1/1', false], ['/daily/', true],
-    ['/daily/2026-12-26', true], ['/daily/2025-02-29', false], ['/daily', false], ['/v4/read.php', false],
+    ['/chapter/', 'chapter_index'],
+    ['/chapter/JHN/3', 'chapter'], ['/chapter/JHN/21', 'chapter'], ['/chapter/JHN/22', null], ['/chapter/JHN/0', null],
+    ['/chapter/jhn/3', '>/chapter/JHN/3'], ['/chapter/43/3', '>/chapter/JHN/3'], ['/chapter/043/3', null],
+    ['/chapter/JHN/03', '>/chapter/JHN/3'], ['/chapter/JHN/3/', '>/chapter/JHN/3'], ['/chapter/67/1', null],
+    ['/chapter/PSM/150', 'chapter'], ['/chapter/PSM/151', null], ['/chapter/OBA/1', 'chapter'], ['/chapter/OBA/2', null],
+    ['/chapter/XXX/1', null], ['/chapter/JHN', null], ['/chapter/JHN/3/4', null],
+    ['/verse/JHN/3/16', 'verse'], ['/verse/JHN/3/16/en', 'verse_en'], ['/verse/jhn/3/16', '>/verse/JHN/3/16'],
+    ['/verse/43/3/16/en', '>/verse/JHN/3/16/en'], ['/verse/JHN/3/016', '>/verse/JHN/3/16'], ['/verse/JHN/3/16/', '>/verse/JHN/3/16'],
+    ['/verse/XXX/1/1', null], ['/verse/JHN/22/1', null], ['/verse/JHN/3/0', null], ['/verse/JHN/3/16/fr', null],
+    ['/daily/', 'daily'], ['/daily/2026-12-26', 'daily'], ['/daily/2026-12-26/', '>/daily/2026-12-26'],
+    ['/daily/2024-02-29', 'daily'], ['/daily/2025-02-29', null], ['/daily/1999-12-31', null], ['/daily/2100-01-01', null],
+    ['/daily', null], ['/v4/read.php', null], ['/assets/app.css', null],
 ];
 foreach ($routeCases as [$p, $want]) {
     $n++;
-    $ok = (tb_route_parse($p) !== null) === $want;
+    $r = tb_route_parse($p);
+    $got = $r === null ? null : (isset($r['redirect']) ? '>' . $r['redirect'] : $r['page']);
+    $ok = $got === $want;
     $ok ? $pass++ : $fail++;
-    printf("%s ROUTE %-30s → %s\n", $ok ? 'PASS' : 'FAIL', $p, $want ? '可解析' : '404');
+    printf("%s ROUTE %-30s → %s%s\n", $ok ? 'PASS' : 'FAIL', $p, $got ?? '404', $ok ? '' : '（預期 ' . ($want ?? '404') . '）');
 }
 
 passthru(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg($root . '/tools/gen_redirects.php') . ' --check', $rc);

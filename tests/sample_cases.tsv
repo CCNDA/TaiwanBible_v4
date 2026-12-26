@@ -1,0 +1,2202 @@
+# 自動產生：tools/gen_sample_cases.php（種子 20261226，每種 200 筆）。不要手改；資料庫變了就重產。
+method	uri	expect	note
+GET	/bible/readChapter.jsp?Book=33&Chapter=6&Version=CCB	301 /chapter/MIC/6?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=18&Chapter=22&Version=CNLT	301 /chapter/JOB/22?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=MIC&Chapter=3&Version=UNV	301 /chapter/MIC/3	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=JER&Chapter=10&Version=CNLT	301 /chapter/JER/10?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=MAT&Chapter=7	301 /chapter/MAT/7	sample readChapter
+GET	/bible/readChapter.jsp?Book=16&Chapter=7&Version=CNLT	301 /chapter/NEH/7?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=46&Chapter=3&Version=NCV	301 /chapter/1CO/3?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=16&Chapter=3&Version=CNLT	301 /chapter/NEH/3?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=JHN&Chapter=16&Version=CNLT	301 /chapter/JHN/16?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=HOS&Chapter=13&Version=UNV	301 /chapter/HOS/13	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=42&Chapter=4&Version=CNLT	301 /chapter/LUK/4?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=40&Chapter=15&Version=CCB	301 /chapter/MAT/15?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=53&Chapter=2&Version=UNV	301 /chapter/2TS/2	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=GEN&Chapter=9&Version=UNV	301 /chapter/GEN/9	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=19&Chapter=36&Version=CNLT	301 /chapter/PSM/36?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=EXO&Chapter=21&Version=NCV	301 /chapter/EXO/21?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=1TS&Chapter=3&Version=NCV	301 /chapter/1TS/3?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=48&Chapter=6&Version=NCV	301 /chapter/GAL/6?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=1&Chapter=22&Version=NCV	301 /chapter/GEN/22?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=PRO&Chapter=21&Version=NCV	301 /chapter/PRO/21?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=ACT&Chapter=24&Version=UNV	301 /chapter/ACT/24	sample readChapter
+GET	/bible/readChapter.jsp?Book=19&Chapter=75&Version=CCB	301 /chapter/PSM/75?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=66&Chapter=13&Version=CNLT	301 /chapter/REV/13?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=46&Chapter=3&Version=UNV	301 /chapter/1CO/3	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=MAL&Chapter=3&Version=NCV	301 /chapter/MAL/3?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=MIC&Chapter=5	301 /chapter/MIC/5	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=TIT&Chapter=2&Version=CNLT	301 /chapter/TIT/2?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=28&Chapter=9&Version=CNLT	301 /chapter/HOS/9?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=66&Chapter=14&Version=NCV	301 /chapter/REV/14?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=1TI&Chapter=1&Version=CCB	301 /chapter/1TI/1?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=EST&Chapter=6&Version=CNLT	301 /chapter/EST/6?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=58&Chapter=5&Version=UNV	301 /chapter/HEB/5	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=50&Chapter=3&Version=CCB	301 /chapter/PHL/3?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=LEV&Chapter=16&Version=CCB	301 /chapter/LEV/16?v=CCB	sample readChapter
+GET	/bible/readChapter.jsp?Book=40&Chapter=18&Version=NCV	301 /chapter/MAT/18?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=50&Chapter=4&Version=NCV	301 /chapter/PHL/4?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=JER&Chapter=28&Version=UNV	301 /chapter/JER/28	sample readChapter
+GET	/bible/readChapter.jsp?Book=46&Chapter=16&Version=CCB	301 /chapter/1CO/16?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=EPH&Chapter=1	301 /chapter/EPH/1	sample readChapter
+GET	/bible/readChapter.jsp?Book=49&Chapter=3&Version=CNLT	301 /chapter/EPH/3?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=MAL&Chapter=1&Version=UNV	301 /chapter/MAL/1	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=LUK&Chapter=22&Version=CCB	301 /chapter/LUK/22?v=CCB	sample readChapter
+GET	/bible/readChapter.jsp?Book=33&Chapter=4&Version=NCV	301 /chapter/MIC/4?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=PHL&Chapter=2&Version=CNLT	301 /chapter/PHL/2?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=5&Chapter=6	301 /chapter/DEU/6	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=RUT&Chapter=3&Version=CCB	301 /chapter/RUT/3?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=JER&Chapter=35&Version=CNLT	301 /chapter/JER/35?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=37&Chapter=2&Version=CCB	301 /chapter/HAG/2?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=49&Chapter=3&Version=CNLT	301 /chapter/EPH/3?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=55&Chapter=3&Version=CCB	301 /chapter/2TI/3?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=60&Chapter=1&Version=NCV	301 /chapter/1PE/1?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=15&Chapter=5	301 /chapter/EZR/5	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=1TI&Chapter=4	301 /chapter/1TI/4	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=13&Chapter=14&Version=NCV	301 /chapter/1CH/14?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=3JN&Chapter=1&Version=CNLT	301 /chapter/3JN/1?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=24&Chapter=23&Version=UNV	301 /chapter/JER/23	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=44&Chapter=13&Version=CNLT	301 /chapter/ACT/13?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=2PE&Chapter=1	301 /chapter/2PE/1	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=28&Chapter=6&Version=CNLT	301 /chapter/HOS/6?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=40&Chapter=21&Version=UNV	301 /chapter/MAT/21	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=JUG&Chapter=17&Version=CNLT	301 /chapter/JUG/17?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=1&Chapter=25&Version=UNV	301 /chapter/GEN/25	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=63&Chapter=1	301 /chapter/2JN/1	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=RUT&Chapter=1&Version=CCB	301 /chapter/RUT/1?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=JUG&Chapter=9&Version=UNV	301 /chapter/JUG/9	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=2SA&Chapter=21&Version=UNV	301 /chapter/2SA/21	sample readChapter
+GET	/bible/readChapter.jsp?Book=ROM&Chapter=1&Version=CCB	301 /chapter/ROM/1?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=59&Chapter=5&Version=NCV	301 /chapter/JAS/5?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=ROM&Chapter=16&Version=CNLT	301 /chapter/ROM/16?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=58&Chapter=4	301 /chapter/HEB/4	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=2CO&Chapter=1&Version=CCB	301 /chapter/2CO/1?v=CCB	sample readChapter
+GET	/bible/readChapter.jsp?Book=MAT&Chapter=28&Version=UNV	301 /chapter/MAT/28	sample readChapter
+GET	/bible/readChapter.jsp?Book=REV&Chapter=17&Version=UNV	301 /chapter/REV/17	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=EXO&Chapter=22	301 /chapter/EXO/22	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=2PE&Chapter=1&Version=UNV	301 /chapter/2PE/1	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=6&Chapter=23&Version=UNV	301 /chapter/JOS/23	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=PRO&Chapter=21&Version=CCB	301 /chapter/PRO/21?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=61&Chapter=3&Version=NCV	301 /chapter/2PE/3?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=54&Chapter=4	301 /chapter/1TI/4	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=25&Chapter=5&Version=NCV	301 /chapter/LAM/5?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=JUD&Chapter=1&Version=NCV	301 /chapter/JUD/1?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=1CO&Chapter=13&Version=CCB	301 /chapter/1CO/13?v=CCB	sample readChapter
+GET	/bible/readChapter.jsp?Book=ECC&Chapter=4&Version=UNV	301 /chapter/ECC/4	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=PRO&Chapter=22&Version=CCB	301 /chapter/PRO/22?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=OBA&Chapter=1&Version=NCV	301 /chapter/OBA/1?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=MAK&Chapter=12&Version=CCB	301 /chapter/MAK/12?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=2KI&Chapter=22&Version=CNLT	301 /chapter/2KI/22?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=REV&Chapter=10&Version=NCV	301 /chapter/REV/10?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=7&Chapter=13&Version=NCV	301 /chapter/JUG/13?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=GEN&Chapter=6&Version=NCV	301 /chapter/GEN/6?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=TIT&Chapter=2&Version=NCV	301 /chapter/TIT/2?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=23&Chapter=57&Version=CNLT	301 /chapter/ISA/57?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=50&Chapter=3&Version=CCB	301 /chapter/PHL/3?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=47&Chapter=11&Version=CNLT	301 /chapter/2CO/11?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=15&Chapter=4&Version=UNV	301 /chapter/EZR/4	sample readChapter
+GET	/bible/readChapter.jsp?Book=10&Chapter=23&Version=CNLT	301 /chapter/2SA/23?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=3JN&Chapter=1	301 /chapter/3JN/1	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=60&Chapter=5	301 /chapter/1PE/5	sample readChapter
+GET	/bible/readChapter.jsp?Book=LUK&Chapter=21&Version=CCB	301 /chapter/LUK/21?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=EST&Chapter=6	301 /chapter/EST/6	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=JER&Chapter=43&Version=UNV	301 /chapter/JER/43	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=ZEC&Chapter=12	301 /chapter/ZEC/12	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=PSM&Chapter=79&Version=UNV	301 /chapter/PSM/79	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=7&Chapter=21&Version=CCB	301 /chapter/JUG/21?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=4&Chapter=27&Version=UNV	301 /chapter/NUM/27	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=25&Chapter=4&Version=NCV	301 /chapter/LAM/4?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=1SA&Chapter=26&Version=CNLT	301 /chapter/1SA/26?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=1CO&Chapter=3&Version=NCV	301 /chapter/1CO/3?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=17&Chapter=6&Version=CCB	301 /chapter/EST/6?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=29&Chapter=2&Version=CNLT	301 /chapter/JOE/2?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=NAH&Chapter=3&Version=UNV	301 /chapter/NAH/3	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=47&Chapter=2	301 /chapter/2CO/2	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=64&Chapter=1&Version=NCV	301 /chapter/3JN/1?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=JUG&Chapter=8	301 /chapter/JUG/8	sample readChapter
+GET	/bible/readChapter.jsp?Book=21&Chapter=2&Version=NCV	301 /chapter/ECC/2?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=2CH&Chapter=34	301 /chapter/2CH/34	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=HEB&Chapter=10&Version=CCB	301 /chapter/HEB/10?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=AMO&Chapter=8&Version=NCV	301 /chapter/AMO/8?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=29&Chapter=2&Version=CNLT	301 /chapter/JOE/2?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=PHL&Chapter=3	301 /chapter/PHL/3	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=60&Chapter=4&Version=UNV	301 /chapter/1PE/4	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=40&Chapter=24&Version=CCB	301 /chapter/MAT/24?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=1TS&Chapter=1	301 /chapter/1TS/1	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=58&Chapter=13	301 /chapter/HEB/13	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=ROM&Chapter=13&Version=CCB	301 /chapter/ROM/13?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=17&Chapter=3	301 /chapter/EST/3	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=EZR&Chapter=8&Version=CCB	301 /chapter/EZR/8?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=1CH&Chapter=27&Version=NCV	301 /chapter/1CH/27?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=45&Chapter=5&Version=UNV	301 /chapter/ROM/5	sample readChapter
+GET	/bible/readChapter.jsp?Book=32&Chapter=3	301 /chapter/JON/3	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=57&Chapter=1	301 /chapter/MON/1	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=31&Chapter=1	301 /chapter/OBA/1	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=GEN&Chapter=18&Version=CCB	301 /chapter/GEN/18?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=3JN&Chapter=1&Version=CNLT	301 /chapter/3JN/1?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=MAK&Chapter=2	301 /chapter/MAK/2	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=1PE&Chapter=3&Version=CNLT	301 /chapter/1PE/3?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=ISA&Chapter=8	301 /chapter/ISA/8	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=54&Chapter=2&Version=NCV	301 /chapter/1TI/2?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=ACT&Chapter=22	301 /chapter/ACT/22	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=45&Chapter=6	301 /chapter/ROM/6	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=ROM&Chapter=3&Version=CNLT	301 /chapter/ROM/3?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=21&Chapter=11&Version=CNLT	301 /chapter/ECC/11?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=EZR&Chapter=10&Version=CCB	301 /chapter/EZR/10?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=4&Chapter=31&Version=CCB	301 /chapter/NUM/31?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=14&Chapter=30&Version=CNLT	301 /chapter/2CH/30?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=43&Chapter=11&Version=CCB	301 /chapter/JHN/11?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=ECC&Chapter=11&Version=CNLT	301 /chapter/ECC/11?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=HOS&Chapter=11&Version=CCB	301 /chapter/HOS/11?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=33&Chapter=1&Version=UNV	301 /chapter/MIC/1	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=56&Chapter=2&Version=NCV	301 /chapter/TIT/2?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=1KI&Chapter=8&Version=UNV	301 /chapter/1KI/8	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=JHN&Chapter=7	301 /chapter/JHN/7	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=23&Chapter=26	301 /chapter/ISA/26	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=25&Chapter=4	301 /chapter/LAM/4	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=TIT&Chapter=3&Version=NCV	301 /chapter/TIT/3?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=14&Chapter=21&Version=NCV	301 /chapter/2CH/21?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=39&Chapter=1&Version=NCV	301 /chapter/MAL/1?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=19&Chapter=10&Version=NCV	301 /chapter/PSM/10?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=39&Chapter=1&Version=CCB	301 /chapter/MAL/1?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=7&Chapter=15&Version=CNLT	301 /chapter/JUG/15?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=NUM&Chapter=1&Version=CCB	301 /chapter/NUM/1?v=CCB	sample readChapter
+GET	/bible/readChapter.jsp?Book=DAN&Chapter=12&Version=UNV	301 /chapter/DAN/12	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=17&Chapter=4&Version=NCV	301 /chapter/EST/4?v=NCV	sample readChapter
+GET	/bible/readChapter.jsp?Book=47&Chapter=11&Version=CNLT	301 /chapter/2CO/11?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=JOE&Chapter=1&Version=CCB	301 /chapter/JOE/1?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=39&Chapter=4	301 /chapter/MAL/4	sample readChapter
+GET	/bible/readChapter.jsp?Book=JUG&Chapter=21&Version=CCB	301 /chapter/JUG/21?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=1PE&Chapter=2	301 /chapter/1PE/2	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=MON&Chapter=1	301 /chapter/MON/1	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=35&Chapter=1&Version=CNLT	301 /chapter/HAB/1?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=61&Chapter=3&Version=CNLT	301 /chapter/2PE/3?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=61&Chapter=1&Version=CCB	301 /chapter/2PE/1?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=1PE&Chapter=1&Version=NCV	301 /chapter/1PE/1?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=1&Chapter=39&Version=CCB	301 /chapter/GEN/39?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=23&Chapter=13	301 /chapter/ISA/13	sample readChapter
+GET	/bible/readChapter.jsp?Book=NUM&Chapter=29	301 /chapter/NUM/29	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=57&Chapter=1&Version=UNV	301 /chapter/MON/1	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=EZR&Chapter=8&Version=NCV	301 /chapter/EZR/8?v=NCV	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=3JN&Chapter=1&Version=CNLT	301 /chapter/3JN/1?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=EST&Chapter=3&Version=CNLT	301 /chapter/EST/3?v=CNLT	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=MAT&Chapter=9	301 /chapter/MAT/9	sample readChapter
+GET	/bible/readChapter.jsp?Book=18&Chapter=13&Version=CCB	301 /chapter/JOB/13?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=ZEP&Chapter=1&Version=NCV	301 /chapter/ZEP/1?v=NCV	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=TIT&Chapter=2&Version=CNLT	301 /chapter/TIT/2?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=51&Chapter=3	301 /chapter/COL/3	sample readChapter
+GET	/bible/readChapter.jsp?Book=MAL&Chapter=4&Version=CNLT	301 /chapter/MAL/4?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=53&Chapter=3&Version=UNV	301 /chapter/2TS/3	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=34&Chapter=2	301 /chapter/NAH/2	sample readChapter
+GET	/bible/readChapter.jsp?Book=3&Chapter=27	301 /chapter/LEV/27	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=42&Chapter=19	301 /chapter/LUK/19	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=47&Chapter=1&Version=CNLT	301 /chapter/2CO/1?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=ROM&Chapter=11&Version=CCB	301 /chapter/ROM/11?v=CCB	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=HOS&Chapter=4&Version=CNLT	301 /chapter/HOS/4?v=CNLT	sample readChapter
+GET	/bible/readChapter.jsp?Book=2&Chapter=16&Version=CNLT	301 /chapter/EXO/16?v=CNLT	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=JER&Chapter=34&Version=CNLT	301 /chapter/JER/34?v=CNLT	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=NUM&Chapter=35&Version=CCB	301 /chapter/NUM/35?v=CCB	sample readChapter
+GET	/web//bible/readChapter.jsp?Book=HAB&Chapter=3&Version=NCV	301 /chapter/HAB/3?v=NCV	sample readChapter
+GET	/m/bible/readChapter.jsp?Book=HEB&Chapter=9	301 /chapter/HEB/9	sample readChapter
+GET	/bible/readChapter.jsp?Book=EXO&Chapter=3&Version=CCB	301 /chapter/EXO/3?v=CCB	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=36&Chapter=3&Version=UNV	301 /chapter/ZEP/3	sample readChapter
+GET	/web/bible/readChapter.jsp?Book=33&Chapter=8	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=47&Chapter=14	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=9&Chapter=32	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=53&Chapter=4	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=41&Chapter=17	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=6&Chapter=25	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=17&Chapter=11	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=51&Chapter=5	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=57&Chapter=2	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=29&Chapter=4	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=31&Chapter=2	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=44&Chapter=29	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=24&Chapter=53	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=46&Chapter=17	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=52&Chapter=6	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=29&Chapter=4	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=11&Chapter=23	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=22	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=60&Chapter=6	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=58&Chapter=14	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=48&Chapter=7	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=41&Chapter=17	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=62&Chapter=6	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=42&Chapter=25	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=5&Chapter=35	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=20&Chapter=32	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=39&Chapter=5	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=62&Chapter=6	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=3&Chapter=28	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=33&Chapter=8	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=47&Chapter=14	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=9&Chapter=32	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=32&Chapter=5	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=9&Chapter=32	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=22&Chapter=9	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=9&Chapter=32	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=28&Chapter=15	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=7&Chapter=22	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=40&Chapter=29	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=30&Chapter=10	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=31&Chapter=2	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=64&Chapter=2	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=53&Chapter=4	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=9&Chapter=32	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=35&Chapter=4	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=38&Chapter=15	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=32&Chapter=5	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=66&Chapter=23	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=65&Chapter=2	old	edge 超出章數
+GET	/web/bible/readChapter.jsp?Book=13&Chapter=30	old	edge 超出章數
+GET	/m/bible/readChapter.jsp?Book=JHN&Chapter=1&Version=NIV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=3JN&Chapter=1&Version=NIV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=HAG&Chapter=1&Version=JM	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=JOS&Chapter=1&Version=CNET	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=JOE&Chapter=1&Version=CNET	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=1CH&Chapter=1&Version=CCV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=1PE&Chapter=1&Version=NIV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=NEH&Chapter=1&Version=JM	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=ZEP&Chapter=1&Version=NIV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=PRO&Chapter=1&Version=CNET	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=JON&Chapter=1&Version=JM	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=2CH&Chapter=1&Version=CNET	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=2CH&Chapter=1&Version=JM	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=SON&Chapter=1&Version=NIV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=EPH&Chapter=1&Version=CCV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=MON&Chapter=1&Version=JM	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=2CO&Chapter=1&Version=JM	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=GAL&Chapter=1&Version=CCV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=2CO&Chapter=1&Version=CCV	old	edge v4 沒有的譯本
+GET	/m/bible/readChapter.jsp?Book=NAH&Chapter=1&Version=CCV	old	edge v4 沒有的譯本
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=11&Verse=7	301 /verse/ACT/11/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOB&Chapter=3&Verse=6	301 /verse/JOB/3/6	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=59&Verse=14	301 /verse/PSM/59/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=119&Verse=78	301 /verse/PSM/119/78	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PRO&Chapter=6&Verse=9	301 /verse/PRO/6/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2PE&Chapter=1&Verse=3	301 /verse/2PE/1/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=24&Verse=49	301 /verse/MAT/24/49	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=DEU&Chapter=28&Verse=14	301 /verse/DEU/28/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=27&Verse=2	301 /verse/GEN/27/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EZE&Chapter=1&Verse=27	301 /verse/EZE/1/27	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1CH&Chapter=19&Verse=17	301 /verse/1CH/19/17	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LEV&Chapter=26&Verse=3	301 /verse/LEV/26/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LUK&Chapter=6&Verse=49	301 /verse/LUK/6/49	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=1&Verse=1	301 /verse/JER/1/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=24&Verse=15	301 /verse/ACT/24/15	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAK&Chapter=12&Verse=26	301 /verse/MAK/12/26	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=25&Verse=29	301 /verse/MAT/25/29	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAK&Chapter=15&Verse=3	301 /verse/MAK/15/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JUG&Chapter=13&Verse=10	301 /verse/JUG/13/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=gen&Chapter=31&Verse=33	301 /verse/GEN/31/33	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1SA&Chapter=20&Verse=22	301 /verse/1SA/20/22	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=16&Verse=4	301 /verse/EXO/16/4	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=38&Verse=11	301 /verse/EXO/38/11	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CO&Chapter=5&Verse=9	301 /verse/2CO/5/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ISA&Chapter=40&Verse=26	301 /verse/ISA/40/26	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=HEB&Chapter=3&Verse=16	301 /verse/HEB/3/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=pro&Chapter=16&Verse=4	301 /verse/PRO/16/4	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=jer&Chapter=33&Verse=12	301 /verse/JER/33/12	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=12&Verse=3	301 /verse/JER/12/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=pro&Chapter=28&Verse=13	301 /verse/PRO/28/13	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=mat&Chapter=14&Verse=29	301 /verse/MAT/14/29	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=mat&Chapter=26&Verse=59	301 /verse/MAT/26/59	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=act&Chapter=27&Verse=20	301 /verse/ACT/27/20	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CH&Chapter=30&Verse=24	301 /verse/2CH/30/24	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=NUM&Chapter=11&Verse=25	301 /verse/NUM/11/25	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=46&Verse=23	301 /verse/JER/46/23	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=eze&Chapter=21&Verse=11	301 /verse/EZE/21/11	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1ki&Chapter=20&Verse=22	301 /verse/1KI/20/22	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=20&Verse=7	301 /verse/ACT/20/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LUK&Chapter=13&Verse=1	301 /verse/LUK/13/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=eze&Chapter=30&Verse=24	301 /verse/EZE/30/24	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=NUM&Chapter=29&Verse=30	301 /verse/NUM/29/30	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=38&Verse=14	301 /verse/GEN/38/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=NUM&Chapter=27&Verse=22	301 /verse/NUM/27/22	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAL&Chapter=3&Verse=8	301 /verse/MAL/3/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PRO&Chapter=27&Verse=12	301 /verse/PRO/27/12	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PRO&Chapter=12&Verse=17	301 /verse/PRO/12/17	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=4&Verse=18	301 /verse/MAT/4/18	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=eze&Chapter=42&Verse=18	301 /verse/EZE/42/18	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=HOS&Chapter=12&Verse=7	301 /verse/HOS/12/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOB&Chapter=27&Verse=14	301 /verse/JOB/27/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=mak&Chapter=14&Verse=51	301 /verse/MAK/14/51	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=94&Verse=14	301 /verse/PSM/94/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1co&Chapter=15&Verse=14	301 /verse/1CO/15/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EZR&Chapter=6&Verse=8	301 /verse/EZR/6/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JUG&Chapter=20&Verse=17	301 /verse/JUG/20/17	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CH&Chapter=10&Verse=4	301 /verse/2CH/10/4	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=38&Verse=5	301 /verse/EXO/38/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=23&Verse=18	301 /verse/EXO/23/18	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=7&Verse=27	301 /verse/JHN/7/27	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=10&Verse=1	301 /verse/JER/10/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOB&Chapter=28&Verse=12	301 /verse/JOB/28/12	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOS&Chapter=2&Verse=18	301 /verse/JOS/2/18	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=num&Chapter=9&Verse=11	301 /verse/NUM/9/11	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=jer&Chapter=15&Verse=8	301 /verse/JER/15/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CH&Chapter=24&Verse=9	301 /verse/2CH/24/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=REV&Chapter=22&Verse=8	301 /verse/REV/22/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CH&Chapter=24&Verse=6	301 /verse/2CH/24/6	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1KI&Chapter=20&Verse=16	301 /verse/1KI/20/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=13&Verse=11	301 /verse/EXO/13/11	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=lev&Chapter=20&Verse=25	301 /verse/LEV/20/25	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=23&Verse=9	301 /verse/MAT/23/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=DEU&Chapter=14&Verse=25	301 /verse/DEU/14/25	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=psm&Chapter=75&Verse=1	301 /verse/PSM/75/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=DAN&Chapter=2&Verse=42	301 /verse/DAN/2/42	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CO&Chapter=5&Verse=11	301 /verse/2CO/5/11	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=30&Verse=8	301 /verse/EXO/30/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=gen&Chapter=2&Verse=23	301 /verse/GEN/2/23	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=19&Verse=1	301 /verse/MAT/19/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOS&Chapter=1&Verse=10	301 /verse/JOS/1/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=job&Chapter=15&Verse=34	301 /verse/JOB/15/34	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=46&Verse=15	301 /verse/JER/46/15	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1KI&Chapter=1&Verse=7	301 /verse/1KI/1/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=12&Verse=28	301 /verse/EXO/12/28	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EZE&Chapter=17&Verse=1	301 /verse/EZE/17/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=20&Verse=15	301 /verse/EXO/20/15	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=DEU&Chapter=17&Verse=13	301 /verse/DEU/17/13	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1SA&Chapter=15&Verse=8	301 /verse/1SA/15/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=27&Verse=5	301 /verse/EXO/27/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ROM&Chapter=7&Verse=22	301 /verse/ROM/7/22	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=eze&Chapter=1&Verse=21	301 /verse/EZE/1/21	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=NUM&Chapter=10&Verse=10	301 /verse/NUM/10/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2PE&Chapter=3&Verse=16	301 /verse/2PE/3/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2SA&Chapter=18&Verse=27	301 /verse/2SA/18/27	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=6&Verse=59	301 /verse/JHN/6/59	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=mak&Chapter=12&Verse=41	301 /verse/MAK/12/41	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=rom&Chapter=10&Verse=2	301 /verse/ROM/10/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PRO&Chapter=21&Verse=16	301 /verse/PRO/21/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ISA&Chapter=9&Verse=2	301 /verse/ISA/9/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1SA&Chapter=19&Verse=14	301 /verse/1SA/19/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1SA&Chapter=18&Verse=5	301 /verse/1SA/18/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=46&Verse=6	301 /verse/PSM/46/6	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ROM&Chapter=11&Verse=3	301 /verse/ROM/11/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ECC&Chapter=8&Verse=10	301 /verse/ECC/8/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=34&Verse=30	301 /verse/EXO/34/30	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1SA&Chapter=10&Verse=25	301 /verse/1SA/10/25	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2KI&Chapter=23&Verse=13	301 /verse/2KI/23/13	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=32&Verse=24	301 /verse/JER/32/24	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=27&Verse=9	301 /verse/ACT/27/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=34&Verse=9	301 /verse/PSM/34/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=3&Verse=17	301 /verse/ACT/3/17	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ISA&Chapter=1&Verse=9	301 /verse/ISA/1/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=16&Verse=3	301 /verse/GEN/16/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1ki&Chapter=4&Verse=14	301 /verse/1KI/4/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ZEC&Chapter=5&Verse=10	301 /verse/ZEC/5/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2SA&Chapter=22&Verse=19	301 /verse/2SA/22/19	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=son&Chapter=6&Verse=2	301 /verse/SON/6/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=16&Verse=19	301 /verse/ACT/16/19	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LUK&Chapter=1&Verse=61	301 /verse/LUK/1/61	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EST&Chapter=7&Verse=5	301 /verse/EST/7/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=20&Verse=1	301 /verse/MAT/20/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOB&Chapter=20&Verse=11	301 /verse/JOB/20/11	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1CH&Chapter=5&Verse=25	301 /verse/1CH/5/25	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2sa&Chapter=15&Verse=27	301 /verse/2SA/15/27	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=gen&Chapter=31&Verse=46	301 /verse/GEN/31/46	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=6&Verse=17	301 /verse/GEN/6/17	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=119&Verse=32	301 /verse/PSM/119/32	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1TI&Chapter=2&Verse=5	301 /verse/1TI/2/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=107&Verse=35	301 /verse/PSM/107/35	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=NUM&Chapter=4&Verse=25	301 /verse/NUM/4/25	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=luk&Chapter=18&Verse=41	301 /verse/LUK/18/41	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ISA&Chapter=6&Verse=7	301 /verse/ISA/6/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=8&Verse=9	301 /verse/ACT/8/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=lev&Chapter=5&Verse=8	301 /verse/LEV/5/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=21&Verse=39	301 /verse/MAT/21/39	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LEV&Chapter=9&Verse=12	301 /verse/LEV/9/12	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ROM&Chapter=4&Verse=2	301 /verse/ROM/4/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JON&Chapter=1&Verse=6	301 /verse/JON/1/6	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=19&Verse=30	301 /verse/ACT/19/30	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=DEU&Chapter=29&Verse=10	301 /verse/DEU/29/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EZE&Chapter=32&Verse=2	301 /verse/EZE/32/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2TS&Chapter=2&Verse=9	301 /verse/2TS/2/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CH&Chapter=19&Verse=7	301 /verse/2CH/19/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2PE&Chapter=2&Verse=8	301 /verse/2PE/2/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=49&Verse=31	301 /verse/JER/49/31	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1KI&Chapter=15&Verse=16	301 /verse/1KI/15/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=43&Verse=26	301 /verse/GEN/43/26	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JUG&Chapter=15&Verse=10	301 /verse/JUG/15/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EZE&Chapter=44&Verse=29	301 /verse/EZE/44/29	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=DEU&Chapter=16&Verse=16	301 /verse/DEU/16/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PHL&Chapter=3&Verse=7	301 /verse/PHL/3/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=6&Verse=13	301 /verse/GEN/6/13	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=mat&Chapter=4&Verse=15	301 /verse/MAT/4/15	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1SA&Chapter=1&Verse=2	301 /verse/1SA/1/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JER&Chapter=23&Verse=36	301 /verse/JER/23/36	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CH&Chapter=16&Verse=5	301 /verse/2CH/16/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2ch&Chapter=1&Verse=16	301 /verse/2CH/1/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LEV&Chapter=25&Verse=31	301 /verse/LEV/25/31	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=2&Verse=13	301 /verse/EXO/2/13	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=HEB&Chapter=13&Verse=14	301 /verse/HEB/13/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOB&Chapter=39&Verse=6	301 /verse/JOB/39/6	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=15&Verse=40	301 /verse/ACT/15/40	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOB&Chapter=15&Verse=24	301 /verse/JOB/15/24	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOS&Chapter=15&Verse=8	301 /verse/JOS/15/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=lev&Chapter=24&Verse=17	301 /verse/LEV/24/17	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2ch&Chapter=30&Verse=3	301 /verse/2CH/30/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JUG&Chapter=9&Verse=19	301 /verse/JUG/9/19	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=jer&Chapter=42&Verse=9	301 /verse/JER/42/9	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=isa&Chapter=56&Verse=11	301 /verse/ISA/56/11	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1TI&Chapter=2&Verse=15	301 /verse/1TI/2/15	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOB&Chapter=6&Verse=10	301 /verse/JOB/6/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=lev&Chapter=8&Verse=3	301 /verse/LEV/8/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EZE&Chapter=10&Verse=16	301 /verse/EZE/10/16	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=isa&Chapter=46&Verse=8	301 /verse/ISA/46/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=39&Verse=15	301 /verse/GEN/39/15	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LEV&Chapter=23&Verse=7	301 /verse/LEV/23/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=psm&Chapter=78&Verse=33	301 /verse/PSM/78/33	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LUK&Chapter=2&Verse=42	301 /verse/LUK/2/42	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ISA&Chapter=24&Verse=5	301 /verse/ISA/24/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1sa&Chapter=3&Verse=14	301 /verse/1SA/3/14	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=hos&Chapter=6&Verse=1	301 /verse/HOS/6/1	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=neh&Chapter=1&Verse=2	301 /verse/NEH/1/2	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=jer&Chapter=32&Verse=33	301 /verse/JER/32/33	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2sa&Chapter=24&Verse=24	301 /verse/2SA/24/24	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=GEN&Chapter=9&Verse=5	301 /verse/GEN/9/5	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=146&Verse=8	301 /verse/PSM/146/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=psm&Chapter=75&Verse=8	301 /verse/PSM/75/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=lev&Chapter=7&Verse=38	301 /verse/LEV/7/38	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PRO&Chapter=17&Verse=7	301 /verse/PRO/17/7	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=pro&Chapter=19&Verse=20	301 /verse/PRO/19/20	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=HEB&Chapter=13&Verse=10	301 /verse/HEB/13/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=9&Verse=25	301 /verse/ACT/9/25	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=LUK&Chapter=2&Verse=10	301 /verse/LUK/2/10	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1TI&Chapter=5&Verse=3	301 /verse/1TI/5/3	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=DEU&Chapter=6&Verse=12	301 /verse/DEU/6/12	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=jhn&Chapter=1&Verse=8	301 /verse/JHN/1/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2KI&Chapter=15&Verse=27	301 /verse/2KI/15/27	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1TI&Chapter=6&Verse=13	301 /verse/1TI/6/13	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=jos&Chapter=1&Verse=15	301 /verse/JOS/1/15	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=34&Verse=8	301 /verse/EXO/34/8	sample chineseVerse BCV
+GET	/web/bibleenglish/chineseVerse.jsp?ID=8307	301 /verse/2SA/12/20	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12276	301 /verse/EZR/10/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3497	301 /verse/LEV/25/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18580	301 /verse/ISA/45/18	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=15039	301 /verse/PSM/73/18	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13912	301 /verse/JOB/41/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=30128	301 /verse/HEB/9/22	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17679	301 /verse/ISA/1/24	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23235	301 /verse/MAT/4/25	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=1578	301 /verse/EXO/2/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=28893	301 /verse/2CO/5/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13893	301 /verse/JOB/41/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=1947	301 /verse/EXO/15/26	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23356	301 /verse/MAT/8/10	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=11321	301 /verse/2CH/6/38	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18103	301 /verse/ISA/24/7	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=904	301 /verse/GEN/31/30	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=10981	301 /verse/1CH/22/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21204	301 /verse/EZE/29/20	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=8510	301 /verse/2SA/18/31	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=30563	301 /verse/1JN/2/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=20259	301 /verse/JER/51/46	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=27594	301 /verse/ACT/19/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=5405	301 /verse/DEU/18/20	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=30051	301 /verse/HEB/6/6	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=11187	301 /verse/1CH/29/22	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=6698	301 /verse/JUG/7/3	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18761	301 /verse/ISA/56/7	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=30261	301 /verse/HEB/13/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12592	301 /verse/NEH/11/3	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21495	301 /verse/EZE/40/17	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12612	301 /verse/NEH/11/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26339	301 /verse/JHN/7/10	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=2895	301 /verse/LEV/7/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17008	301 /verse/PRO/21/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=366	301 /verse/GEN/15/5	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=28262	301 /verse/ROM/12/16	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25319	301 /verse/LUK/9/17	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13173	301 /verse/JOB/13/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=20904	301 /verse/EZE/20/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13836	301 /verse/JOB/39/1	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=22816	301 /verse/ZEP/2/10	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24729	301 /verse/MAK/13/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26692	301 /verse/JHN/14/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=11446	301 /verse/2CH/12/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=4124	301 /verse/NUM/14/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=15446	301 /verse/PSM/94/14	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=5013	301 /verse/DEU/4/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=4368	301 /verse/NUM/21/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=7025	301 /verse/JUG/18/31	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3323	301 /verse/LEV/20/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18382	301 /verse/ISA/37/29	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24194	301 /verse/MAT/27/64	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21289	301 /verse/EZE/33/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18238	301 /verse/ISA/30/20	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=11251	301 /verse/2CH/4/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=20744	301 /verse/EZE/14/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13485	301 /verse/JOB/27/3	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=28146	301 /verse/ROM/8/29	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=14795	301 /verse/PSM/59/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25334	301 /verse/LUK/9/32	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=5362	301 /verse/DEU/16/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26287	301 /verse/JHN/6/29	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=10551	301 /verse/1CH/7/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13730	301 /verse/JOB/35/9	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=8441	301 /verse/2SA/16/14	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=272	301 /verse/GEN/11/5	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=20547	301 /verse/EZE/4/17	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=28692	301 /verse/1CO/14/13	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=755	301 /verse/GEN/27/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25526	301 /verse/LUK/13/7	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12706	301 /verse/EST/1/3	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=6012	301 /verse/JOS/8/9	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23285	301 /verse/MAT/6/2	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=9996	301 /verse/2KI/17/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29374	301 /verse/PHL/1/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=717	301 /verse/GEN/26/24	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=10037	301 /verse/2KI/18/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25391	301 /verse/LUK/10/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=27093	301 /verse/ACT/5/33	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29165	301 /verse/GAL/5/2	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12682	301 /verse/NEH/13/10	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12092	301 /verse/EZR/2/64	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17846	301 /verse/ISA/9/16	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29294	301 /verse/EPH/4/21	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=20072	301 /verse/JER/46/26	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=7453	301 /verse/1SA/11/7	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18309	301 /verse/ISA/34/5	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=4012	301 /verse/NUM/10/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18726	301 /verse/ISA/54/2	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21596	301 /verse/EZE/43/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=19664	301 /verse/JER/29/28	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23471	301 /verse/MAT/11/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23308	301 /verse/MAT/6/25	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12621	301 /verse/NEH/11/32	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17899	301 /verse/ISA/11/14	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=16770	301 /verse/PRO/13/22	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29712	301 /verse/1TI/1/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29178	301 /verse/GAL/5/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29690	301 /verse/2TS/3/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3849	301 /verse/NUM/6/25	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25767	301 /verse/LUK/19/35	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=2568	301 /verse/EXO/36/1	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3234	301 /verse/LEV/16/32	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=27942	301 /verse/ROM/1/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=22472	301 /verse/AMO/7/7	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12296	301 /verse/EZR/10/43	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24600	301 /verse/MAK/10/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=30666	301 /verse/3JN/1/7	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24373	301 /verse/MAK/5/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=15884	301 /verse/PSM/118/14	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26072	301 /verse/JHN/1/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12987	301 /verse/JOB/6/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=20749	301 /verse/EZE/14/17	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=28905	301 /verse/2CO/6/6	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21597	301 /verse/EZE/43/24	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=14518	301 /verse/PSM/39/5	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21284	301 /verse/EZE/33/3	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17933	301 /verse/ISA/14/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=2578	301 /verse/EXO/36/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=19467	301 /verse/JER/22/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13804	301 /verse/JOB/38/10	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=8232	301 /verse/2SA/9/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25849	301 /verse/LUK/21/22	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26548	301 /verse/JHN/11/24	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24492	301 /verse/MAK/7/28	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=643	301 /verse/GEN/24/51	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29566	301 /verse/1TS/1/5	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18888	301 /verse/ISA/64/2	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25001	301 /verse/LUK/2/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=7089	301 /verse/JUG/20/34	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=9925	301 /verse/2KI/14/28	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=4960	301 /verse/DEU/2/21	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=5217	301 /verse/DEU/11/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=6362	301 /verse/JOS/19/40	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3427	301 /verse/LEV/23/24	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=30436	301 /verse/1PE/3/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=19326	301 /verse/JER/15/10	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=20701	301 /verse/EZE/12/20	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21089	301 /verse/EZE/25/5	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=19074	301 /verse/JER/5/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25169	301 /verse/LUK/6/22	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=13003	301 /verse/JOB/6/24	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=16845	301 /verse/PRO/16/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17735	301 /verse/ISA/4/1	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17763	301 /verse/ISA/5/23	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26370	301 /verse/JHN/7/41	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3909	301 /verse/NUM/7/58	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=1769	301 /verse/EXO/9/26	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=18837	301 /verse/ISA/60/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24187	301 /verse/MAT/27/57	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=27706	301 /verse/ACT/22/1	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=50	301 /verse/GEN/2/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=30320	301 /verse/JAS/2/26	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=9360	301 /verse/1KI/18/18	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=6496	301 /verse/JOS/24/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26627	301 /verse/JHN/12/46	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=5895	301 /verse/JOS/3/1	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=6598	301 /verse/JUG/3/29	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=10388	301 /verse/1CH/4/2	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=22213	301 /verse/HOS/9/4	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23185	301 /verse/MAT/2/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=19081	301 /verse/JER/5/22	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=12639	301 /verse/NEH/12/14	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24566	301 /verse/MAK/9/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=22898	301 /verse/ZEC/1/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24780	301 /verse/MAK/14/25	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=28085	301 /verse/ROM/6/16	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24015	301 /verse/MAT/25/6	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=4961	301 /verse/DEU/2/22	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=27682	301 /verse/ACT/21/17	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=11362	301 /verse/2CH/8/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=5456	301 /verse/DEU/21/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24274	301 /verse/MAK/2/13	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=14729	301 /verse/PSM/54/3	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=22405	301 /verse/AMO/3/9	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24301	301 /verse/MAK/3/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=27909	301 /verse/ACT/28/9	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=22224	301 /verse/HOS/9/15	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=27255	301 /verse/ACT/9/38	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=11536	301 /verse/2CH/17/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=15446	301 /verse/PSM/94/14	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3036	301 /verse/LEV/11/38	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=17455	301 /verse/ECC/7/25	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=19770	301 /verse/JER/32/38	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=5141	301 /verse/DEU/8/3	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23146	301 /verse/MAT/1/1	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=29122	301 /verse/GAL/3/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=6608	301 /verse/JUG/4/8	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=25417	301 /verse/LUK/11/11	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=21387	301 /verse/EZE/36/27	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=3429	301 /verse/LEV/23/26	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=24002	301 /verse/MAT/24/44	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=196	301 /verse/GEN/8/12	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=23260	301 /verse/MAT/5/25	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=7593	301 /verse/1SA/15/32	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=97	301 /verse/GEN/4/17	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=4964	301 /verse/DEU/2/25	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=1296	301 /verse/GEN/43/5	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=7998	301 /verse/1SA/30/19	sample chineseVerse ID
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EZR&Chapter=3&Verse=14	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CH&Chapter=24&Verse=28	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EST&Chapter=6&Verse=15	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=TIT&Chapter=2&Verse=16	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=REV&Chapter=16&Verse=22	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ISA&Chapter=16&Verse=15	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=NUM&Chapter=3&Verse=52	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2CO&Chapter=2&Verse=18	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JUG&Chapter=9&Verse=58	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JOS&Chapter=20&Verse=10	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2TI&Chapter=1&Verse=19	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1SA&Chapter=20&Verse=43	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=NUM&Chapter=20&Verse=30	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=SON&Chapter=2&Verse=18	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=COL&Chapter=1&Verse=30	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=4&Verse=38	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ACT&Chapter=25&Verse=28	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=2SA&Chapter=2&Verse=33	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=HAG&Chapter=1&Verse=16	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EXO&Chapter=3&Verse=23	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ZEC&Chapter=8&Verse=24	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1TS&Chapter=2&Verse=21	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=MAT&Chapter=9&Verse=39	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=EPH&Chapter=6&Verse=25	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PSM&Chapter=135&Verse=22	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ROM&Chapter=1&Verse=33	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=1TS&Chapter=3&Verse=14	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=ROM&Chapter=11&Verse=37	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=TIT&Chapter=1&Verse=17	old	edge 經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=PRO&Chapter=31&Verse=32	old	edge 經節不存在
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=41&Chapter=7&Verse=10	301 /verse/MAK/7/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=62&Chapter=5&Verse=1	301 /verse/1JN/5/1	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=19&Verse=20	301 /verse/JHN/19/20	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=21&Verse=3	301 /verse/JER/21/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=49&Chapter=4&Verse=17	301 /verse/EPH/4/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=1&Verse=22	301 /verse/NUM/1/22	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=36&Chapter=1&Verse=9	301 /verse/ZEP/1/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=4&Verse=27	301 /verse/JER/4/27	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=51&Verse=37	301 /verse/JER/51/37	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=85&Verse=2	301 /verse/PSM/85/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=9&Verse=14	301 /verse/JHN/9/14	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=23&Chapter=9&Verse=14	301 /verse/ISA/9/14	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=27&Chapter=7&Verse=2	301 /verse/DAN/7/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=22&Verse=30	301 /verse/EXO/22/30	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=41&Chapter=6&Verse=20	301 /verse/MAK/6/20	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=21&Chapter=11&Verse=10	301 /verse/ECC/11/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=9&Chapter=23&Verse=8	301 /verse/1SA/23/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=35&Verse=18	301 /verse/JER/35/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=7&Verse=58	301 /verse/NUM/7/58	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=46&Chapter=10&Verse=2	301 /verse/1CO/10/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=58&Chapter=13&Verse=25	301 /verse/HEB/13/25	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=50&Verse=15	301 /verse/JER/50/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=1&Verse=17	301 /verse/PRO/1/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=3&Chapter=11&Verse=17	301 /verse/LEV/11/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=40&Chapter=5&Verse=38	301 /verse/MAT/5/38	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=42&Verse=11	301 /verse/JOB/42/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=9&Chapter=17&Verse=30	301 /verse/1SA/17/30	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=21&Verse=11	301 /verse/PSM/21/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=13&Chapter=22&Verse=14	301 /verse/1CH/22/14	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=20&Verse=41	301 /verse/LUK/20/41	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=29&Verse=1	301 /verse/PRO/29/1	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=12&Chapter=25&Verse=19	301 /verse/2KI/25/19	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=34&Verse=37	301 /verse/JOB/34/37	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=40&Chapter=13&Verse=5	301 /verse/MAT/13/5	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=17&Chapter=9&Verse=18	301 /verse/EST/9/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=53&Chapter=2&Verse=4	301 /verse/2TS/2/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=46&Chapter=6&Verse=15	301 /verse/1CO/6/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=7&Chapter=20&Verse=40	301 /verse/JUG/20/40	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=8&Chapter=3&Verse=6	301 /verse/RUT/3/6	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=6&Chapter=15&Verse=20	301 /verse/JOS/15/20	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=1&Chapter=50&Verse=26	301 /verse/GEN/50/26	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=5&Chapter=12&Verse=5	301 /verse/DEU/12/5	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=17&Chapter=9&Verse=21	301 /verse/EST/9/21	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=11&Chapter=22&Verse=30	301 /verse/1KI/22/30	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=24&Verse=9	301 /verse/JOB/24/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=144&Verse=2	301 /verse/PSM/144/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=12&Verse=16	301 /verse/JER/12/16	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=2&Verse=11	301 /verse/LUK/2/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=27&Chapter=7&Verse=11	301 /verse/DAN/7/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=1&Verse=8	301 /verse/EXO/1/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=29&Verse=15	301 /verse/JOB/29/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=4&Verse=5	301 /verse/LUK/4/5	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=6&Verse=8	301 /verse/JHN/6/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=1&Chapter=10&Verse=14	301 /verse/GEN/10/14	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=12&Verse=33	301 /verse/EXO/12/33	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=23&Chapter=24&Verse=10	301 /verse/ISA/24/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=14&Chapter=34&Verse=12	301 /verse/2CH/34/12	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=1&Chapter=34&Verse=10	301 /verse/GEN/34/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=44&Chapter=19&Verse=3	301 /verse/ACT/19/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=30&Chapter=1&Verse=15	301 /verse/AMO/1/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=14&Chapter=9&Verse=2	301 /verse/2CH/9/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=12&Chapter=14&Verse=12	301 /verse/2KI/14/12	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=7&Verse=50	301 /verse/LUK/7/50	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=9&Chapter=22&Verse=7	301 /verse/1SA/22/7	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=38&Chapter=7&Verse=2	301 /verse/ZEC/7/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=13&Chapter=6&Verse=24	301 /verse/1CH/6/24	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=19&Verse=7	301 /verse/PRO/19/7	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=20&Verse=13	301 /verse/JER/20/13	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=12&Chapter=14&Verse=5	301 /verse/2KI/14/5	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=40&Chapter=12&Verse=1	301 /verse/MAT/12/1	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=3&Chapter=14&Verse=8	301 /verse/LEV/14/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=25&Chapter=4&Verse=12	301 /verse/LAM/4/12	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=27&Chapter=3&Verse=26	301 /verse/DAN/3/26	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=5&Chapter=18&Verse=2	301 /verse/DEU/18/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=13&Chapter=5&Verse=23	301 /verse/1CH/5/23	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=7&Chapter=15&Verse=19	301 /verse/JUG/15/19	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=28&Verse=8	301 /verse/NUM/28/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=13&Chapter=2&Verse=25	301 /verse/1CH/2/25	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=4&Verse=1	301 /verse/LUK/4/1	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=32&Verse=40	301 /verse/NUM/32/40	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=40&Chapter=21&Verse=30	301 /verse/MAT/21/30	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=3&Verse=17	301 /verse/JOB/3/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=13&Verse=10	301 /verse/JOB/13/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=58&Chapter=3&Verse=15	301 /verse/HEB/3/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=11&Verse=30	301 /verse/JHN/11/30	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=38&Verse=2	301 /verse/JER/38/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=9&Chapter=19&Verse=6	301 /verse/1SA/19/6	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=19&Verse=9	301 /verse/EXO/19/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=66&Chapter=9&Verse=20	301 /verse/REV/9/20	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=23&Chapter=41&Verse=13	301 /verse/ISA/41/13	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=4&Verse=21	301 /verse/NUM/4/21	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=38&Chapter=2&Verse=13	301 /verse/ZEC/2/13	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=44&Chapter=3&Verse=10	301 /verse/ACT/3/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=11&Chapter=22&Verse=3	301 /verse/1KI/22/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=12&Chapter=2&Verse=1	301 /verse/2KI/2/1	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=35&Verse=28	301 /verse/PSM/35/28	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=17&Verse=9	301 /verse/PRO/17/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=16&Verse=18	301 /verse/EXO/16/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=12&Chapter=8&Verse=28	301 /verse/2KI/8/28	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=41&Chapter=8&Verse=17	301 /verse/MAK/8/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=1&Chapter=15&Verse=1	301 /verse/GEN/15/1	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=66&Chapter=10&Verse=11	301 /verse/REV/10/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=5&Chapter=33&Verse=15	301 /verse/DEU/33/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=24&Verse=18	301 /verse/PRO/24/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=9&Chapter=31&Verse=12	301 /verse/1SA/31/12	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=37&Verse=20	301 /verse/EZE/37/20	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=11&Chapter=14&Verse=29	301 /verse/1KI/14/29	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=27&Verse=19	301 /verse/NUM/27/19	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=13&Chapter=4&Verse=19	301 /verse/1CH/4/19	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=58&Chapter=5&Verse=5	301 /verse/HEB/5/5	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=29&Chapter=3&Verse=19	301 /verse/JOE/3/19	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=7&Verse=6	301 /verse/PSM/7/6	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=3&Chapter=24&Verse=23	301 /verse/LEV/24/23	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=40&Chapter=25&Verse=17	301 /verse/MAT/25/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=15&Chapter=2&Verse=32	301 /verse/EZR/2/32	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=5&Chapter=12&Verse=11	301 /verse/DEU/12/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=10&Verse=18	301 /verse/LUK/10/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=47&Chapter=6&Verse=18	301 /verse/2CO/6/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=40&Verse=1	301 /verse/PSM/40/1	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=22&Verse=8	301 /verse/PRO/22/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=6&Verse=14	301 /verse/EZE/6/14	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=14&Chapter=14&Verse=3	301 /verse/2CH/14/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=17&Verse=35	301 /verse/LUK/17/35	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=11&Chapter=4&Verse=20	301 /verse/1KI/4/20	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=147&Verse=16	301 /verse/PSM/147/16	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=14&Verse=19	301 /verse/EZE/14/19	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=6&Verse=11	301 /verse/NUM/6/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=4&Verse=22	301 /verse/JHN/4/22	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=3&Chapter=13&Verse=25	301 /verse/LEV/13/25	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=37&Verse=16	301 /verse/EZE/37/16	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=23&Chapter=8&Verse=16	301 /verse/ISA/8/16	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=13&Chapter=11&Verse=42	301 /verse/1CH/11/42	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=31&Verse=13	301 /verse/NUM/31/13	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=6&Chapter=3&Verse=9	301 /verse/JOS/3/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=5&Chapter=10&Verse=12	301 /verse/DEU/10/12	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=31&Verse=20	301 /verse/PRO/31/20	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=29&Verse=18	301 /verse/JOB/29/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=4&Chapter=6&Verse=4	301 /verse/NUM/6/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=13&Chapter=14&Verse=8	301 /verse/1CH/14/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=23&Verse=6	301 /verse/EXO/23/6	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=59&Chapter=5&Verse=9	301 /verse/JAS/5/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=20&Verse=34	301 /verse/LUK/20/34	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=15&Chapter=2&Verse=48	301 /verse/EZR/2/48	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=48&Chapter=1&Verse=4	301 /verse/GAL/1/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=17&Chapter=4&Verse=10	301 /verse/EST/4/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=7&Chapter=20&Verse=22	301 /verse/JUG/20/22	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=15&Chapter=1&Verse=10	301 /verse/EZR/1/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=9&Chapter=2&Verse=14	301 /verse/1SA/2/14	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=46&Chapter=9&Verse=13	301 /verse/1CO/9/13	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=60&Chapter=1&Verse=3	301 /verse/1PE/1/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=5&Chapter=23&Verse=2	301 /verse/DEU/23/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=36&Verse=17	301 /verse/EZE/36/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=16&Chapter=9&Verse=23	301 /verse/NEH/9/23	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=43&Verse=23	301 /verse/EZE/43/23	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=13&Verse=4	301 /verse/JHN/13/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=41&Chapter=9&Verse=4	301 /verse/MAK/9/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=67&Verse=6	301 /verse/PSM/67/6	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=14&Chapter=13&Verse=3	301 /verse/2CH/13/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=34&Verse=10	301 /verse/EXO/34/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=40&Chapter=9&Verse=31	301 /verse/MAT/9/31	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=7&Chapter=18&Verse=18	301 /verse/JUG/18/18	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=59&Chapter=1&Verse=4	301 /verse/JAS/1/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=12&Chapter=19&Verse=36	301 /verse/2KI/19/36	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=10&Chapter=7&Verse=9	301 /verse/2SA/7/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=23&Chapter=6&Verse=2	301 /verse/ISA/6/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=1&Chapter=24&Verse=56	301 /verse/GEN/24/56	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=44&Chapter=18&Verse=3	301 /verse/ACT/18/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=30&Verse=11	301 /verse/PSM/30/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=52&Chapter=2&Verse=3	301 /verse/1TS/2/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=17&Verse=15	301 /verse/EXO/17/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=17&Verse=25	301 /verse/JHN/17/25	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=14&Chapter=26&Verse=13	301 /verse/2CH/26/13	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=6&Verse=2	301 /verse/EZE/6/2	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=42&Chapter=21&Verse=14	301 /verse/LUK/21/14	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=30&Verse=17	301 /verse/EZE/30/17	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=26&Chapter=4&Verse=5	301 /verse/EZE/4/5	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=2&Chapter=16&Verse=30	301 /verse/EXO/16/30	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=15&Verse=10	301 /verse/JHN/15/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=42&Verse=9	301 /verse/PSM/42/9	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=52&Verse=3	301 /verse/JER/52/3	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=11&Chapter=7&Verse=24	301 /verse/1KI/7/24	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=24&Chapter=31&Verse=10	301 /verse/JER/31/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=17&Chapter=1&Verse=11	301 /verse/EST/1/11	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=7&Chapter=6&Verse=15	301 /verse/JUG/6/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=119&Verse=43	301 /verse/PSM/119/43	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=18&Chapter=35&Verse=4	301 /verse/JOB/35/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=20&Chapter=24&Verse=22	301 /verse/PRO/24/22	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=23&Chapter=42&Verse=4	301 /verse/ISA/42/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=5&Chapter=17&Verse=8	301 /verse/DEU/17/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=17&Verse=4	301 /verse/PSM/17/4	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=19&Chapter=119&Verse=38	301 /verse/PSM/119/38	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=14&Chapter=30&Verse=25	301 /verse/2CH/30/25	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=1&Chapter=19&Verse=8	301 /verse/GEN/19/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=44&Chapter=1&Verse=15	301 /verse/ACT/1/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=44&Chapter=11&Verse=15	301 /verse/ACT/11/15	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=40&Chapter=27&Verse=7	301 /verse/MAT/27/7	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=30&Chapter=9&Verse=10	301 /verse/AMO/9/10	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=3&Chapter=26&Verse=25	301 /verse/LEV/26/25	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=3&Verse=8	301 /verse/JHN/3/8	sample bibleVerseTool
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=41&Chapter=1&Verse=41	301 /verse/MAK/1/41	sample bibleVerseTool
+GET	/m/bible/dailyverse.jsp?ID=30445	301 /verse/1PE/3/20	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=11926	301 /verse/2CH/33/17	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=20841	301 /verse/EZE/17/15	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=27004	301 /verse/ACT/3/7	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=16876	301 /verse/PRO/17/2	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=6215	301 /verse/JOS/15/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=24616	301 /verse/MAK/10/27	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=28200	301 /verse/ROM/10/11	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=24373	301 /verse/MAK/5/8	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=10518	301 /verse/1CH/6/63	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=18056	301 /verse/ISA/22/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=22426	301 /verse/AMO/5/2	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=27836	301 /verse/ACT/26/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=19318	301 /verse/JER/15/2	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=2257	301 /verse/EXO/26/21	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=18608	301 /verse/ISA/47/8	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=7167	301 /verse/RUT/2/17	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=2962	301 /verse/LEV/9/8	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=18357	301 /verse/ISA/37/4	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=23201	301 /verse/MAT/3/8	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=13380	301 /verse/JOB/21/24	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=18528	301 /verse/ISA/43/22	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=3292	301 /verse/LEV/19/10	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=28767	301 /verse/1CO/15/48	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=10719	301 /verse/1CH/11/45	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=16950	301 /verse/PRO/19/24	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6213	301 /verse/JOS/15/10	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=28779	301 /verse/1CO/16/2	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=18558	301 /verse/ISA/44/24	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=25795	301 /verse/LUK/20/15	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=8156	301 /verse/2SA/5/23	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=30097	301 /verse/HEB/8/4	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=3311	301 /verse/LEV/19/29	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6037	301 /verse/JOS/8/34	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=21350	301 /verse/EZE/35/5	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=1600	301 /verse/EXO/3/20	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=21224	301 /verse/EZE/30/19	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6092	301 /verse/JOS/10/27	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=25033	301 /verse/LUK/3/7	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=14165	301 /verse/PSM/18/46	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=24178	301 /verse/MAT/27/48	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=29628	301 /verse/1TS/5/6	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=10066	301 /verse/2KI/19/4	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=16037	301 /verse/PSM/119/138	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=31101	301 /verse/REV/22/19	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=3772	301 /verse/NUM/4/28	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=17439	301 /verse/ECC/7/9	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=12712	301 /verse/EST/1/9	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=6523	301 /verse/JUG/1/13	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=4676	301 /verse/NUM/31/11	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=16331	301 /verse/PSM/145/10	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=11247	301 /verse/2CH/3/17	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=7933	301 /verse/1SA/27/2	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=17626	301 /verse/SON/6/11	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=11328	301 /verse/2CH/7/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=20068	301 /verse/JER/46/22	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=9653	301 /verse/2KI/5/5	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=2409	301 /verse/EXO/30/26	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6823	301 /verse/JUG/10/11	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=24283	301 /verse/MAK/2/22	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=25709	301 /verse/LUK/18/20	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=8514	301 /verse/2SA/19/2	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=17918	301 /verse/ISA/13/11	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=8042	301 /verse/2SA/1/19	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=10180	301 /verse/2KI/23/14	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=616	301 /verse/GEN/24/24	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=11576	301 /verse/2CH/18/33	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=29828	301 /verse/2TI/1/18	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=18257	301 /verse/ISA/31/6	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=23490	301 /verse/MAT/11/30	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=14743	301 /verse/PSM/55/10	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=23682	301 /verse/MAT/16/9	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=11522	301 /verse/2CH/16/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=691	301 /verse/GEN/25/32	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=19233	301 /verse/JER/11/6	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=14701	301 /verse/PSM/51/9	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=13749	301 /verse/JOB/36/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=16771	301 /verse/PRO/13/23	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=9600	301 /verse/2KI/3/23	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=23232	301 /verse/MAT/4/22	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=25747	301 /verse/LUK/19/15	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=2811	301 /verse/LEV/4/15	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=27546	301 /verse/ACT/17/22	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=21219	301 /verse/EZE/30/14	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=24915	301 /verse/LUK/1/21	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=24253	301 /verse/MAK/1/37	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=3126	301 /verse/LEV/14/14	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=20533	301 /verse/EZE/4/3	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=15564	301 /verse/PSM/103/14	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=4909	301 /verse/DEU/1/16	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=27244	301 /verse/ACT/9/27	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=17617	301 /verse/SON/6/2	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=9362	301 /verse/1KI/18/20	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=31014	301 /verse/REV/18/19	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=12711	301 /verse/EST/1/8	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6444	301 /verse/JOS/22/17	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=21530	301 /verse/EZE/41/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=18519	301 /verse/ISA/43/13	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=16332	301 /verse/PSM/145/11	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=25796	301 /verse/LUK/20/16	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=29289	301 /verse/EPH/4/16	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=27162	301 /verse/ACT/7/45	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6826	301 /verse/JUG/10/14	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=11997	301 /verse/2CH/36/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=21394	301 /verse/EZE/36/34	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=17753	301 /verse/ISA/5/13	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=11341	301 /verse/2CH/7/16	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=28387	301 /verse/1CO/1/23	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6913	301 /verse/JUG/14/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=20674	301 /verse/EZE/11/18	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=25441	301 /verse/LUK/11/35	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=13958	301 /verse/PSM/2/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=9054	301 /verse/1KI/9/2	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=8136	301 /verse/2SA/5/3	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=25539	301 /verse/LUK/13/20	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=24429	301 /verse/MAK/6/21	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=20468	301 /verse/EZE/1/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=9087	301 /verse/1KI/10/7	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=21023	301 /verse/EZE/23/15	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=20190	301 /verse/JER/50/23	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=30463	301 /verse/1PE/4/16	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=5133	301 /verse/DEU/7/21	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=2894	301 /verse/LEV/7/14	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=11302	301 /verse/2CH/6/19	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=3388	301 /verse/LEV/22/18	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=29413	301 /verse/PHL/2/21	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=4521	301 /verse/NUM/26/31	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=19949	301 /verse/JER/40/7	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=18194	301 /verse/ISA/28/29	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=7340	301 /verse/1SA/6/8	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=26132	301 /verse/JHN/3/11	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=5124	301 /verse/DEU/7/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=27428	301 /verse/ACT/14/13	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=25438	301 /verse/LUK/11/32	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=19596	301 /verse/JER/26/23	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=17024	301 /verse/PRO/22/8	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=5048	301 /verse/DEU/4/43	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=2829	301 /verse/LEV/4/33	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=14563	301 /verse/PSM/42/7	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=22352	301 /verse/JOE/3/8	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=21406	301 /verse/EZE/37/8	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=17735	301 /verse/ISA/4/1	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=27479	301 /verse/ACT/15/36	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=14300	301 /verse/PSM/27/14	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=30167	301 /verse/HEB/10/33	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=29883	301 /verse/2TI/4/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=19024	301 /verse/JER/3/21	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=19850	301 /verse/JER/36/7	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=30866	301 /verse/REV/10/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=7852	301 /verse/1SA/24/12	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=2852	301 /verse/LEV/6/2	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=28717	301 /verse/1CO/14/38	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=17316	301 /verse/PRO/31/31	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=15690	301 /verse/PSM/106/38	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=19898	301 /verse/JER/38/2	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=13191	301 /verse/JOB/14/9	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=1463	301 /verse/GEN/48/11	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=26332	301 /verse/JHN/7/3	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=7716	301 /verse/1SA/19/9	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=25433	301 /verse/LUK/11/27	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=304	301 /verse/GEN/12/5	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=20766	301 /verse/EZE/16/3	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=14329	301 /verse/PSM/30/9	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=18251	301 /verse/ISA/30/33	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=11139	301 /verse/1CH/27/29	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6171	301 /verse/JOS/13/16	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=2309	301 /verse/EXO/28/15	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=22231	301 /verse/HOS/10/5	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=28886	301 /verse/2CO/5/8	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=29004	301 /verse/2CO/11/14	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=18323	301 /verse/ISA/35/2	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=28641	301 /verse/1CO/12/6	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=22762	301 /verse/HAB/2/13	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=30412	301 /verse/1PE/2/12	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=13077	301 /verse/JOB/9/25	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=10069	301 /verse/2KI/19/7	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=23522	301 /verse/MAT/12/32	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=16791	301 /verse/PRO/14/18	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=21627	301 /verse/EZE/44/27	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=13237	301 /verse/JOB/15/33	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=3360	301 /verse/LEV/21/14	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=3436	301 /verse/LEV/23/33	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=4465	301 /verse/NUM/24/18	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=29461	301 /verse/PHL/4/18	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=29873	301 /verse/2TI/4/2	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=26096	301 /verse/JHN/1/51	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=26154	301 /verse/JHN/3/33	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=13375	301 /verse/JOB/21/19	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=29685	301 /verse/2TS/3/6	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=4975	301 /verse/DEU/2/36	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=28633	301 /verse/1CO/11/32	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=15766	301 /verse/PSM/109/10	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=4982	301 /verse/DEU/3/6	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=11912	301 /verse/2CH/33/3	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=5510	301 /verse/DEU/23/9	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=22893	301 /verse/ZEC/1/14	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=3748	301 /verse/NUM/4/4	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=1672	301 /verse/EXO/6/16	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?ID=6225	301 /verse/JOS/15/22	sample dailyverse ID
+GET	/m/bible/dailyverse.jsp?ID=4633	301 /verse/NUM/29/24	sample dailyverse ID
+GET	/web/bible/dailyverse.jsp?date=20950225	301 /daily/2095-02-25	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20970712	301 /daily/2097-07-12	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20681022	301 /daily/2068-10-22	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20201108	301 /daily/2020-11-08	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20310712	301 /daily/2031-07-12	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20151224	301 /daily/2015-12-24	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20640819	301 /daily/2064-08-19	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20600503	301 /daily/2060-05-03	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20121020	301 /daily/2012-10-20	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20340204	301 /daily/2034-02-04	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20760422	301 /daily/2076-04-22	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20800601	301 /daily/2080-06-01	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20910421	301 /daily/2091-04-21	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20400122	301 /daily/2040-01-22	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20610506	301 /daily/2061-05-06	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20080217	301 /daily/2008-02-17	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20230528	301 /daily/2023-05-28	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20610710	301 /daily/2061-07-10	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20221115	301 /daily/2022-11-15	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20890716	301 /daily/2089-07-16	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20441219	301 /daily/2044-12-19	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20700611	301 /daily/2070-06-11	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20030611	301 /daily/2003-06-11	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20740509	301 /daily/2074-05-09	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20720203	301 /daily/2072-02-03	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20781224	301 /daily/2078-12-24	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20080118	301 /daily/2008-01-18	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20900920	301 /daily/2090-09-20	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20650323	301 /daily/2065-03-23	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20851010	301 /daily/2085-10-10	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20561113	301 /daily/2056-11-13	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20390820	301 /daily/2039-08-20	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20401024	301 /daily/2040-10-24	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20670820	301 /daily/2067-08-20	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20650501	301 /daily/2065-05-01	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20840922	301 /daily/2084-09-22	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20420611	301 /daily/2042-06-11	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20870417	301 /daily/2087-04-17	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20990819	301 /daily/2099-08-19	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20750912	301 /daily/2075-09-12	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20600929	301 /daily/2060-09-29	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20800417	301 /daily/2080-04-17	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20550727	301 /daily/2055-07-27	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20850716	301 /daily/2085-07-16	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20980419	301 /daily/2098-04-19	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20760109	301 /daily/2076-01-09	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20430513	301 /daily/2043-05-13	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20760709	301 /daily/2076-07-09	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20321221	301 /daily/2032-12-21	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20480923	301 /daily/2048-09-23	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20311126	301 /daily/2031-11-26	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20970818	301 /daily/2097-08-18	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20910626	301 /daily/2091-06-26	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20191026	301 /daily/2019-10-26	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20141224	301 /daily/2014-12-24	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20880611	301 /daily/2088-06-11	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20320925	301 /daily/2032-09-25	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20310202	301 /daily/2031-02-02	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20310125	301 /daily/2031-01-25	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20810804	301 /daily/2081-08-04	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20680611	301 /daily/2068-06-11	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20560425	301 /daily/2056-04-25	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20820529	301 /daily/2082-05-29	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20120716	301 /daily/2012-07-16	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20721223	301 /daily/2072-12-23	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20330924	301 /daily/2033-09-24	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20010417	301 /daily/2001-04-17	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20930916	301 /daily/2093-09-16	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20980802	301 /daily/2098-08-02	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20580316	301 /daily/2058-03-16	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20731024	301 /daily/2073-10-24	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20740717	301 /daily/2074-07-17	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20060926	301 /daily/2006-09-26	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20960503	301 /daily/2096-05-03	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20420215	301 /daily/2042-02-15	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20500529	301 /daily/2050-05-29	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20460328	301 /daily/2046-03-28	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20590110	301 /daily/2059-01-10	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20500312	301 /daily/2050-03-12	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20720908	301 /daily/2072-09-08	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20700220	301 /daily/2070-02-20	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20311119	301 /daily/2031-11-19	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20590622	301 /daily/2059-06-22	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20670821	301 /daily/2067-08-21	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20580427	301 /daily/2058-04-27	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20711229	301 /daily/2071-12-29	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20430407	301 /daily/2043-04-07	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20691112	301 /daily/2069-11-12	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20700109	301 /daily/2070-01-09	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20010127	301 /daily/2001-01-27	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20431026	301 /daily/2043-10-26	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20200929	301 /daily/2020-09-29	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20270312	301 /daily/2027-03-12	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20120717	301 /daily/2012-07-17	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20550103	301 /daily/2055-01-03	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20420702	301 /daily/2042-07-02	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20910603	301 /daily/2091-06-03	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20240920	301 /daily/2024-09-20	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20871207	301 /daily/2087-12-07	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20321208	301 /daily/2032-12-08	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20791102	301 /daily/2079-11-02	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20870224	301 /daily/2087-02-24	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20330813	301 /daily/2033-08-13	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20340207	301 /daily/2034-02-07	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20080516	301 /daily/2008-05-16	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20750715	301 /daily/2075-07-15	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20150427	301 /daily/2015-04-27	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20380707	301 /daily/2038-07-07	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20991123	301 /daily/2099-11-23	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20810518	301 /daily/2081-05-18	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20080710	301 /daily/2008-07-10	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20051021	301 /daily/2005-10-21	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20330810	301 /daily/2033-08-10	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20120128	301 /daily/2012-01-28	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20300116	301 /daily/2030-01-16	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20890525	301 /daily/2089-05-25	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20520906	301 /daily/2052-09-06	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20930219	301 /daily/2093-02-19	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20370919	301 /daily/2037-09-19	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20120919	301 /daily/2012-09-19	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20780330	301 /daily/2078-03-30	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20480727	301 /daily/2048-07-27	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20080920	301 /daily/2008-09-20	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20330711	301 /daily/2033-07-11	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20630205	301 /daily/2063-02-05	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20930824	301 /daily/2093-08-24	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20501208	301 /daily/2050-12-08	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20971116	301 /daily/2097-11-16	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20990525	301 /daily/2099-05-25	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20250808	301 /daily/2025-08-08	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20400512	301 /daily/2040-05-12	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20260626	301 /daily/2026-06-26	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20450527	301 /daily/2045-05-27	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20970317	301 /daily/2097-03-17	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20730322	301 /daily/2073-03-22	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20230420	301 /daily/2023-04-20	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20641031	301 /daily/2064-10-31	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20900722	301 /daily/2090-07-22	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20260502	301 /daily/2026-05-02	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20100730	301 /daily/2010-07-30	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20611029	301 /daily/2061-10-29	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20050724	301 /daily/2005-07-24	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20270630	301 /daily/2027-06-30	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20740505	301 /daily/2074-05-05	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20131218	301 /daily/2013-12-18	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20951125	301 /daily/2095-11-25	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20930331	301 /daily/2093-03-31	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20480211	301 /daily/2048-02-11	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20590509	301 /daily/2059-05-09	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20000414	301 /daily/2000-04-14	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20080219	301 /daily/2008-02-19	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20770313	301 /daily/2077-03-13	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20061103	301 /daily/2006-11-03	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20410923	301 /daily/2041-09-23	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20950513	301 /daily/2095-05-13	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20530301	301 /daily/2053-03-01	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20781223	301 /daily/2078-12-23	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20020302	301 /daily/2002-03-02	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20720528	301 /daily/2072-05-28	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20600331	301 /daily/2060-03-31	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20631215	301 /daily/2063-12-15	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20780506	301 /daily/2078-05-06	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20900921	301 /daily/2090-09-21	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20670720	301 /daily/2067-07-20	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20190217	301 /daily/2019-02-17	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20591025	301 /daily/2059-10-25	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20951216	301 /daily/2095-12-16	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20680320	301 /daily/2068-03-20	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20730415	301 /daily/2073-04-15	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20570514	301 /daily/2057-05-14	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20520228	301 /daily/2052-02-28	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20170622	301 /daily/2017-06-22	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20161020	301 /daily/2016-10-20	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20120701	301 /daily/2012-07-01	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20070618	301 /daily/2007-06-18	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20160403	301 /daily/2016-04-03	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20340926	301 /daily/2034-09-26	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20680813	301 /daily/2068-08-13	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20730107	301 /daily/2073-01-07	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20971104	301 /daily/2097-11-04	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20650816	301 /daily/2065-08-16	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20660914	301 /daily/2066-09-14	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20010211	301 /daily/2001-02-11	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20820611	301 /daily/2082-06-11	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20830207	301 /daily/2083-02-07	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20940119	301 /daily/2094-01-19	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20530128	301 /daily/2053-01-28	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20601008	301 /daily/2060-10-08	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20380622	301 /daily/2038-06-22	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20660110	301 /daily/2066-01-10	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20580718	301 /daily/2058-07-18	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20710406	301 /daily/2071-04-06	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20020331	301 /daily/2002-03-31	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20730112	301 /daily/2073-01-12	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20010529	301 /daily/2001-05-29	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20190728	301 /daily/2019-07-28	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20400227	301 /daily/2040-02-27	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20060717	301 /daily/2006-07-17	sample dailyverse date
+GET	/m/bible/dailyverse.jsp?date=20931214	301 /daily/2093-12-14	sample dailyverse date
+GET	/web/bible/dailyverse.jsp?date=20880124	301 /daily/2088-01-24	sample dailyverse date
+GET	/chapter/2KI/2?v=CCB	200	page chapter
+GET	/chapter/2JN/1	200	page chapter
+GET	/chapter/1CO/11?v=LU	200	page chapter
+GET	/chapter/2SA/22?v=LU	200	page chapter
+GET	/chapter/1PE/2?v=CCB	200	page chapter
+GET	/chapter/JUG/3?v=CCB	200	page chapter
+GET	/chapter/TIT/1?v=NCV	200	page chapter
+GET	/chapter/2SA/14?v=NCV	200	page chapter
+GET	/chapter/DAN/1?v=CNLT	200	page chapter
+GET	/chapter/JOS/4?v=LU	200	page chapter
+GET	/chapter/MAL/4	200	page chapter
+GET	/chapter/1TS/3?v=CNLT	200	page chapter
+GET	/chapter/OBA/1	200	page chapter
+GET	/chapter/1KI/21	200	page chapter
+GET	/chapter/2TS/3?v=CNLT	200	page chapter
+GET	/chapter/RUT/4?v=CNLT	200	page chapter
+GET	/chapter/1JN/5?v=CCB	200	page chapter
+GET	/chapter/TIT/2?v=NCV	200	page chapter
+GET	/chapter/RUT/2	200	page chapter
+GET	/chapter/3JN/1?v=LU	200	page chapter
+GET	/chapter/MIC/1	200	page chapter
+GET	/chapter/MAK/14?v=CNLT	200	page chapter
+GET	/chapter/1PE/5	200	page chapter
+GET	/chapter/GAL/5	200	page chapter
+GET	/chapter/EST/1?v=NCV	200	page chapter
+GET	/chapter/GAL/5?v=CNLT	200	page chapter
+GET	/chapter/EST/2?v=CCB	200	page chapter
+GET	/chapter/2JN/1?v=CCB	200	page chapter
+GET	/chapter/EZE/44?v=LU	200	page chapter
+GET	/chapter/JHN/4	200	page chapter
+GET	/chapter/DEU/19?v=NCV	200	page chapter
+GET	/chapter/JUG/21?v=CCB	200	page chapter
+GET	/chapter/DEU/34?v=CCB	200	page chapter
+GET	/chapter/2CH/19?v=NCV	200	page chapter
+GET	/chapter/1CO/15	200	page chapter
+GET	/chapter/MAT/11?v=CNLT	200	page chapter
+GET	/chapter/3JN/1?v=CNLT	200	page chapter
+GET	/chapter/JUG/8?v=LU	200	page chapter
+GET	/chapter/MAK/2	200	page chapter
+GET	/chapter/JOE/1?v=CNLT	200	page chapter
+GET	/chapter/DEU/18	200	page chapter
+GET	/chapter/EZR/10	200	page chapter
+GET	/chapter/1JN/1?v=CCB	200	page chapter
+GET	/chapter/TIT/3	200	page chapter
+GET	/chapter/LUK/17?v=NCV	200	page chapter
+GET	/chapter/2TS/2?v=LU	200	page chapter
+GET	/chapter/2PE/1	200	page chapter
+GET	/chapter/MAL/1?v=CNLT	200	page chapter
+GET	/chapter/HOS/1?v=CCB	200	page chapter
+GET	/chapter/2JN/1?v=LU	200	page chapter
+GET	/chapter/1PE/5?v=CNLT	200	page chapter
+GET	/chapter/LAM/3?v=LU	200	page chapter
+GET	/chapter/1TI/2	200	page chapter
+GET	/chapter/JUD/1	200	page chapter
+GET	/chapter/1CO/13?v=NCV	200	page chapter
+GET	/chapter/JON/1	200	page chapter
+GET	/chapter/DEU/26	200	page chapter
+GET	/chapter/MAT/17	200	page chapter
+GET	/chapter/ROM/3	200	page chapter
+GET	/chapter/RUT/1?v=CNLT	200	page chapter
+GET	/chapter/JER/38	200	page chapter
+GET	/chapter/3JN/1?v=NCV	200	page chapter
+GET	/chapter/EZR/6?v=CCB	200	page chapter
+GET	/chapter/2SA/19	200	page chapter
+GET	/chapter/2KI/21?v=CCB	200	page chapter
+GET	/chapter/MAK/7?v=CCB	200	page chapter
+GET	/chapter/DEU/32	200	page chapter
+GET	/chapter/1SA/25?v=LU	200	page chapter
+GET	/chapter/1TI/4	200	page chapter
+GET	/chapter/REV/17	200	page chapter
+GET	/chapter/1KI/20	200	page chapter
+GET	/chapter/SON/7	200	page chapter
+GET	/chapter/RUT/4?v=LU	200	page chapter
+GET	/chapter/EST/5?v=LU	200	page chapter
+GET	/chapter/OBA/1?v=LU	200	page chapter
+GET	/chapter/PHL/4	200	page chapter
+GET	/chapter/LEV/17	200	page chapter
+GET	/chapter/2CH/34?v=CCB	200	page chapter
+GET	/chapter/REV/21?v=LU	200	page chapter
+GET	/chapter/2CH/29?v=NCV	200	page chapter
+GET	/chapter/2CH/24	200	page chapter
+GET	/chapter/1CO/9?v=LU	200	page chapter
+GET	/chapter/LUK/18	200	page chapter
+GET	/chapter/2JN/1	200	page chapter
+GET	/chapter/2CO/12	200	page chapter
+GET	/chapter/JON/4?v=CNLT	200	page chapter
+GET	/chapter/2CH/21?v=CNLT	200	page chapter
+GET	/chapter/ECC/9?v=CCB	200	page chapter
+GET	/chapter/ZEP/3?v=NCV	200	page chapter
+GET	/chapter/NAH/2?v=CNLT	200	page chapter
+GET	/chapter/JOS/18	200	page chapter
+GET	/chapter/DAN/12?v=NCV	200	page chapter
+GET	/chapter/1SA/4?v=CCB	200	page chapter
+GET	/chapter/HEB/5?v=CNLT	200	page chapter
+GET	/chapter/1TI/2	200	page chapter
+GET	/chapter/HAG/2	200	page chapter
+GET	/chapter/ZEC/7?v=CCB	200	page chapter
+GET	/chapter/1TS/3?v=LU	200	page chapter
+GET	/chapter/JOS/17?v=NCV	200	page chapter
+GET	/chapter/EZE/32?v=CCB	200	page chapter
+GET	/chapter/NUM/36?v=CNLT	200	page chapter
+GET	/chapter/EZE/48	200	page chapter
+GET	/chapter/1CO/2	200	page chapter
+GET	/chapter/1KI/19?v=CCB	200	page chapter
+GET	/chapter/1CO/12?v=LU	200	page chapter
+GET	/chapter/2KI/15	200	page chapter
+GET	/chapter/JOE/3	200	page chapter
+GET	/chapter/2CO/11?v=CNLT	200	page chapter
+GET	/chapter/JOB/18	200	page chapter
+GET	/chapter/LAM/2?v=CCB	200	page chapter
+GET	/chapter/TIT/2?v=CNLT	200	page chapter
+GET	/chapter/MIC/1?v=CNLT	200	page chapter
+GET	/chapter/AMO/5?v=CNLT	200	page chapter
+GET	/chapter/JHN/6	200	page chapter
+GET	/chapter/DAN/10?v=CNLT	200	page chapter
+GET	/chapter/LEV/24	200	page chapter
+GET	/chapter/EZE/27?v=CCB	200	page chapter
+GET	/chapter/ISA/13?v=LU	200	page chapter
+GET	/chapter/SON/3	200	page chapter
+GET	/chapter/MAL/3?v=CNLT	200	page chapter
+GET	/chapter/ROM/10?v=CNLT	200	page chapter
+GET	/chapter/JUG/8	200	page chapter
+GET	/chapter/2CO/13?v=CNLT	200	page chapter
+GET	/chapter/1KI/22	200	page chapter
+GET	/chapter/HAB/1?v=LU	200	page chapter
+GET	/chapter/2SA/13	200	page chapter
+GET	/chapter/2KI/9?v=CCB	200	page chapter
+GET	/chapter/1CO/16?v=CNLT	200	page chapter
+GET	/chapter/JOB/22?v=NCV	200	page chapter
+GET	/chapter/HOS/2?v=CCB	200	page chapter
+GET	/chapter/EST/3	200	page chapter
+GET	/chapter/HOS/13?v=CCB	200	page chapter
+GET	/chapter/MON/1?v=NCV	200	page chapter
+GET	/chapter/HAB/1	200	page chapter
+GET	/chapter/1CO/14?v=LU	200	page chapter
+GET	/chapter/1TS/5?v=LU	200	page chapter
+GET	/chapter/PSM/107	200	page chapter
+GET	/chapter/LAM/2?v=CCB	200	page chapter
+GET	/chapter/LEV/3?v=CCB	200	page chapter
+GET	/chapter/1SA/5?v=LU	200	page chapter
+GET	/chapter/MON/1?v=NCV	200	page chapter
+GET	/chapter/2TI/3	200	page chapter
+GET	/chapter/JON/1?v=CCB	200	page chapter
+GET	/chapter/ZEC/10?v=CNLT	200	page chapter
+GET	/chapter/COL/3?v=LU	200	page chapter
+GET	/chapter/ACT/5?v=NCV	200	page chapter
+GET	/chapter/NUM/34?v=CCB	200	page chapter
+GET	/chapter/2TS/3?v=CNLT	200	page chapter
+GET	/chapter/1JN/5?v=LU	200	page chapter
+GET	/chapter/JUG/10	200	page chapter
+GET	/chapter/JOS/9	200	page chapter
+GET	/chapter/MON/1?v=LU	200	page chapter
+GET	/chapter/RUT/4	200	page chapter
+GET	/chapter/ACT/23?v=CNLT	200	page chapter
+GET	/chapter/PHL/3?v=LU	200	page chapter
+GET	/chapter/JOE/3?v=CNLT	200	page chapter
+GET	/chapter/SON/1	200	page chapter
+GET	/chapter/NEH/8	200	page chapter
+GET	/chapter/SON/7?v=NCV	200	page chapter
+GET	/chapter/2KI/7	200	page chapter
+GET	/chapter/EPH/1?v=CNLT	200	page chapter
+GET	/chapter/2KI/5?v=NCV	200	page chapter
+GET	/chapter/ROM/5	200	page chapter
+GET	/chapter/2KI/6	200	page chapter
+GET	/chapter/HAB/2?v=CCB	200	page chapter
+GET	/chapter/1CH/11?v=CCB	200	page chapter
+GET	/chapter/JAS/2?v=CNLT	200	page chapter
+GET	/chapter/JOS/5?v=CNLT	200	page chapter
+GET	/chapter/SON/4?v=LU	200	page chapter
+GET	/chapter/HOS/13?v=NCV	200	page chapter
+GET	/chapter/HOS/12?v=LU	200	page chapter
+GET	/chapter/OBA/1	200	page chapter
+GET	/chapter/1CO/7	200	page chapter
+GET	/chapter/REV/3?v=LU	200	page chapter
+GET	/chapter/HAG/2?v=NCV	200	page chapter
+GET	/chapter/ZEC/12?v=NCV	200	page chapter
+GET	/chapter/COL/1	200	page chapter
+GET	/chapter/JUD/1	200	page chapter
+GET	/chapter/DEU/34	200	page chapter
+GET	/chapter/PRO/23	200	page chapter
+GET	/chapter/JER/39	200	page chapter
+GET	/chapter/RUT/3	200	page chapter
+GET	/chapter/OBA/1?v=LU	200	page chapter
+GET	/chapter/NAH/2?v=CNLT	200	page chapter
+GET	/chapter/1PE/3?v=NCV	200	page chapter
+GET	/chapter/GEN/34?v=NCV	200	page chapter
+GET	/chapter/NEH/11	200	page chapter
+GET	/chapter/OBA/1?v=LU	200	page chapter
+GET	/chapter/ZEP/2?v=NCV	200	page chapter
+GET	/chapter/NUM/17	200	page chapter
+GET	/chapter/1PE/5?v=CNLT	200	page chapter
+GET	/chapter/JOE/3	200	page chapter
+GET	/chapter/LAM/5?v=NCV	200	page chapter
+GET	/chapter/2CH/30	200	page chapter
+GET	/chapter/ISA/23?v=LU	200	page chapter
+GET	/chapter/GAL/3?v=CNLT	200	page chapter
+GET	/chapter/2CH/3?v=NCV	200	page chapter
+GET	/chapter/NUM/15?v=LU	200	page chapter
+GET	/chapter/ROM/1?v=CNLT	200	page chapter
+GET	/chapter/JHN/1	200	page chapter
+GET	/chapter/EXO/41	404	page chapter 超出章數
+GET	/chapter/ROM/17	404	page chapter 超出章數
+GET	/chapter/1TS/6	404	page chapter 超出章數
+GET	/chapter/DAN/13	404	page chapter 超出章數
+GET	/chapter/JUG/22	404	page chapter 超出章數
+GET	/chapter/DEU/35	404	page chapter 超出章數
+GET	/chapter/DEU/35	404	page chapter 超出章數
+GET	/chapter/HEB/14	404	page chapter 超出章數
+GET	/chapter/2TI/5	404	page chapter 超出章數
+GET	/chapter/LUK/25	404	page chapter 超出章數
+GET	/chapter/ZEC/15	404	page chapter 超出章數
+GET	/chapter/1JN/6	404	page chapter 超出章數
+GET	/chapter/LUK/25	404	page chapter 超出章數
+GET	/chapter/PHL/5	404	page chapter 超出章數
+GET	/chapter/2CO/14	404	page chapter 超出章數
+GET	/chapter/2CH/37	404	page chapter 超出章數
+GET	/chapter/JOB/43	404	page chapter 超出章數
+GET	/chapter/1TS/6	404	page chapter 超出章數
+GET	/chapter/REV/23	404	page chapter 超出章數
+GET	/chapter/ZEC/15	404	page chapter 超出章數
+GET	/chapter/1CH/30	404	page chapter 超出章數
+GET	/chapter/DAN/13	404	page chapter 超出章數
+GET	/chapter/JHN/22	404	page chapter 超出章數
+GET	/chapter/PRO/32	404	page chapter 超出章數
+GET	/chapter/EPH/7	404	page chapter 超出章數
+GET	/chapter/2SA/25	404	page chapter 超出章數
+GET	/chapter/SON/9	404	page chapter 超出章數
+GET	/chapter/PSM/151	404	page chapter 超出章數
+GET	/chapter/EZR/11	404	page chapter 超出章數
+GET	/chapter/JOS/25	404	page chapter 超出章數
+GET	/chapter/JUG/22	404	page chapter 超出章數
+GET	/chapter/GAL/7	404	page chapter 超出章數
+GET	/chapter/2SA/25	404	page chapter 超出章數
+GET	/chapter/LUK/25	404	page chapter 超出章數
+GET	/chapter/ISA/67	404	page chapter 超出章數
+GET	/chapter/JOS/25	404	page chapter 超出章數
+GET	/chapter/JOS/25	404	page chapter 超出章數
+GET	/chapter/2TS/4	404	page chapter 超出章數
+GET	/chapter/1TI/7	404	page chapter 超出章數
+GET	/chapter/REV/23	404	page chapter 超出章數
+GET	/chapter/EPH/7	404	page chapter 超出章數
+GET	/chapter/EZR/11	404	page chapter 超出章數
+GET	/chapter/2TS/4	404	page chapter 超出章數
+GET	/chapter/JOS/25	404	page chapter 超出章數
+GET	/chapter/REV/23	404	page chapter 超出章數
+GET	/chapter/RUT/5	404	page chapter 超出章數
+GET	/chapter/PSM/151	404	page chapter 超出章數
+GET	/chapter/ACT/29	404	page chapter 超出章數
+GET	/chapter/2TS/4	404	page chapter 超出章數
+GET	/chapter/MON/2	404	page chapter 超出章數
+GET	/verse/NUM/11/21	200	page verse
+GET	/verse/2KI/25/27	200	page verse
+GET	/verse/2SA/13/7	200	page verse
+GET	/verse/JOB/36/21	200	page verse
+GET	/verse/EXO/32/6	200	page verse
+GET	/verse/GEN/8/17	200	page verse
+GET	/verse/EZR/2/13	200	page verse
+GET	/verse/LUK/8/2	200	page verse
+GET	/verse/GEN/48/20	200	page verse
+GET	/verse/GEN/3/20	200	page verse
+GET	/verse/PSM/108/2	200	page verse
+GET	/verse/JER/30/2	200	page verse
+GET	/verse/LUK/22/26	200	page verse
+GET	/verse/JOB/18/17	200	page verse
+GET	/verse/LUK/4/14	200	page verse
+GET	/verse/LEV/15/14	200	page verse
+GET	/verse/GEN/42/18	200	page verse
+GET	/verse/JAS/1/20	200	page verse
+GET	/verse/NUM/11/26	200	page verse
+GET	/verse/JUG/8/6	200	page verse
+GET	/verse/ISA/49/17	200	page verse
+GET	/verse/MAT/13/9	200	page verse
+GET	/verse/JOB/22/27	200	page verse
+GET	/verse/GEN/13/12	200	page verse
+GET	/verse/EZE/33/19	200	page verse
+GET	/verse/PRO/3/10	200	page verse
+GET	/verse/EZE/7/26	200	page verse
+GET	/verse/JOB/22/6	200	page verse
+GET	/verse/MAT/18/19	200	page verse
+GET	/verse/LEV/21/23	200	page verse
+GET	/verse/EZE/33/1	200	page verse
+GET	/verse/MAK/10/6	200	page verse
+GET	/verse/2SA/7/8	200	page verse
+GET	/verse/GEN/24/58	200	page verse
+GET	/verse/LEV/14/8	200	page verse
+GET	/verse/NUM/29/30	200	page verse
+GET	/verse/EST/8/3	200	page verse
+GET	/verse/ISA/23/9	200	page verse
+GET	/verse/PSM/85/9	200	page verse
+GET	/verse/JOB/39/11	200	page verse
+GET	/verse/1SA/17/31	200	page verse
+GET	/verse/1SA/1/16	200	page verse
+GET	/verse/NEH/3/16	200	page verse
+GET	/verse/PSM/113/2	200	page verse
+GET	/verse/DEU/17/4	200	page verse
+GET	/verse/2KI/17/34	200	page verse
+GET	/verse/ACT/7/22	200	page verse
+GET	/verse/ISA/36/15	200	page verse
+GET	/verse/JHN/10/26	200	page verse
+GET	/verse/NEH/10/26	200	page verse
+GET	/verse/LUK/6/31	200	page verse
+GET	/verse/NEH/11/26	200	page verse
+GET	/verse/NUM/5/19	200	page verse
+GET	/verse/LUK/19/13	200	page verse
+GET	/verse/PSM/17/8	200	page verse
+GET	/verse/ISA/23/16	200	page verse
+GET	/verse/PRO/30/7	200	page verse
+GET	/verse/NUM/7/73	200	page verse
+GET	/verse/JOS/12/7	200	page verse
+GET	/verse/PSM/6/4	200	page verse
+GET	/verse/ACT/24/24	200	page verse
+GET	/verse/2CH/3/1	200	page verse
+GET	/verse/JHN/9/19	200	page verse
+GET	/verse/2KI/25/30	200	page verse
+GET	/verse/PSM/132/8	200	page verse
+GET	/verse/1CO/6/7	200	page verse
+GET	/verse/1CH/20/7	200	page verse
+GET	/verse/EXO/2/21	200	page verse
+GET	/verse/2SA/10/15	200	page verse
+GET	/verse/EZE/37/6	200	page verse
+GET	/verse/EZE/18/19	200	page verse
+GET	/verse/ISA/2/12	200	page verse
+GET	/verse/HAG/2/2	200	page verse
+GET	/verse/NUM/19/5	200	page verse
+GET	/verse/GEN/27/8	200	page verse
+GET	/verse/PSM/34/15	200	page verse
+GET	/verse/JER/6/27	200	page verse
+GET	/verse/ISA/24/1	200	page verse
+GET	/verse/NUM/35/34	200	page verse
+GET	/verse/PRO/7/22	200	page verse
+GET	/verse/LUK/7/9	200	page verse
+GET	/verse/EZE/27/9	200	page verse
+GET	/verse/2CH/34/16	200	page verse
+GET	/verse/1CH/12/5	200	page verse
+GET	/verse/PSM/24/5	200	page verse
+GET	/verse/2KI/1/16	200	page verse
+GET	/verse/NUM/4/12	200	page verse
+GET	/verse/2KI/25/26	200	page verse
+GET	/verse/2SA/12/7	200	page verse
+GET	/verse/PSM/97/3	200	page verse
+GET	/verse/1CO/15/56	200	page verse
+GET	/verse/EZR/10/36	200	page verse
+GET	/verse/JER/7/24	200	page verse
+GET	/verse/HOS/8/5	200	page verse
+GET	/verse/ISA/39/3	200	page verse
+GET	/verse/LEV/13/35	200	page verse
+GET	/verse/MAT/24/50	200	page verse
+GET	/verse/DEU/22/23	200	page verse
+GET	/verse/ACT/17/32	200	page verse
+GET	/verse/1SA/10/25	200	page verse
+GET	/verse/PSM/78/45	200	page verse
+GET	/verse/GAL/3/12	200	page verse
+GET	/verse/JOB/8/4	200	page verse
+GET	/verse/1CO/3/11	200	page verse
+GET	/verse/DEU/2/32	200	page verse
+GET	/verse/2CH/29/35	200	page verse
+GET	/verse/DEU/12/30	200	page verse
+GET	/verse/JUD/1/12	200	page verse
+GET	/verse/1CO/15/18	200	page verse
+GET	/verse/PSM/101/8	200	page verse
+GET	/verse/1SA/14/47	200	page verse
+GET	/verse/JOB/39/13	200	page verse
+GET	/verse/JHN/1/27	200	page verse
+GET	/verse/EPH/1/10	200	page verse
+GET	/verse/EZE/23/19	200	page verse
+GET	/verse/2SA/13/17	200	page verse
+GET	/verse/JER/1/18	200	page verse
+GET	/verse/ACT/1/4	200	page verse
+GET	/verse/1KI/22/13	200	page verse
+GET	/verse/GEN/43/33	200	page verse
+GET	/verse/EXO/4/1	200	page verse
+GET	/verse/AMO/1/1	200	page verse
+GET	/verse/1KI/14/21	200	page verse
+GET	/verse/2TI/2/23	200	page verse
+GET	/verse/1CH/6/76	200	page verse
+GET	/verse/ECC/9/15	200	page verse
+GET	/verse/1SA/16/14	200	page verse
+GET	/verse/JUG/20/8	200	page verse
+GET	/verse/ISA/3/24	200	page verse
+GET	/verse/PRO/10/27	200	page verse
+GET	/verse/1JN/4/21	200	page verse
+GET	/verse/JER/19/12	200	page verse
+GET	/verse/EZR/10/4	200	page verse
+GET	/verse/EXO/38/11	200	page verse
+GET	/verse/EXO/7/19	200	page verse
+GET	/verse/EZE/31/9	200	page verse
+GET	/verse/2SA/19/31	200	page verse
+GET	/verse/ISA/30/19	200	page verse
+GET	/verse/MAT/9/19	200	page verse
+GET	/verse/JOS/19/45	200	page verse
+GET	/verse/EZE/44/16	200	page verse
+GET	/verse/EXO/16/24	200	page verse
+GET	/verse/2KI/6/18	200	page verse
+GET	/verse/1CH/21/4	200	page verse
+GET	/verse/1CH/17/8	200	page verse
+GET	/verse/JOB/22/15	200	page verse
+GET	/verse/EZE/3/21	200	page verse
+GET	/verse/MAK/9/21	200	page verse
+GET	/verse/HEB/1/2	200	page verse
+GET	/verse/NUM/11/24	200	page verse
+GET	/verse/PSM/78/65	200	page verse
+GET	/verse/GEN/46/15	200	page verse
+GET	/verse/DAN/5/27	200	page verse
+GET	/verse/HAG/1/7	200	page verse
+GET	/verse/1CH/9/6	200	page verse
+GET	/verse/ZEC/14/13	200	page verse
+GET	/verse/JUG/10/6	200	page verse
+GET	/verse/ACT/18/5	200	page verse
+GET	/verse/GAL/3/18	200	page verse
+GET	/verse/EZR/2/21	200	page verse
+GET	/verse/NEH/12/40	200	page verse
+GET	/verse/PSM/49/12	200	page verse
+GET	/verse/ISA/28/11	200	page verse
+GET	/verse/1SA/31/2	200	page verse
+GET	/verse/EZE/3/11	200	page verse
+GET	/verse/PSM/78/11	200	page verse
+GET	/verse/JOB/10/19	200	page verse
+GET	/verse/JHN/11/57	200	page verse
+GET	/verse/MAT/7/14	200	page verse
+GET	/verse/NUM/7/55	200	page verse
+GET	/verse/JOS/6/10	200	page verse
+GET	/verse/DEU/19/12	200	page verse
+GET	/verse/GEN/38/20	200	page verse
+GET	/verse/LUK/12/4	200	page verse
+GET	/verse/DAN/4/2	200	page verse
+GET	/verse/NUM/34/20	200	page verse
+GET	/verse/JER/1/10	200	page verse
+GET	/verse/GEN/24/66	200	page verse
+GET	/verse/EZE/43/17	200	page verse
+GET	/verse/2SA/13/1	200	page verse
+GET	/verse/LEV/6/15	200	page verse
+GET	/verse/JHN/8/6	200	page verse
+GET	/verse/PSM/107/30	200	page verse
+GET	/verse/1CH/8/16	200	page verse
+GET	/verse/LEV/25/13	200	page verse
+GET	/verse/MIC/3/9	200	page verse
+GET	/verse/PSM/74/13	200	page verse
+GET	/verse/PRO/5/4	200	page verse
+GET	/verse/PSM/51/4	200	page verse
+GET	/verse/HOS/1/4	200	page verse
+GET	/verse/JHN/18/34	200	page verse
+GET	/verse/EZE/15/5	200	page verse
+GET	/verse/MAT/21/45	200	page verse
+GET	/verse/GEN/10/25	200	page verse
+GET	/verse/1SA/30/14	200	page verse
+GET	/verse/1TI/3/1	200	page verse
+GET	/verse/2SA/11/27	200	page verse
+GET	/verse/JER/15/20	200	page verse
+GET	/verse/EXO/29/39	200	page verse
+GET	/verse/EXO/4/31	200	page verse
+GET	/verse/JHN/6/16/en	200	page verse en
+GET	/verse/2CH/29/20/en	200	page verse en
+GET	/verse/JER/31/10/en	200	page verse en
+GET	/verse/EXO/8/11/en	200	page verse en
+GET	/verse/PRO/10/29/en	200	page verse en
+GET	/verse/MAT/9/10/en	200	page verse en
+GET	/verse/COL/4/18/en	200	page verse en
+GET	/verse/2CH/27/5/en	200	page verse en
+GET	/verse/PSM/94/1/en	200	page verse en
+GET	/verse/JON/1/10/en	200	page verse en
+GET	/verse/ACT/14/18/en	200	page verse en
+GET	/verse/LUK/3/5/en	200	page verse en
+GET	/verse/JOS/13/16/en	200	page verse en
+GET	/verse/PSM/22/4/en	200	page verse en
+GET	/verse/NUM/16/6/en	200	page verse en
+GET	/verse/1PE/3/14/en	200	page verse en
+GET	/verse/REV/5/3/en	200	page verse en
+GET	/verse/DAN/12/10/en	200	page verse en
+GET	/verse/LUK/14/30/en	200	page verse en
+GET	/verse/EXO/38/23/en	200	page verse en
+GET	/verse/PSM/89/1/en	200	page verse en
+GET	/verse/MAT/10/21/en	200	page verse en
+GET	/verse/EZE/44/31/en	200	page verse en
+GET	/verse/JAS/5/19/en	200	page verse en
+GET	/verse/PSM/19/8/en	200	page verse en
+GET	/verse/JHN/16/20/en	200	page verse en
+GET	/verse/JER/38/10/en	200	page verse en
+GET	/verse/2KI/4/27/en	200	page verse en
+GET	/verse/JER/26/7/en	200	page verse en
+GET	/verse/EZR/1/11/en	200	page verse en
+GET	/verse/NUM/28/1/en	200	page verse en
+GET	/verse/MAT/18/14/en	200	page verse en
+GET	/verse/1KI/9/8/en	200	page verse en
+GET	/verse/LUK/7/49/en	200	page verse en
+GET	/verse/DEU/4/44/en	200	page verse en
+GET	/verse/MAT/23/16/en	200	page verse en
+GET	/verse/ECC/4/1/en	200	page verse en
+GET	/verse/MAT/23/30/en	200	page verse en
+GET	/verse/EZR/8/8/en	200	page verse en
+GET	/verse/1KI/5/13/en	200	page verse en
+GET	/verse/MIC/1/12/en	200	page verse en
+GET	/verse/GEN/34/24/en	200	page verse en
+GET	/verse/1SA/8/20/en	200	page verse en
+GET	/verse/MAT/12/32/en	200	page verse en
+GET	/verse/JOB/24/20/en	200	page verse en
+GET	/verse/PRO/31/21/en	200	page verse en
+GET	/verse/2SA/13/12/en	200	page verse en
+GET	/verse/2KI/21/6/en	200	page verse en
+GET	/verse/GEN/45/14/en	200	page verse en
+GET	/verse/NUM/6/14/en	200	page verse en
+GET	/verse/ACT/1/20/en	200	page verse en
+GET	/verse/JER/19/10/en	200	page verse en
+GET	/verse/1TI/6/14/en	200	page verse en
+GET	/verse/EXO/40/17/en	200	page verse en
+GET	/verse/JHN/11/34/en	200	page verse en
+GET	/verse/1KI/6/26/en	200	page verse en
+GET	/verse/LUK/12/16/en	200	page verse en
+GET	/verse/LUK/19/10/en	200	page verse en
+GET	/verse/PRO/24/29/en	200	page verse en
+GET	/verse/JUG/9/10/en	200	page verse en
+GET	/verse/DAN/10/18/en	200	page verse en
+GET	/verse/GEN/36/19/en	200	page verse en
+GET	/verse/JER/19/2/en	200	page verse en
+GET	/verse/1SA/26/10/en	200	page verse en
+GET	/verse/PSM/106/41/en	200	page verse en
+GET	/verse/PSM/9/10/en	200	page verse en
+GET	/verse/GEN/35/13/en	200	page verse en
+GET	/verse/EST/2/17/en	200	page verse en
+GET	/verse/JER/8/9/en	200	page verse en
+GET	/verse/JUG/20/37/en	200	page verse en
+GET	/verse/JUG/10/10/en	200	page verse en
+GET	/verse/GEN/7/8/en	200	page verse en
+GET	/verse/DAN/2/11/en	200	page verse en
+GET	/verse/PSM/129/5/en	200	page verse en
+GET	/verse/JOB/4/1/en	200	page verse en
+GET	/verse/ISA/61/9/en	200	page verse en
+GET	/verse/EZE/21/19/en	200	page verse en
+GET	/verse/EZE/40/3/en	200	page verse en
+GET	/verse/PSM/85/11/en	200	page verse en
+GET	/verse/2CH/5/5/en	200	page verse en
+GET	/verse/NEH/4/15/en	200	page verse en
+GET	/verse/JHN/7/35/en	200	page verse en
+GET	/verse/1CH/14/9/en	200	page verse en
+GET	/verse/LEV/5/6/en	200	page verse en
+GET	/verse/1KI/6/16/en	200	page verse en
+GET	/verse/EZR/7/8/en	200	page verse en
+GET	/verse/LAM/4/7/en	200	page verse en
+GET	/verse/JOS/21/37/en	200	page verse en
+GET	/verse/2KI/15/1/en	200	page verse en
+GET	/verse/GEN/23/8/en	200	page verse en
+GET	/verse/EXO/31/5/en	200	page verse en
+GET	/verse/PRO/22/26/en	200	page verse en
+GET	/verse/JER/51/14/en	200	page verse en
+GET	/verse/ECC/2/16/en	200	page verse en
+GET	/verse/PRO/31/11/en	200	page verse en
+GET	/verse/NUM/7/19/en	200	page verse en
+GET	/verse/LEV/15/19/en	200	page verse en
+GET	/verse/NEH/3/10/en	200	page verse en
+GET	/verse/ACT/4/15/en	200	page verse en
+GET	/verse/PSM/83/5/en	200	page verse en
+GET	/verse/2KI/4/3/en	200	page verse en
+GET	/verse/EZE/7/17/en	200	page verse en
+GET	/verse/ECC/4/8/en	200	page verse en
+GET	/verse/JER/8/22/en	200	page verse en
+GET	/verse/DEU/19/10/en	200	page verse en
+GET	/verse/EXO/18/23/en	200	page verse en
+GET	/verse/LUK/19/33/en	200	page verse en
+GET	/verse/JER/5/30/en	200	page verse en
+GET	/verse/MAT/28/13/en	200	page verse en
+GET	/verse/ROM/10/20/en	200	page verse en
+GET	/verse/MAT/9/1/en	200	page verse en
+GET	/verse/GEN/24/9/en	200	page verse en
+GET	/verse/ACT/2/23/en	200	page verse en
+GET	/verse/PRO/16/21/en	200	page verse en
+GET	/verse/DEU/26/8/en	200	page verse en
+GET	/verse/PSM/23/2/en	200	page verse en
+GET	/verse/EPH/6/1/en	200	page verse en
+GET	/verse/1KI/15/20/en	200	page verse en
+GET	/verse/JHN/7/1/en	200	page verse en
+GET	/verse/1SA/14/50/en	200	page verse en
+GET	/verse/RUT/2/22/en	200	page verse en
+GET	/verse/JER/4/6/en	200	page verse en
+GET	/verse/2CO/3/13/en	200	page verse en
+GET	/verse/ROM/1/31/en	200	page verse en
+GET	/verse/JAS/1/18/en	200	page verse en
+GET	/verse/NEH/10/15/en	200	page verse en
+GET	/verse/EZR/8/28/en	200	page verse en
+GET	/verse/ZEC/14/6/en	200	page verse en
+GET	/verse/ISA/39/3/en	200	page verse en
+GET	/verse/ECC/7/14/en	200	page verse en
+GET	/verse/GEN/18/1/en	200	page verse en
+GET	/verse/NUM/18/31/en	200	page verse en
+GET	/verse/LEV/11/40/en	200	page verse en
+GET	/verse/ISA/62/8/en	200	page verse en
+GET	/verse/JHN/9/29/en	200	page verse en
+GET	/verse/LUK/19/2/en	200	page verse en
+GET	/verse/JOS/15/36/en	200	page verse en
+GET	/verse/PSM/105/6/en	200	page verse en
+GET	/verse/ISA/14/14/en	200	page verse en
+GET	/verse/PSM/91/15/en	200	page verse en
+GET	/verse/MAT/21/3/en	200	page verse en
+GET	/verse/JHN/6/24/en	200	page verse en
+GET	/verse/ISA/23/14/en	200	page verse en
+GET	/verse/RUT/4/21/en	200	page verse en
+GET	/verse/1KI/12/26/en	200	page verse en
+GET	/verse/1CH/7/28/en	200	page verse en
+GET	/verse/JUG/3/7/en	200	page verse en
+GET	/verse/PSM/136/24/en	200	page verse en
+GET	/verse/MAT/16/3/en	200	page verse en
+GET	/verse/1SA/2/28/en	200	page verse en
+GET	/verse/PSM/106/21/en	200	page verse en
+GET	/verse/MAT/27/5/en	200	page verse en
+GET	/verse/JOB/28/21/en	200	page verse en
+GET	/verse/PSM/115/15/en	200	page verse en
+GET	/verse/ACT/24/9/en	200	page verse en
+GET	/verse/2CH/15/13/en	200	page verse en
+GET	/verse/PRO/21/30/en	200	page verse en
+GET	/verse/NEH/1/3/en	200	page verse en
+GET	/verse/JOB/11/18/en	200	page verse en
+GET	/verse/PSM/74/3/en	200	page verse en
+GET	/verse/JUD/1/1/en	200	page verse en
+GET	/verse/JUG/4/7/en	200	page verse en
+GET	/verse/LEV/20/5/en	200	page verse en
+GET	/verse/MAT/16/5/en	200	page verse en
+GET	/verse/JOB/15/10/en	200	page verse en
+GET	/verse/LUK/17/33/en	200	page verse en
+GET	/verse/JOS/24/11/en	200	page verse en
+GET	/verse/JER/51/11/en	200	page verse en
+GET	/verse/1KI/8/59/en	200	page verse en
+GET	/verse/REV/1/6/en	200	page verse en
+GET	/verse/DEU/21/23/en	200	page verse en
+GET	/verse/2CH/21/7/en	200	page verse en
+GET	/verse/PSM/117/2/en	200	page verse en
+GET	/verse/PRO/18/20/en	200	page verse en
+GET	/verse/PSM/85/6/en	200	page verse en
+GET	/verse/NUM/21/14/en	200	page verse en
+GET	/verse/EXO/32/27/en	200	page verse en
+GET	/verse/JER/13/13/en	200	page verse en
+GET	/verse/1KI/19/15/en	200	page verse en
+GET	/verse/JOS/15/57/en	200	page verse en
+GET	/verse/2KI/6/29/en	200	page verse en
+GET	/verse/NUM/11/34/en	200	page verse en
+GET	/verse/PSM/36/11/en	200	page verse en
+GET	/verse/LUK/3/24/en	200	page verse en
+GET	/verse/LUK/7/13/en	200	page verse en
+GET	/verse/NUM/34/25/en	200	page verse en
+GET	/verse/EZE/12/23/en	200	page verse en
+GET	/verse/GEN/5/20/en	200	page verse en
+GET	/verse/JOS/19/19/en	200	page verse en
+GET	/verse/JER/3/4/en	200	page verse en
+GET	/verse/1CO/9/16/en	200	page verse en
+GET	/verse/1KI/1/30/en	200	page verse en
+GET	/verse/JER/12/4/en	200	page verse en
+GET	/verse/LUK/12/26/en	200	page verse en
+GET	/verse/EZE/38/15/en	200	page verse en
+GET	/verse/JHN/9/10/en	200	page verse en
+GET	/verse/2SA/1/14/en	200	page verse en
+GET	/verse/JUG/1/24/en	200	page verse en
+GET	/verse/ISA/11/6/en	200	page verse en
+GET	/verse/PSM/63/2/en	200	page verse en
+GET	/verse/NUM/9/24	404	page verse 經節不存在
+GET	/verse/2CH/14/16	404	page verse 經節不存在
+GET	/verse/ZEP/1/19	404	page verse 經節不存在
+GET	/verse/HAB/3/20	404	page verse 經節不存在
+GET	/verse/3JN/1/16	404	page verse 經節不存在
+GET	/verse/2CH/19/12	404	page verse 經節不存在
+GET	/verse/MAT/16/29	404	page verse 經節不存在
+GET	/verse/JON/3/11	404	page verse 經節不存在
+GET	/verse/1TS/3/14	404	page verse 經節不存在
+GET	/verse/LAM/3/67	404	page verse 經節不存在
+GET	/verse/JOS/2/25	404	page verse 經節不存在
+GET	/verse/2CH/34/34	404	page verse 經節不存在
+GET	/verse/1TS/3/14	404	page verse 經節不存在
+GET	/verse/1PE/4/20	404	page verse 經節不存在
+GET	/verse/1CO/9/28	404	page verse 經節不存在
+GET	/verse/PHL/3/22	404	page verse 經節不存在
+GET	/verse/ISA/27/14	404	page verse 經節不存在
+GET	/verse/DEU/16/23	404	page verse 經節不存在
+GET	/verse/LEV/16/35	404	page verse 經節不存在
+GET	/verse/MAL/2/18	404	page verse 經節不存在
+GET	/verse/MON/1/26	404	page verse 經節不存在
+GET	/verse/MAT/6/35	404	page verse 經節不存在
+GET	/verse/HEB/12/30	404	page verse 經節不存在
+GET	/verse/MIC/1/17	404	page verse 經節不存在
+GET	/verse/GAL/4/32	404	page verse 經節不存在
+GET	/verse/2TS/1/13	404	page verse 經節不存在
+GET	/verse/JOE/1/21	404	page verse 經節不存在
+GET	/verse/LAM/1/23	404	page verse 經節不存在
+GET	/verse/JON/2/11	404	page verse 經節不存在
+GET	/verse/NEH/9/39	404	page verse 經節不存在
+GET	/verse/1JN/3/25	404	page verse 經節不存在
+GET	/verse/2SA/20/27	404	page verse 經節不存在
+GET	/verse/JOS/3/18	404	page verse 經節不存在
+GET	/verse/EXO/40/39	404	page verse 經節不存在
+GET	/verse/2CO/2/18	404	page verse 經節不存在
+GET	/verse/MAK/8/39	404	page verse 經節不存在
+GET	/verse/ACT/15/42	404	page verse 經節不存在
+GET	/verse/AMO/4/14	404	page verse 經節不存在
+GET	/verse/JUD/1/26	404	page verse 經節不存在
+GET	/verse/NAH/3/20	404	page verse 經節不存在
+GET	/verse/LAM/4/23	404	page verse 經節不存在
+GET	/verse/DAN/8/28	404	page verse 經節不存在
+GET	/verse/NUM/3/52	404	page verse 經節不存在
+GET	/verse/JON/4/12	404	page verse 經節不存在
+GET	/verse/2SA/19/44	404	page verse 經節不存在
+GET	/verse/LUK/9/63	404	page verse 經節不存在
+GET	/verse/2JN/1/14	404	page verse 經節不存在
+GET	/verse/REV/21/28	404	page verse 經節不存在
+GET	/verse/HEB/7/29	404	page verse 經節不存在
+GET	/verse/LUK/19/49	404	page verse 經節不存在
+GET	/daily/2079-10-22	200	page daily
+GET	/daily/2079-04-23	200	page daily
+GET	/daily/2066-10-20	200	page daily
+GET	/daily/2011-02-06	200	page daily
+GET	/daily/2073-08-23	200	page daily
+GET	/daily/2097-10-19	200	page daily
+GET	/daily/2077-01-09	200	page daily
+GET	/daily/2074-10-27	200	page daily
+GET	/daily/2054-12-27	200	page daily
+GET	/daily/2082-02-05	200	page daily
+GET	/daily/2006-06-05	200	page daily
+GET	/daily/2049-03-13	200	page daily
+GET	/daily/2075-07-01	200	page daily
+GET	/daily/2082-06-18	200	page daily
+GET	/daily/2021-04-27	200	page daily
+GET	/daily/2038-01-26	200	page daily
+GET	/daily/2048-01-21	200	page daily
+GET	/daily/2052-05-04	200	page daily
+GET	/daily/2095-07-05	200	page daily
+GET	/daily/2005-03-13	200	page daily
+GET	/daily/2054-05-14	200	page daily
+GET	/daily/2030-07-07	200	page daily
+GET	/daily/2031-07-23	200	page daily
+GET	/daily/2096-05-15	200	page daily
+GET	/daily/2055-09-20	200	page daily
+GET	/daily/2033-04-25	200	page daily
+GET	/daily/2043-02-03	200	page daily
+GET	/daily/2029-06-26	200	page daily
+GET	/daily/2013-03-30	200	page daily
+GET	/daily/2055-12-03	200	page daily
+GET	/daily/2099-09-10	200	page daily
+GET	/daily/2018-03-01	200	page daily
+GET	/daily/2052-08-26	200	page daily
+GET	/daily/2087-12-24	200	page daily
+GET	/daily/2010-09-17	200	page daily
+GET	/daily/2028-11-17	200	page daily
+GET	/daily/2019-01-19	200	page daily
+GET	/daily/2084-10-10	200	page daily
+GET	/daily/2005-10-17	200	page daily
+GET	/daily/2003-10-10	200	page daily
+GET	/daily/2064-11-23	200	page daily
+GET	/daily/2091-11-30	200	page daily
+GET	/daily/2052-06-03	200	page daily
+GET	/daily/2002-01-23	200	page daily
+GET	/daily/2017-08-16	200	page daily
+GET	/daily/2020-07-29	200	page daily
+GET	/daily/2044-11-02	200	page daily
+GET	/daily/2044-01-05	200	page daily
+GET	/daily/2025-01-27	200	page daily
+GET	/daily/2000-09-27	200	page daily
+GET	/daily/2064-09-06	200	page daily
+GET	/daily/2068-07-08	200	page daily
+GET	/daily/2055-11-13	200	page daily
+GET	/daily/2035-10-20	200	page daily
+GET	/daily/2096-01-30	200	page daily
+GET	/daily/2038-04-28	200	page daily
+GET	/daily/2031-05-12	200	page daily
+GET	/daily/2059-08-16	200	page daily
+GET	/daily/2004-09-22	200	page daily
+GET	/daily/2047-05-05	200	page daily
+GET	/daily/2073-04-12	200	page daily
+GET	/daily/2020-06-07	200	page daily
+GET	/daily/2060-01-25	200	page daily
+GET	/daily/2017-07-03	200	page daily
+GET	/daily/2002-12-18	200	page daily
+GET	/daily/2079-06-23	200	page daily
+GET	/daily/2023-08-30	200	page daily
+GET	/daily/2055-11-28	200	page daily
+GET	/daily/2013-09-26	200	page daily
+GET	/daily/2049-10-24	200	page daily
+GET	/daily/2013-06-02	200	page daily
+GET	/daily/2036-10-27	200	page daily
+GET	/daily/2065-08-31	200	page daily
+GET	/daily/2067-06-14	200	page daily
+GET	/daily/2011-10-03	200	page daily
+GET	/daily/2034-05-29	200	page daily
+GET	/daily/2082-03-19	200	page daily
+GET	/daily/2014-10-05	200	page daily
+GET	/daily/2052-06-19	200	page daily
+GET	/daily/2093-12-20	200	page daily
+GET	/daily/2065-12-03	200	page daily
+GET	/daily/2038-05-18	200	page daily
+GET	/daily/2087-11-12	200	page daily
+GET	/daily/2061-07-05	200	page daily
+GET	/daily/2066-05-26	200	page daily
+GET	/daily/2023-12-19	200	page daily
+GET	/daily/2088-05-31	200	page daily
+GET	/daily/2062-12-13	200	page daily
+GET	/daily/2094-10-15	200	page daily
+GET	/daily/2040-06-26	200	page daily
+GET	/daily/2060-02-26	200	page daily
+GET	/daily/2099-12-27	200	page daily
+GET	/daily/2030-07-12	200	page daily
+GET	/daily/2015-08-28	200	page daily
+GET	/daily/2031-06-20	200	page daily
+GET	/daily/2029-06-16	200	page daily
+GET	/daily/2081-09-08	200	page daily
+GET	/daily/2010-11-18	200	page daily
+GET	/daily/2057-06-08	200	page daily
+GET	/daily/2062-03-13	200	page daily
+GET	/daily/2000-07-10	200	page daily
+GET	/daily/2047-08-21	200	page daily
+GET	/daily/2094-12-21	200	page daily
+GET	/daily/2052-02-02	200	page daily
+GET	/daily/2052-11-27	200	page daily
+GET	/daily/2078-11-15	200	page daily
+GET	/daily/2072-07-30	200	page daily
+GET	/daily/2074-02-16	200	page daily
+GET	/daily/2003-11-14	200	page daily
+GET	/daily/2023-12-17	200	page daily
+GET	/daily/2087-04-03	200	page daily
+GET	/daily/2002-09-03	200	page daily
+GET	/daily/2096-10-25	200	page daily
+GET	/daily/2002-03-21	200	page daily
+GET	/daily/2067-09-24	200	page daily
+GET	/daily/2042-11-02	200	page daily
+GET	/daily/2098-10-01	200	page daily
+GET	/daily/2096-12-06	200	page daily
+GET	/daily/2011-05-25	200	page daily
+GET	/daily/2042-03-16	200	page daily
+GET	/daily/2035-01-20	200	page daily
+GET	/daily/2078-06-19	200	page daily
+GET	/daily/2088-08-11	200	page daily
+GET	/daily/2078-06-15	200	page daily
+GET	/daily/2089-03-14	200	page daily
+GET	/daily/2082-02-15	200	page daily
+GET	/daily/2086-09-03	200	page daily
+GET	/daily/2094-11-01	200	page daily
+GET	/daily/2018-08-23	200	page daily
+GET	/daily/2079-02-25	200	page daily
+GET	/daily/2023-06-27	200	page daily
+GET	/daily/2081-07-13	200	page daily
+GET	/daily/2053-03-22	200	page daily
+GET	/daily/2034-12-03	200	page daily
+GET	/daily/2057-11-13	200	page daily
+GET	/daily/2096-02-20	200	page daily
+GET	/daily/2072-06-25	200	page daily
+GET	/daily/2096-08-11	200	page daily
+GET	/daily/2016-12-04	200	page daily
+GET	/daily/2085-02-27	200	page daily
+GET	/daily/2048-12-03	200	page daily
+GET	/daily/2087-03-23	200	page daily
+GET	/daily/2029-01-30	200	page daily
+GET	/daily/2091-07-16	200	page daily
+GET	/daily/2048-07-06	200	page daily
+GET	/daily/2025-08-31	200	page daily
+GET	/daily/2068-05-08	200	page daily
+GET	/daily/2079-06-20	200	page daily
+GET	/daily/2010-06-15	200	page daily
+GET	/daily/2052-01-04	200	page daily
+GET	/daily/2013-09-28	200	page daily
+GET	/daily/2002-05-30	200	page daily
+GET	/daily/2005-09-14	200	page daily
+GET	/daily/2085-07-27	200	page daily
+GET	/daily/2007-08-08	200	page daily
+GET	/daily/2032-06-16	200	page daily
+GET	/daily/2061-09-01	200	page daily
+GET	/daily/2021-06-05	200	page daily
+GET	/daily/2027-02-28	200	page daily
+GET	/daily/2072-03-22	200	page daily
+GET	/daily/2083-01-09	200	page daily
+GET	/daily/2059-02-08	200	page daily
+GET	/daily/2066-02-05	200	page daily
+GET	/daily/2087-09-21	200	page daily
+GET	/daily/2092-10-11	200	page daily
+GET	/daily/2029-06-05	200	page daily
+GET	/daily/2063-02-19	200	page daily
+GET	/daily/2035-03-27	200	page daily
+GET	/daily/2045-07-28	200	page daily
+GET	/daily/2089-11-19	200	page daily
+GET	/daily/2068-03-14	200	page daily
+GET	/daily/2021-10-27	200	page daily
+GET	/daily/2074-03-26	200	page daily
+GET	/daily/2089-02-13	200	page daily
+GET	/daily/2026-11-19	200	page daily
+GET	/daily/2078-01-01	200	page daily
+GET	/daily/2082-09-25	200	page daily
+GET	/daily/2049-04-01	200	page daily
+GET	/daily/2042-12-12	200	page daily
+GET	/daily/2009-03-03	200	page daily
+GET	/daily/2097-11-02	200	page daily
+GET	/daily/2082-08-01	200	page daily
+GET	/daily/2037-11-27	200	page daily
+GET	/daily/2022-11-26	200	page daily
+GET	/daily/2031-04-16	200	page daily
+GET	/daily/2071-03-13	200	page daily
+GET	/daily/2003-08-31	200	page daily
+GET	/daily/2003-08-25	200	page daily
+GET	/daily/2005-09-13	200	page daily
+GET	/daily/2035-07-23	200	page daily
+GET	/daily/2081-10-06	200	page daily
+GET	/daily/2086-05-31	200	page daily
+GET	/daily/2090-04-02	200	page daily
+GET	/daily/2071-10-17	200	page daily
+GET	/daily/2021-05-20	200	page daily
+GET	/daily/2067-04-03	200	page daily
+GET	/daily/2000-01-26	200	page daily
+GET	/daily/2047-08-23	200	page daily
+GET	/daily/2093-02-01	200	page daily
+GET	/daily/2086-10-29	200	page daily

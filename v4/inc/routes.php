@@ -10,6 +10,14 @@ const TB_ROUTE_PREFIXES = ['chapter', 'verse', 'daily'];
 /** 中文譯本（v4 有的）；欄位名只能從這份白名單取。與 db.php 的 TB_VERSIONS 相同，這裡不連 DB 也能用 */
 const TB_ROUTE_VERSIONS = ['UNV', 'NCV', 'LU', 'CNLT', 'CCB'];
 
+/** 每日經文接受的年份（只看月日，年份不影響內容；限範圍避免無限多個網址被爬） */
+const TB_DAILY_YEAR_MIN = 2000;
+const TB_DAILY_YEAR_MAX = 2099;
+
+function tb_url_chapter_index(): string {
+    return '/chapter/';
+}
+
 function tb_url_chapter(string $book, int $chapter, ?string $version = null, ?int $verse = null): string {
     $u = '/chapter/' . $book . '/' . $chapter;
     if ($version !== null && $version !== 'UNV') { $u .= '?v=' . rawurlencode($version); }
@@ -17,8 +25,8 @@ function tb_url_chapter(string $book, int $chapter, ?string $version = null, ?in
     return $u;
 }
 
-function tb_url_verse(string $book, int $chapter, int $verse): string {
-    return '/verse/' . $book . '/' . $chapter . '/' . $verse;
+function tb_url_verse(string $book, int $chapter, int $verse, bool $english = false): string {
+    return '/verse/' . $book . '/' . $chapter . '/' . $verse . ($english ? '/en' : '');
 }
 
 /** $ymd＝'YYYY-MM-DD'；null＝今天（/daily/） */
@@ -26,29 +34,66 @@ function tb_url_daily(?string $ymd = null): string {
     return '/daily/' . ($ymd ?? '');
 }
 
-/** 'YYYY-MM-DD' 是否為合法日期 */
+/** 'YYYY-MM-DD' 是否為合法日期（且在每日經文接受的年份內） */
 function tb_route_date_ok(string $ymd): bool {
     if (!preg_match('/^([0-9]{4})-([0-9]{2})-([0-9]{2})$/D', $ymd, $m)) { return false; }
-    return checkdate((int)$m[2], (int)$m[3], (int)$m[1]);
+    $y = (int)$m[1];
+    return $y >= TB_DAILY_YEAR_MIN && $y <= TB_DAILY_YEAR_MAX && checkdate((int)$m[2], (int)$m[3], $y);
 }
 
 /**
- * 解析新目錄路徑。回傳頁面與參數；不是新目錄或參數不合法回 null（＝404）。
- * 只認正規形式：大寫卷代碼、沒有前導 0、沒有多餘斜線（舊網址的各種寫法由 legacy.php 一次轉成這個形式）。
+ * 卷的寫法 → 正規代碼。認：大寫三碼（正規）、小寫三碼、1～66 卷號（可有前導 0）。其他回 null。
+ */
+function tb_route_book(string $s): ?string {
+    if (preg_match('/^[0-9]{1,2}$/D', $s)) { return tb_book_code_by_no((int)$s); }
+    if (preg_match('/^[0-9A-Za-z]{3}$/D', $s)) {
+        $u = strtoupper($s);
+        return isset(TB_BOOK_CHAPTERS[$u]) ? $u : null;
+    }
+    return null;
+}
+
+/** 章／節數字：1～3 位、可有前導 0、不可為 0 */
+function tb_route_num(string $s): ?int {
+    if (!preg_match('/^[0-9]{1,3}$/D', $s)) { return null; }
+    $n = (int)$s;
+    return $n >= 1 ? $n : null;
+}
+
+/**
+ * 解析新目錄路徑。回傳：
+ *   ['page' => ..., 參數...]   正規網址，交給 pages/<page>.php
+ *   ['redirect' => '/...']      同一頁的其他寫法（小寫卷名、卷號、前導 0、結尾多一個斜線）→ 301 到正規網址
+ *   null                        不是新目錄或參數不合法（超出章數、卷不存在、日期不合法）→ 404
+ * 經節是否存在要查 DB，由頁面判斷（不存在回 404）。
  */
 function tb_route_parse(string $path): ?array {
-    if (preg_match('#^/chapter/([0-9A-Z]{3})/([1-9][0-9]{0,2})$#D', $path, $m)) {
-        return tb_book_chapter_ok($m[1], (int)$m[2]) ? ['page' => 'chapter', 'book' => $m[1], 'chapter' => (int)$m[2]] : null;
+    if ($path === '/chapter/') {
+        return ['page' => 'chapter_index'];
     }
-    if (preg_match('#^/verse/([0-9A-Z]{3})/([1-9][0-9]{0,2})/([1-9][0-9]{0,2})$#D', $path, $m)) {
-        // 經節是否存在要查 DB，由頁面判斷（不存在回 404）
-        return tb_book_chapter_ok($m[1], (int)$m[2]) ? ['page' => 'verse', 'book' => $m[1], 'chapter' => (int)$m[2], 'verse' => (int)$m[3]] : null;
+    if (preg_match('#^/chapter/([^/]+)/([^/]+)(/?)$#D', $path, $m)) {
+        $b = tb_route_book($m[1]);
+        $c = tb_route_num($m[2]);
+        if ($b === null || $c === null || !tb_book_chapter_ok($b, $c)) { return null; }
+        $canon = tb_url_chapter($b, $c);
+        return $canon === $path ? ['page' => 'chapter', 'book' => $b, 'chapter' => $c] : ['redirect' => $canon];
+    }
+    if (preg_match('#^/verse/([^/]+)/([^/]+)/([^/]+)(/en)?(/?)$#D', $path, $m)) {
+        $b = tb_route_book($m[1]);
+        $c = tb_route_num($m[2]);
+        $v = tb_route_num($m[3]);
+        if ($b === null || $c === null || $v === null || !tb_book_chapter_ok($b, $c)) { return null; }
+        $en = ($m[4] ?? '') === '/en';
+        $canon = tb_url_verse($b, $c, $v, $en);
+        if ($canon !== $path) { return ['redirect' => $canon]; }
+        return ['page' => $en ? 'verse_en' : 'verse', 'book' => $b, 'chapter' => $c, 'verse' => $v];
     }
     if ($path === '/daily/') {
         return ['page' => 'daily', 'date' => null];
     }
-    if (preg_match('#^/daily/([0-9]{4}-[0-9]{2}-[0-9]{2})$#D', $path, $m)) {
-        return tb_route_date_ok($m[1]) ? ['page' => 'daily', 'date' => $m[1]] : null;
+    if (preg_match('#^/daily/([0-9]{4}-[0-9]{2}-[0-9]{2})(/?)$#D', $path, $m)) {
+        if (!tb_route_date_ok($m[1])) { return null; }
+        return $m[2] === '' ? ['page' => 'daily', 'date' => $m[1]] : ['redirect' => tb_url_daily($m[1])];
     }
     return null;
 }

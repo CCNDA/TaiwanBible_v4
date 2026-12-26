@@ -105,8 +105,12 @@
   try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { last = null; }
   if (!last || !/^[A-Z0-9]{3}$/.test(last.b)) return;
   document.getElementById('continue-ref').textContent = last.label;
-  document.getElementById('continue-go').href =
-    `read.php?b=${encodeURIComponent(last.b)}&c=${Number(last.c) || 1}&v=${encodeURIComponent(last.v || 'UNV')}`;
+  const c = Number(last.c) || 1;
+  const v = /^[A-Z]{2,4}$/.test(last.v || '') ? last.v : 'UNV';
+  // 新目錄頁（box 帶 data-continue="chapter"）連 /chapter/卷/章；/v4/ 預覽頁照舊連 read.php
+  document.getElementById('continue-go').href = box.dataset.continue === 'chapter'
+    ? `/chapter/${last.b}/${c}${v === 'UNV' ? '' : `?v=${v}`}`
+    : `read.php?b=${encodeURIComponent(last.b)}&c=${c}&v=${encodeURIComponent(v)}`;
   box.hidden = false;
 })();
 

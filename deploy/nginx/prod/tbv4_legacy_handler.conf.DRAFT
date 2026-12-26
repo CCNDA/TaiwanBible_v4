@@ -1,0 +1,9 @@
+# 【草稿，未上線】vm05：放 /etc/nginx/snippets/tbv4_legacy_handler.conf；tbv4_legacy_locations.conf 每個舊路徑 include 這份。
+# 與 lab 版只差 SCRIPT_FILENAME 與 fastcgi_pass。GET／HEAD 交 legacy.php；其他方法直接給舊站（/__tb_old），本文不經過 PHP。
+if ($request_method !~ ^(GET|HEAD)$) { rewrite ^ /__tb_old last; }
+include fastcgi_params;
+fastcgi_param SCRIPT_FILENAME /var/www/tb-v4/current/v4/legacy.php;
+fastcgi_param SCRIPT_NAME /legacy.php;
+fastcgi_param TB_ENV prod;
+fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+fastcgi_read_timeout 10s;

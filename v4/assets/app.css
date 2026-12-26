@@ -146,6 +146,9 @@ input[type="search"], select {
 .Verse sup { color: var(--blue-d); font-size: .7em; margin-inline-end: .3em; }
 .Verse:target { background: #fff6d6; }
 .Pager { display: flex; justify-content: space-between; }
+.Title--sub { font-size: 1.25rem; margin-block: 2rem .75rem; }
+.Notice { margin: .5rem 0 0; color: var(--muted); }
+.Daily-nav { display: flex; justify-content: space-between; gap: .5rem; flex-wrap: wrap; }
 .Results { list-style: none; padding: 0; }
 .Results p { margin: .3rem 0 0; }
 mark { background: #fff1a8; }

@@ -1,0 +1,7 @@
+# 【草稿，未上線】vm05：放 /etc/nginx/snippets/tbv4_front.conf。新目錄 /chapter/ /verse/ /daily/ 共用。
+include fastcgi_params;
+fastcgi_param SCRIPT_FILENAME /var/www/tb-v4/current/v4/front.php;
+fastcgi_param SCRIPT_NAME /front.php;
+fastcgi_param TB_ENV prod;
+fastcgi_pass unix:/run/php/php8.3-fpm.sock;
+fastcgi_read_timeout 15s;
