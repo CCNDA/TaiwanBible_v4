@@ -17,7 +17,7 @@ $nt = array_filter($books, fn($b) => $b['id'] >= 40);
 $bookJson = json_encode(array_map(fn($c, $b) => [$c, $b['zh'], $b['max']], array_keys($books), $books),
                         JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP);
 
-tb_page_start('聖經閱讀', 'bible', tb_guest(), [
+tb_page_start('聖經閱讀', 'bible', tb_user(), [
     'canonical' => tb_url_chapter_index(),
     'description' => '線上閱讀聖經：和合本、新譯本、呂振中譯本、新普及譯本、當代譯本，舊約 39 卷、新約 27 卷。',
 ]);

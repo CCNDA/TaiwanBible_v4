@@ -24,7 +24,7 @@ if (!$verses) { tb_not_found(); }
 $empty = trim(implode('', array_map(fn($r) => strip_tags((string)$r['T']), $verses))) === '';
 
 $title = $books[$b]['zh'] . ' 第 ' . $c . ' 章';
-tb_page_start($title . ($v !== 'UNV' ? '（' . TB_VERSIONS[$v] . '）' : ''), 'bible', tb_guest(), [
+tb_page_start($title . ($v !== 'UNV' ? '（' . TB_VERSIONS[$v] . '）' : ''), 'bible', tb_user(), [
     'canonical' => tb_url_chapter($b, $c, $v),
     'description' => $title . ' ' . TB_VERSIONS[$v] . ($empty ? '' : ' ' . mb_substr(trim(strip_tags((string)$verses[0]['T'])), 0, 60)),
     'noindex' => $empty,   // 這個譯本沒有本章（例：新譯本缺卷）就不收錄

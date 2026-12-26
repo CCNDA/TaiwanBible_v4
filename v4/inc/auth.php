@@ -1,0 +1,187 @@
+<?php
+// v4 會員登入（乙：舊站當身分來源）。票 1221671980614421，熊哥 12/26 按 v4login:yi。
+// 流程：
+//   1. v4「登入」→ /auth/login?next=<v4 頁>：產生 state（亂數）放進 cookie tbv4_st（只送 /auth/），轉 /web/v4sso.jsp?st=&next=
+//   2. 舊站 v4sso.jsp：沒登入先走舊站登入頁（login() 照舊處理帳號／Email／Skip 表／bcrypt／Status／每日點數）；
+//      登入後簽一張 TBT（照 loveuno.jsp 的格式，aud=tbv4），用自動送出的 POST 表單交給 /auth/callback
+//   3. /auth/callback：驗簽、aud、時效（60 秒）、state＝cookie、一次性 nonce、回跳網址白名單 → 開 v4 自己的 session
+// v4 不讀不寫任何密碼、不碰 Member 表；DB 帳號維持只有經文表 SELECT。
+// 🔴 金鑰與愛諾園（LOVEUNO_TBT_KEY）、台灣聖經網 SSO（ES256）、記住我（tbtk）都【分開】，是專用的一把。
+// token：b64url(payload) . b64url(HMAC-SHA256(key, b64url(payload)))，無補位。
+// payload：{"v":1,"aud":"tbv4","u":帳號,"nm":顯示名,"s":state,"x":回跳路徑,"t":簽發秒,"n":32 個十六進位 nonce}
+declare(strict_types=1);
+require_once __DIR__ . '/config.php';
+
+const TB_AUTH_AUD = 'tbv4';
+const TB_AUTH_TTL = 60;          // token 簽發後 60 秒內有效
+const TB_AUTH_SKEW = 5;          // 允許簽發時間比本機快 5 秒（同一台主機，正常是 0）
+const TB_AUTH_KEY_FILE = '/etc/taiwanbible-v4/tbv4_tbt.key';
+const TB_AUTH_NONCE_DIR = '/var/lib/tbv4/tbt_nonce';
+const TB_AUTH_NONCE_KEEP = 300;  // 用過的 nonce 至少留 300 秒（> TTL＋SKEW）
+const TB_SESSION_NAME = 'TBV4SESS';
+const TB_STATE_COOKIE = 'tbv4_st';
+const TB_SESSION_IDLE = 1800;    // 閒置 30 分鐘登出
+const TB_SESSION_MAX = 43200;    // 最長 12 小時
+const TB_AUTH_DEFAULT_NEXT = '/chapter/';
+
+/** 金鑰：64 個十六進位字 → 32 bytes；沒有或格式不對回 null（＝登入功能關閉）。不印、不記 log 內容。 */
+function tb_auth_key(?string $file = null): ?string {
+    $f = $file ?? (getenv('TBV4_TBT_KEY_FILE') ?: TB_AUTH_KEY_FILE);
+    if (!is_file($f) || !is_readable($f)) { return null; }
+    $hex = trim((string)@file_get_contents($f, false, null, 0, 200));
+    if (!preg_match('/^[0-9a-fA-F]{64}$/D', $hex)) { return null; }
+    return (string)hex2bin($hex);
+}
+
+/** 回跳網址白名單：只收 v4 新目錄的站內路徑（同網域、不能帶主機），其他一律 null。舊站 v4sso.jsp 用同一條規則。 */
+function tb_auth_next_ok(mixed $n): ?string {
+    if (!is_string($n) || $n === '' || strlen($n) > 260) { return null; }
+    if (!preg_match('~^/(chapter|verse|daily)/[A-Za-z0-9/_.\-]{0,150}(\?[A-Za-z0-9=&_.\-]{0,100})?$~D', $n)) { return null; }
+    if (str_contains($n, '//') || str_contains($n, '..')) { return null; }
+    return $n;
+}
+
+function tb_b64u_enc(string $b): string {
+    return rtrim(strtr(base64_encode($b), '+/', '-_'), '=');
+}
+
+/** 嚴格的 base64url（無補位）解碼；不合法回 null */
+function tb_b64u_dec(string $s): ?string {
+    if ($s === '' || !preg_match('/^[A-Za-z0-9_-]+$/D', $s) || strlen($s) % 4 === 1) { return null; }
+    $r = base64_decode(strtr($s, '-_', '+/'), true);
+    if ($r === false || tb_b64u_enc($r) !== $s) { return null; }   // 拒絕非正規寫法（尾端多餘位元）
+    return $r;
+}
+
+/** 只給單元測試與文件範例用：正式流程的簽發在舊站 v4sso.jsp */
+function tb_tbt_sign(array $claims, string $key): string {
+    $p64 = tb_b64u_enc(json_encode($claims, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
+    return $p64 . '.' . tb_b64u_enc(hash_hmac('sha256', $p64, $key, true));
+}
+
+function tb_auth_user_ok(mixed $u): bool {
+    if (!is_string($u) || $u === '' || !mb_check_encoding($u, 'UTF-8')) { return false; }
+    if ($u !== trim($u) || preg_match('/[\x00-\x1F\x7F\x{2028}\x{2029}]/u', $u)) { return false; }
+    return mb_strlen($u, 'UTF-8') <= 64;
+}
+
+/**
+ * 驗 token（不含 nonce 是否用過；那一步在 tb_tbt_consume_nonce）。
+ * 回傳 ['ok'=>true,'claims'=>…] 或 ['ok'=>false,'err'=>代碼]。代碼只給 log 與錯誤頁小字，不含 token 內容。
+ */
+function tb_tbt_verify(mixed $tbt, string $key, string $state, int $now): array {
+    if (!is_string($tbt) || $tbt === '' || strlen($tbt) > 2048) { return ['ok' => false, 'err' => 'format']; }
+    $parts = explode('.', $tbt);
+    if (count($parts) !== 2) { return ['ok' => false, 'err' => 'format']; }
+    [$p64, $s64] = $parts;
+    $sig = tb_b64u_dec($s64);
+    if ($sig === null || strlen($sig) !== 32 || tb_b64u_dec($p64) === null) { return ['ok' => false, 'err' => 'format']; }
+    if (!hash_equals(hash_hmac('sha256', $p64, $key, true), $sig)) { return ['ok' => false, 'err' => 'sig']; }
+    try {
+        $c = json_decode((string)tb_b64u_dec($p64), true, 3, JSON_THROW_ON_ERROR);
+    } catch (JsonException $e) {
+        return ['ok' => false, 'err' => 'json'];
+    }
+    if (!is_array($c) || ($c['v'] ?? null) !== 1) { return ['ok' => false, 'err' => 'ver']; }
+    if (($c['aud'] ?? null) !== TB_AUTH_AUD) { return ['ok' => false, 'err' => 'aud']; }
+    $t = $c['t'] ?? null;
+    if (!is_int($t)) { return ['ok' => false, 'err' => 'time']; }
+    if ($t > $now + TB_AUTH_SKEW) { return ['ok' => false, 'err' => 'future']; }
+    if ($now - $t > TB_AUTH_TTL) { return ['ok' => false, 'err' => 'expired']; }
+    $n = $c['n'] ?? null;
+    if (!is_string($n) || !preg_match('/^[0-9a-f]{32}$/D', $n)) { return ['ok' => false, 'err' => 'nonce']; }
+    $s = $c['s'] ?? null;
+    if (!is_string($s) || !preg_match('/^[0-9a-f]{32}$/D', $s) || !preg_match('/^[0-9a-f]{32}$/D', $state)
+        || !hash_equals($state, $s)) {
+        return ['ok' => false, 'err' => 'state'];
+    }
+    if (!tb_auth_user_ok($c['u'] ?? null)) { return ['ok' => false, 'err' => 'user']; }
+    $nm = $c['nm'] ?? '';
+    if (!is_string($nm) || !mb_check_encoding($nm, 'UTF-8') || mb_strlen($nm, 'UTF-8') > 80) { return ['ok' => false, 'err' => 'name']; }
+    $x = tb_auth_next_ok($c['x'] ?? null);
+    if ($x === null) { return ['ok' => false, 'err' => 'next']; }
+    return ['ok' => true, 'claims' => ['u' => $c['u'], 'nm' => $nm, 'x' => $x, 't' => $t, 'n' => $n]];
+}
+
+/**
+ * 一次性 nonce：用 O_EXCL 建檔（fopen 'x'），已存在＝重放 → false。目錄不能寫也回 false（寧可登入失敗，不可讓 token 重複可用）。
+ * 順手清掉超過 TB_AUTH_NONCE_KEEP 秒的舊檔（每 20 次清一次）。
+ */
+function tb_tbt_consume_nonce(string $n, ?string $dir = null, ?int $now = null): bool {
+    $d = $dir ?? (getenv('TBV4_TBT_NONCE_DIR') ?: TB_AUTH_NONCE_DIR);
+    if (!preg_match('/^[0-9a-f]{32}$/D', $n) || !is_dir($d)) { return false; }
+    $now ??= time();
+    $f = @fopen($d . '/' . $n, 'x');
+    if ($f === false) { return false; }
+    fwrite($f, (string)$now);
+    fclose($f);
+    if (random_int(1, 20) === 1) {
+        foreach ((array)glob($d . '/' . str_repeat('[0-9a-f]', 32), GLOB_NOSORT) as $old) {
+            $m = @filemtime($old);
+            if ($m !== false && $now - $m > TB_AUTH_NONCE_KEEP) { @unlink($old); }
+        }
+    }
+    return true;
+}
+
+/** cookie 是否加 Secure：正式站一律加；測試站看是不是 https（bruno-lab 127.0.0.1:8093 是 http） */
+function tb_cookie_secure(?array $server = null): bool {
+    $s = $server ?? $_SERVER;
+    return tb_is_prod($s) || (($s['HTTPS'] ?? '') !== '' && ($s['HTTPS'] ?? '') !== 'off');
+}
+
+/**
+ * 開 session。$create=false 時：瀏覽器沒帶 session cookie 就不開（訪客不產生 session 檔、也不送 Set-Cookie）。
+ * 回傳是否已開。過期（閒置／最長時間）在這裡處理：清空並當成沒登入。
+ */
+function tb_session_start(bool $create): bool {
+    if (session_status() === PHP_SESSION_ACTIVE) { return true; }
+    if (!$create && !isset($_COOKIE[TB_SESSION_NAME])) { return false; }
+    if (headers_sent()) { return false; }
+    ini_set('session.use_strict_mode', '1');
+    ini_set('session.use_only_cookies', '1');
+    ini_set('session.use_trans_sid', '0');
+    ini_set('session.cache_limiter', '');
+    session_name(TB_SESSION_NAME);
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => tb_cookie_secure(),
+                               'httponly' => true, 'samesite' => 'Lax']);
+    if (!session_start()) { return false; }
+    if (isset($_SESSION['u'])) {
+        $now = time();
+        if ($now - (int)($_SESSION['last'] ?? 0) > TB_SESSION_IDLE || $now - (int)($_SESSION['at'] ?? 0) > TB_SESSION_MAX) {
+            $_SESSION = [];
+        } else {
+            $_SESSION['last'] = $now;
+        }
+    }
+    return true;
+}
+
+/** 頁面用：目前使用者。有登入時順手把快取改成 private（避免 CDN 或共用快取存到個人化頁面）。 */
+function tb_user(): array {
+    static $user = null;
+    if ($user !== null) { return $user; }
+    $user = ['logged' => false];
+    if (tb_session_start(false) && isset($_SESSION['u'])) {
+        $user = ['logged' => true, 'username' => (string)$_SESSION['u'],
+                 'name' => (string)(($_SESSION['nm'] ?? '') !== '' ? $_SESSION['nm'] : $_SESSION['u']),
+                 'csrf' => (string)($_SESSION['csrf'] ?? ''), 'points' => null,
+                 'avatar' => tb_asset('avatar-demo.svg')];
+        if (!headers_sent()) {
+            header('Cache-Control: private, no-cache');
+            header('Vary: Cookie');
+        }
+    }
+    if (session_status() === PHP_SESSION_ACTIVE) { session_write_close(); }
+    return $user;
+}
+
+/** 目前這頁的站內網址（給「登入」帶 next）；不合白名單就回預設 */
+function tb_current_next(?array $server = null): string {
+    $s = $server ?? $_SERVER;
+    return tb_auth_next_ok((string)($s['REQUEST_URI'] ?? '')) ?? TB_AUTH_DEFAULT_NEXT;
+}
+
+function tb_login_url(?string $next = null): string {
+    return '/auth/login?next=' . rawurlencode($next ?? tb_current_next());
+}

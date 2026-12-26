@@ -6,6 +6,7 @@
 //     資源走 /assets/（網址不含 v4）、選單是 A 波內容＋連回舊站
 declare(strict_types=1);
 require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/auth.php';
 
 const TB_VERSION_LABEL = 'v4.0.0-preview.1';
 /** 新目錄頁頁尾顯示的版本（A 波） */
@@ -77,11 +78,12 @@ function tb_nav(string $current, array $user): string {
       <?php if ($user['logged']): ?>
         <img class="Nav-avatar" src="<?= h($user['avatar']) ?>" alt="" width="72" height="72">
         <p class="Nav-name"><?= h($user['name']) ?></p>
-        <p class="Nav-points"><?= tb_icon('book') ?><?= h(number_format($user['points'])) ?> 點</p>
+        <?php if (isset($user['points'])): ?><p class="Nav-points"><?= tb_icon('book') ?><?= h(number_format($user['points'])) ?> 點</p><?php endif; ?>
+        <?php if (!empty($user['csrf'])): ?><?= tb_logout_form('Btn Btn--outline') ?><?php endif; ?>
       <?php else: ?>
         <p class="Nav-greet">平安，歡迎來到台灣聖經網</p>
         <p class="Nav-sub">每日與神同行</p>
-        <a class="Btn Btn--outline" href="/web/login.jsp">登入／註冊</a>
+        <a class="Btn Btn--outline" href="<?= h(tb_login_href()) ?>">登入／註冊</a>
       <?php endif; ?>
     </div>
     <ul class="Nav-list">
@@ -140,7 +142,7 @@ function tb_page_start(string $title, string $current, array $user, array $meta 
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <?= tb_head_meta($meta) ?>
 <title><?= h($title) ?><?= h($suffix) ?></title>
-<link rel="stylesheet" href="<?= h(tb_asset('app.css')) ?>?v=4">
+<link rel="stylesheet" href="<?= h(tb_asset('app.css')) ?>?v=5">
 <script src="<?= h(tb_asset('app.js')) ?>?v=2" defer></script>
 </head>
 <body>
@@ -161,10 +163,11 @@ function tb_page_start(string $title, string $current, array $user, array $meta 
     <a class="Top-logo" href="<?= h($home) ?>"><img src="<?= h(tb_asset('logo_small.jpg')) ?>" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
     <div class="Top-actions">
       <?php if ($user['logged']): ?>
-        <a class="IconBtn" href="<?= h(tb_base()) ?>dashboard.php" aria-label="通知（示意）"><?= tb_icon('bell') ?></a>
+        <?php if (!tb_is_front()): ?><a class="IconBtn" href="<?= h(tb_base()) ?>dashboard.php" aria-label="通知（示意）"><?= tb_icon('bell') ?></a><?php endif; ?>
         <img class="Top-avatar" src="<?= h($user['avatar']) ?>" alt="<?= h($user['name']) ?>" width="36" height="36">
+        <?php if (!empty($user['csrf'])): ?><?= tb_logout_form('Btn Btn--small') ?><?php endif; ?>
       <?php else: ?>
-        <a class="Btn Btn--small" href="/web/login.jsp">登入</a>
+        <a class="Btn Btn--small" href="<?= h(tb_login_href()) ?>">登入</a>
       <?php endif; ?>
     </div>
   </header>
@@ -179,7 +182,20 @@ function tb_page_end(): void { ?>
 </html>
 <?php }
 
-/** 第一版沒有接舊站登入：未登入首頁一律訪客；儀表板用示意會員 */
+/** 「登入」連結：新目錄頁走 v4 登入（舊站登入後帶簽章回到這一頁，inc/auth.php）；/v4/ 預覽頁照舊連舊站登入頁 */
+function tb_login_href(): string {
+    return tb_is_front() ? tb_login_url() : '/web/login.jsp';
+}
+
+/** 登出按鈕（POST＋CSRF token；/auth/logout 會一併登出舊站） */
+function tb_logout_form(string $class): string {
+    $u = tb_user();
+    if (empty($u['csrf'])) { return ''; }
+    return '<form class="Logout" method="post" action="/auth/logout"><input type="hidden" name="csrf" value="' . h($u['csrf'])
+         . '"><button type="submit" class="' . h($class) . '">登出</button></form>';
+}
+
+/** /v4/ 預覽頁：一律訪客（新目錄頁改用 inc/auth.php 的 tb_user()）；儀表板用示意會員 */
 function tb_guest(): array {
     return ['logged' => false];
 }

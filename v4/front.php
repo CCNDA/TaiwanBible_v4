@@ -11,7 +11,7 @@ require __DIR__ . '/inc/layout.php';
 function tb_not_found(): never {
     http_response_code(404);
     header('Cache-Control: no-cache');
-    tb_page_start('找不到這一頁', '', tb_guest(), ['noindex' => true]); ?>
+    tb_page_start('找不到這一頁', '', tb_user(), ['noindex' => true]); ?>
 <h1 class="Title">找不到這一頁</h1>
 <p>網址可能打錯了、經文的章節超出範圍，或這一頁已經移動。</p>
 <p><a class="Btn Btn--soft" href="<?= h(tb_url_chapter_index()) ?>">回聖經閱讀</a> <a class="Btn Btn--soft" href="<?= h(tb_url_daily()) ?>">今天的每日經文</a></p>

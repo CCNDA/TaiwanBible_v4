@@ -219,3 +219,7 @@ mark { background: #fff1a8; }
   @property --drawer-backdrop { syntax: '<number>'; inherits: true; initial-value: 0; }
   @keyframes fade-drawer-backdrop { 0% { --drawer-backdrop: 1 } 100% { --drawer-backdrop: 0 } }
 }
+
+/* v4 登入（12/27）：登出是 POST 表單，排版跟原本的按鈕一樣 */
+.Logout { display: inline; margin: 0; }
+.Nav-profile .Logout { display: block; margin-top: .5rem; }

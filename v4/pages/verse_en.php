@@ -16,7 +16,7 @@ $books = tb_books();
 $ref = $books[$b]['zh'] . ' ' . $c . ':' . $n;
 $nb = tb_verse_neighbors($b, $c, $n);
 
-tb_page_start($ref . ' 英文聖經', 'bible', tb_guest(), [
+tb_page_start($ref . ' 英文聖經', 'bible', tb_user(), [
     'canonical' => tb_url_verse($b, $c, $n, true),
     'description' => $ref . ' ' . tb_excerpt($en[0]['text'], 120),
 ]);

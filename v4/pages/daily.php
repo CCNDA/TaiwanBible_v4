@@ -33,7 +33,7 @@ $label = (int)$d->format('n') . ' 月 ' . (int)$d->format('j') . ' 日';
 $title = $isToday ? '今日經文' : '每日經文 ' . $date;
 
 if ($isToday) { header('Cache-Control: no-cache, max-age=0'); }
-tb_page_start($title, 'daily', tb_guest(), [
+tb_page_start($title, 'daily', tb_user(), [
     // /daily/ 的內容每天換，canonical 指自己；日期頁指自己
     'canonical' => tb_url_daily($isToday ? null : $date),
     'description' => $label . ' 每日經文：' . $ref . ' ' . tb_excerpt($text),

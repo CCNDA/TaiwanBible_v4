@@ -16,7 +16,7 @@ $en = tb_en_verses($b, $c, $n);
 $nb = tb_verse_neighbors($b, $c, $n);
 $first = $v['zh']['UNV'] ?? (reset($v['zh']) ?: '');
 
-tb_page_start($ref, 'bible', tb_guest(), [
+tb_page_start($ref, 'bible', tb_user(), [
     'canonical' => tb_url_verse($b, $c, $n),
     'description' => $ref . ' ' . tb_excerpt($first),
 ]);

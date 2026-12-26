@@ -1,0 +1,105 @@
+<?php
+// v4 登入（inc/auth.php）單元測試：php tests/run_auth_unit.php
+// 不需要資料庫、不需要正式金鑰（用測試內產生的隨機金鑰），nonce 目錄用暫存目錄。
+declare(strict_types=1);
+require __DIR__ . '/../v4/inc/auth.php';
+function tb_asset(string $f): string { return '/assets/' . $f; }   // layout.php 的同名函式（這裡不載入版面）
+
+$pass = 0; $fail = 0;
+function ok(bool $c, string $name): void {
+    global $pass, $fail;
+    if ($c) { $pass++; } else { $fail++; echo "FAIL $name\n"; }
+}
+
+$key = random_bytes(32);
+$other = random_bytes(32);
+$now = 1798000000;
+$st = bin2hex(random_bytes(16));
+$base = ['v' => 1, 'aud' => 'tbv4', 'u' => 'v4sso_t1', 'nm' => '登入測試', 's' => $st, 'x' => '/chapter/JHN/3?v=NCV',
+         't' => $now, 'n' => bin2hex(random_bytes(16))];
+$err = fn(array $r) => $r['ok'] ? 'ok' : $r['err'];
+
+// 正向
+$r = tb_tbt_verify(tb_tbt_sign($base, $key), $key, $st, $now);
+ok($r['ok'] && $r['claims']['u'] === 'v4sso_t1' && $r['claims']['x'] === '/chapter/JHN/3?v=NCV' && $r['claims']['nm'] === '登入測試', '正向：合法 token 通過');
+ok(tb_tbt_verify(tb_tbt_sign($base, $key), $key, $st, $now + 60)['ok'], '正向：第 60 秒仍有效');
+ok(tb_tbt_verify(tb_tbt_sign($base, $key), $key, $st, $now - 5)['ok'], '正向：簽發時間快 5 秒以內可接受');
+ok(tb_tbt_verify(tb_tbt_sign(['nm' => ''] + $base, $key), $key, $st, $now)['ok'], '正向：顯示名空白可接受');
+
+// 竄改
+$tok = tb_tbt_sign($base, $key);
+[$p, $s] = explode('.', $tok);
+$evil = tb_b64u_enc(json_encode(['u' => 'admin'] + $base, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+ok($err(tb_tbt_verify($evil . '.' . $s, $key, $st, $now)) === 'sig', '竄改：換 payload（改帳號）沿用舊簽章 → sig');
+$s2 = $s; $s2[5] = $s2[5] === 'A' ? 'B' : 'A';
+ok($err(tb_tbt_verify($p . '.' . $s2, $key, $st, $now)) === 'sig', '竄改：簽章改一個字 → sig');
+ok($err(tb_tbt_verify(tb_tbt_sign($base, $other), $key, $st, $now)) === 'sig', '竄改：別把金鑰簽的（例：愛諾園那把）→ sig');
+ok($err(tb_tbt_verify($p . '.' . $s . 'A', $key, $st, $now)) === 'format', '竄改：簽章長度不對 → format');
+ok($err(tb_tbt_verify($p . '=.' . $s, $key, $st, $now)) === 'format', '竄改：帶補位 = → format');
+ok($err(tb_tbt_verify($p . '.' . $s . '.x', $key, $st, $now)) === 'format', '竄改：三段 → format');
+ok($err(tb_tbt_verify('', $key, $st, $now)) === 'format', '空 token → format');
+ok($err(tb_tbt_verify(['a'], $key, $st, $now)) === 'format', '陣列參數（tbt[]=）→ format');
+ok($err(tb_tbt_verify(str_repeat('A', 3000), $key, $st, $now)) === 'format', '超長 → format');
+ok($err(tb_tbt_verify(tb_tbt_sign(['aud' => 'loveuno'] + $base, $key), $key, $st, $now)) === 'aud', 'aud 不是 tbv4 → aud');
+ok($err(tb_tbt_verify(tb_tbt_sign(['v' => 2] + $base, $key), $key, $st, $now)) === 'ver', '版本不是 1 → ver');
+ok($err(tb_tbt_verify(tb_tbt_sign(['t' => (string)$now] + $base, $key), $key, $st, $now)) === 'time', 't 是字串 → time');
+$pj = tb_b64u_enc('not json');
+ok($err(tb_tbt_verify($pj . '.' . tb_b64u_enc(hash_hmac('sha256', $pj, $key, true)), $key, $st, $now)) === 'json', 'payload 不是 JSON（簽章對）→ json');
+
+// 過期
+ok($err(tb_tbt_verify(tb_tbt_sign($base, $key), $key, $st, $now + 61)) === 'expired', '過期：第 61 秒 → expired');
+ok($err(tb_tbt_verify(tb_tbt_sign($base, $key), $key, $st, $now + 86400)) === 'expired', '過期：一天後 → expired');
+ok($err(tb_tbt_verify(tb_tbt_sign($base, $key), $key, $st, $now - 6)) === 'future', '簽發時間在未來 6 秒 → future');
+
+// state（防 login CSRF：別人用自己帳號簽的 token 塞給受害者）
+ok($err(tb_tbt_verify(tb_tbt_sign($base, $key), $key, bin2hex(random_bytes(16)), $now)) === 'state', 'state 與 cookie 不同 → state');
+ok($err(tb_tbt_verify(tb_tbt_sign($base, $key), $key, '', $now)) === 'state', '沒有 state cookie → state');
+ok($err(tb_tbt_verify(tb_tbt_sign(['s' => ''] + $base, $key), $key, '', $now)) === 'state', 'token 與 cookie 都空 → state（不可兩邊都空就通過）');
+
+// 帳號、顯示名
+ok($err(tb_tbt_verify(tb_tbt_sign(['u' => ' v4sso_t1'] + $base, $key), $key, $st, $now)) === 'user', '帳號頭尾空白 → user');
+ok($err(tb_tbt_verify(tb_tbt_sign(['u' => "a\nb"] + $base, $key), $key, $st, $now)) === 'user', '帳號含換行 → user');
+ok($err(tb_tbt_verify(tb_tbt_sign(['u' => str_repeat('字', 65)] + $base, $key), $key, $st, $now)) === 'user', '帳號 65 字 → user');
+ok(tb_tbt_verify(tb_tbt_sign(['u' => '中文帳號'] + $base, $key), $key, $st, $now)['ok'], '中文帳號可接受');
+ok($err(tb_tbt_verify(tb_tbt_sign(['nm' => str_repeat('字', 81)] + $base, $key), $key, $st, $now)) === 'name', '顯示名 81 字 → name');
+ok($err(tb_tbt_verify(tb_tbt_sign(['n' => 'xyz'] + $base, $key), $key, $st, $now)) === 'nonce', 'nonce 格式錯 → nonce');
+
+// 回跳網址只能是 v4 站內路徑（即使簽章正確也要再擋一次）
+foreach (['https://evil.example/', '//evil.example/chapter/', '/\\evil.example', '/web/first.jsp', '/chapter/../web/x',
+          '/chapter//evil', 'javascript:alert(1)', '/chapter/%2F%2Fevil', "/chapter/\r\nX: y", '/auth/login', ''] as $bad) {
+    ok($err(tb_tbt_verify(tb_tbt_sign(['x' => $bad] + $base, $key), $key, $st, $now)) === 'next', '回跳擋下：' . json_encode($bad));
+}
+foreach (['/chapter/', '/chapter/JHN/3', '/chapter/JHN/3?v=NCV', '/verse/JHN/3/16', '/verse/JHN/3/16/en', '/daily/', '/daily/2026-12-27'] as $good) {
+    ok(tb_auth_next_ok($good) === $good, '回跳允許：' . $good);
+}
+ok(tb_auth_next_ok(['/chapter/']) === null, '回跳參數是陣列 → null');
+ok(tb_current_next(['REQUEST_URI' => '/verse/JHN/3/16']) === '/verse/JHN/3/16', 'tb_current_next 取目前頁');
+ok(tb_current_next(['REQUEST_URI' => '/web/x.jsp']) === '/chapter/', 'tb_current_next 非 v4 頁回預設');
+ok(tb_login_url('/daily/') === '/auth/login?next=%2Fdaily%2F', 'tb_login_url 編碼');
+
+// 重放：同一個 nonce 只能用一次
+$dir = sys_get_temp_dir() . '/tbv4_nonce_test_' . bin2hex(random_bytes(4));
+mkdir($dir, 0700);
+$n = bin2hex(random_bytes(16));
+ok(tb_tbt_consume_nonce($n, $dir, $now) === true, '重放：第一次用 nonce 成功');
+ok(tb_tbt_consume_nonce($n, $dir, $now) === false, '重放：第二次同一個 nonce 被拒');
+ok(tb_tbt_consume_nonce('../../etc/passwd', $dir, $now) === false, 'nonce 不是 32 個十六進位 → 拒絕（不能拿來寫任意路徑）');
+ok(tb_tbt_consume_nonce(bin2hex(random_bytes(16)), $dir . '/nope', $now) === false, 'nonce 目錄不存在 → 拒絕（寧可登入失敗）');
+array_map('unlink', glob($dir . '/*')); rmdir($dir);
+
+// 金鑰檔
+$kf = tempnam(sys_get_temp_dir(), 'tbk');
+file_put_contents($kf, bin2hex($key) . "\n");
+ok(tb_auth_key($kf) === $key, '金鑰：64 hex 讀得到');
+file_put_contents($kf, 'abc');
+ok(tb_auth_key($kf) === null, '金鑰：格式不對 → null（登入停用）');
+unlink($kf);
+ok(tb_auth_key($kf) === null, '金鑰：檔案不存在 → null');
+
+// cookie Secure
+ok(tb_cookie_secure(['HTTP_HOST' => 'taiwanbible.com', 'TB_ENV' => 'prod']) === true, '正式站 cookie 一律 Secure');
+ok(tb_cookie_secure(['HTTP_HOST' => '127.0.0.1:8093', 'TB_ENV' => 'test']) === false, '測試站 http 不加 Secure');
+ok(tb_cookie_secure(['HTTP_HOST' => 'x', 'HTTPS' => 'on']) === true, 'https 加 Secure');
+
+echo "auth unit: pass $pass, fail $fail\n";
+exit($fail === 0 ? 0 : 1);
