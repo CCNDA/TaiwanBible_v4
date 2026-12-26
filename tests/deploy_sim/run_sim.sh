@@ -186,7 +186,7 @@ chk "nginx -T 沒有 tbv4sim_" bash -c "! nginx -T 2>/dev/null | grep -q tbv4sim
 chk "/chapter/JHN/3 回到舊站行為" [ "$(code_of "$BASE/chapter/JHN/3")" != 200 ]
 chk "舊站經 8094 仍可達" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
 # ── 8. 回滾後再部署（證明可從乾淨狀態重來）＋最後拆除 ────────────────
-for a in fpm nginx-pre nginx-live; do step $DEPLOY $a >/dev/null; done
+for a in fpm nginx-pre nginx-live; do step $DEPLOY $a; done
 chk "回滾後重新部署第二段：readChapter 301" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 301 ]
 ls -1 $SIM/backups | grep -v '^\.' | head -40 > /opt/tbv4sim-backups-list.txt
 echo; echo "部署腳本模擬：通過 $pass、失敗 $fail"

@@ -138,6 +138,7 @@ nginx_apply() { # nginx -t 通過才 reload；失敗就還原這一步並再驗�
   if [ $DRY = 1 ]; then say "(dry-run) 不跑 nginx -t／reload"; return 0; fi
   if $NGINX_TEST_CMD 2>"$TMPD/nt.err"; then
     $NGINX_RELOAD_CMD
+    sleep 2   # reload 是非同步的：舊 worker 處理完手上的連線才換，馬上驗會打到舊設定
     say "nginx -t 通過，已 reload"
     logline "nginx reload ok（備份 $BK）"
   else
@@ -380,7 +381,7 @@ do_uninstall() {
   remove_if_present "$F_LEGACY" && changed=1
   remove_if_present "$F_HANDLER" && changed=1
   remove_if_present "$F_FRONT" && changed=1
-  if [ $changed = 1 ]; then nginx_apply; else say "nginx 沒有 v4 設定"; fi
+  if [ $changed = 1 ]; then nginx_apply; else say "nginx 沒有 v4 設定"; rm -rf "$BK"; fi
   if [ $DRY = 0 ] && $NGINX_DUMP_CMD 2>/dev/null | grep -q "${P}_"; then die "nginx -T 仍看得到 ${P}_ 設定"; fi
   # nginx 先拿掉、再停 pool（反過來會有一段時間 502）
   local BK_NGINX=$BK
