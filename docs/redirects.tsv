@@ -1,0 +1,28 @@
+# 台灣聖經網舊網址 → v4 新目錄 301 對照表（唯一資料來源）
+# 產物：v4/inc/redirects_table.php（legacy.php 查表用）、deploy/nginx/tbv4_legacy_locations.conf（nginx 交給 legacy.php 的 location 清單）
+# 改完一律跑：php tools/gen_redirects.php ；驗：php tools/gen_redirects.php --check ＆ php tests/run_legacy_unit.php
+#
+# 欄位（Tab 分隔，# 開頭為註解）：
+#   id        規則代號（唯一）
+#   wave      上線波次（A／B／C）
+#   status    on＝產生 301 規則；hold＝只記錄不產生（舊網址照舊由舊站回應）
+#   old_paths 舊網址路徑，逗號分隔；/web//x、//web/x 這類重複斜線由 nginx merge_slashes 與 legacy.php 一起正規化，不必另列
+#   require   必帶參數，逗號分隔；name=value 表示值必須完全相同；全部到齊且非空才套用這條
+#   allow     可帶可不帶的參數；require＋allow 以外的參數一出現就交回舊站（utm_*、fbclid、gclid 例外：丟掉不帶過去）
+#   resolver  驗證與換算參數的函式（v4/inc/legacy_lib.php 的 TB_LEGACY_RESOLVERS）；回 null＝參數對不上，交回舊站
+#   target    新網址樣板：{book} {chapter} {verse} {date}；查詢字串與 #錨點由 resolver 另外附加
+#   note      依據與說明
+#
+# 同一個舊頁有多條時由上而下比對，第一條「參數組合符合」的生效；參數組合都不符就交回舊站。
+# 依據：GA4 前 200（小秘 12/25 CSV，~/agent-work/wayfinder/tb_ga4_top200.csv）、v4_mapping.md、bruno-lab 舊站 JSP 的參數讀法（12/26 唯讀）。
+#
+id	wave	status	old_paths	require	allow	resolver	target	note
+chapter	A	on	/web/bible/readChapter.jsp,/m/bible/readChapter.jsp,/bible/readChapter.jsp	Book,Chapter	Version,Verse	chapter	/chapter/{book}/{chapter}	GA4 #4 314,041＋#23 87,681＋#79 5,382＋#113 1,621。Book 收 1～66 或大寫三碼；Chapter 1～該卷章數；Version 只收 v4 有的 UNV／NCV／CNLT／CCB（UNV 不帶 ?v），CNET／CCV／JM／NIV 留舊站；Verse（手機版捲動用）轉成 #v錨點。Daily=1、BM、action、num 都不在清單→留舊站
+verse-bcv	A	on	/web/bibleenglish/chineseVerse.jsp	Book,Chapter,Verse		verse_bcv	/verse/{book}/{chapter}/{verse}	GA4 #1 496,767。舊站 Book 必須 3 字元（大小寫都查得到），經節不存在＝舊站回錯誤頁→留舊站
+verse-id	A	on	/web/bibleenglish/chineseVerse.jsp	ID		verse_id	/verse/{book}/{chapter}/{verse}	CNIV.ID 與 chinesebible.ID 12/26 實查 31,103 列全部一致，用 chinesebible 換算。不帶參數＝舊站隨機一節→留舊站（v4 單節頁再決定要不要接）
+verse-tool	A	on	/m/bible/bibleVerseTool.jsp	action=submit,Book,Chapter,Verse		verse_bcv_num	/verse/{book}/{chapter}/{verse}	GA4 #34 37,878。這頁的 action=submit 是「選經文」表單送出、只讀不寫，所以例外允許；Book 是 1～66 卷號。不帶參數＝選經文工具本身→留舊站
+daily-id	A	on	/web/bible/dailyverse.jsp,/m/bible/dailyverse.jsp	ID	date	verse_id_daily	/verse/{book}/{chapter}/{verse}	舊站 ID 優先於 date，顯示那一節；web 版 ID 要 >1，所以 ID=1 留舊站
+daily-date	A	on	/web/bible/dailyverse.jsp,/m/bible/dailyverse.jsp	date		daily_date	/daily/{date}	舊站 date＝yyyyMMdd、只取月日查 DailyVerse；日期不合法留舊站
+daily-today	A	on	/web/bible/dailyverse.jsp,/m/bible/dailyverse.jsp			daily_today	/daily/	GA4 #5 266,463＋#109 1,816＋#183 175。不帶參數＝今天；帶 tool（嵌入工具版）不在清單→留舊站
+english-verse	A	hold	/web/bibleenglish/englishVerse.jsp	ID		verse_id	/verse/{book}/{chapter}/{verse}/en	GA4 #12 146,931＋#37 29,309。整頁含 ESV（授權 API），英文單節要不要接 ESV 還沒定（計畫第六節 4）→先不轉
+english-daily	A	hold	/web/bibleenglish/dailyVerseEng.jsp,/m/bibleenglish/dailyVerseEng.jsp	ID		verse_id	/verse/{book}/{chapter}/{verse}/en	GA4 #22 87,770＋/m #65 23。同上，等英文版本決定

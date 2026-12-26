@@ -1,0 +1,58 @@
+# 舊網址 → 預期結果（單元測試 tests/run_legacy_unit.php 與整合測試 tests/http_legacy.sh 共用）
+# 欄位：method	uri	expect	note
+#   expect＝「301 <新網址>」或「old」（交回舊站）
+#   單元測試的經節資料是假資料：JHN 3:16=26137、JHN 3:36=26157、GEN 1:1=1、PSM 23:1=14237、REV 22:21=31103（與測試站 DB 相同）
+method	uri	expect	note
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=3	301 /chapter/JHN/3	聖經閱讀：卷號
+GET	/m/bible/readChapter.jsp?Book=43&Chapter=3	301 /chapter/JHN/3	/m/ 與 /web/ 同轉
+GET	/web/bible/readChapter.jsp?Book=JHN&Chapter=3	301 /chapter/JHN/3	三碼代碼
+GET	/web//bible/readChapter.jsp?Book=1&Chapter=1	301 /chapter/GEN/1	GA4 #79 重複斜線
+GET	/bible/readChapter.jsp?Book=19&Chapter=23	301 /chapter/PSM/23	GA4 #113 沒有 /web 前綴
+GET	/m/bible/readChapter.jsp?Book=43&Chapter=3&Version=NCV	301 /chapter/JHN/3?v=NCV	v4 有的譯本帶過去
+GET	/m/bible/readChapter.jsp?Book=43&Chapter=3&Version=UNV	301 /chapter/JHN/3	預設譯本不帶 ?v
+GET	/m/bible/readChapter.jsp?Book=43&Chapter=3&Version=NIV	old	v4 沒有 NIV
+GET	/m/bible/readChapter.jsp?Book=43&Chapter=3&Verse=16	301 /chapter/JHN/3#v16	手機版 Verse 轉錨點
+GET	/m/bible/readChapter.jsp?Book=43&Chapter=3&Verse=99	old	經節不存在
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=03	301 /chapter/JHN/3	章號前導 0
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=22	old	約翰福音只有 21 章
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=0	old	第 0 章
+GET	/web/bible/readChapter.jsp?Book=jhn&Chapter=3	old	小寫代碼在 web 版是 404，交回舊站
+GET	/web/bible/readChapter.jsp?Book=67&Chapter=1	old	卷號超出
+GET	/web/bible/readChapter.jsp?Daily=1	old	每日一章是動態頁
+GET	/web/bible/readChapter.jsp	old	裸連結（舊站導每日一章）
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=3&foo=1	old	不認得的參數
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=3&fbclid=abc&utm_source=fb	301 /chapter/JHN/3	追蹤參數丟掉
+GET	/web/bible/readChapter.jsp?Book=43&Book=1&Chapter=3	old	同名參數重複
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=3&action=setbm	old	帶 action 不轉
+GET	/web/bible/readChapter.jsp?Book=43&Chapter=3&Version=	old	空值參數
+POST	/web/bible/readChapter.jsp?Book=43&Chapter=3	old	POST 不轉
+HEAD	/web/bible/readChapter.jsp?Book=43&Chapter=3	301 /chapter/JHN/3	HEAD 照 GET
+GET	/web/bible/readChapter.jsp;jsessionid=ABC?Book=43&Chapter=3	old	帶 ;jsessionid 不命中
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=3&Verse=16	301 /verse/JHN/3/16	單節經文：卷章節
+GET	/web/bibleenglish/chineseVerse.jsp?Book=jhn&Chapter=3&Verse=16	301 /verse/JHN/3/16	chineseVerse 舊站不分大小寫
+GET	/web/bibleenglish/chineseVerse.jsp?ID=26137	301 /verse/JHN/3/16	單節經文：ID
+GET	/web/bibleenglish/chineseVerse.jsp?ID=1	301 /verse/GEN/1/1	第一節
+GET	/web/bibleenglish/chineseVerse.jsp?ID=9999999	old	ID 不存在
+GET	/web/bibleenglish/chineseVerse.jsp?ID=abc	old	ID 不是數字
+GET	/web/bibleenglish/chineseVerse.jsp	old	不帶參數＝舊站隨機一節
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=3&Verse=99	old	經節不存在
+GET	/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=3&Verse=16&ID=1	old	兩種參數混用
+GET	//web/bibleenglish/chineseVerse.jsp?ID=14237	301 /verse/PSM/23/1	開頭重複斜線
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=3&Verse=16	301 /verse/JHN/3/16	選經文工具的結果
+GET	/m/bible/bibleVerseTool.jsp	old	選經文工具本身
+GET	/m/bible/bibleVerseTool.jsp?action=other&Book=43&Chapter=3&Verse=16	old	action 值不對
+POST	/m/bible/bibleVerseTool.jsp	old	表單 POST 不轉
+GET	/web/bible/dailyverse.jsp	301 /daily/	每日經文：今天
+GET	/m/bible/dailyverse.jsp	301 /daily/	/m/ 同轉
+GET	/web//bible/dailyverse.jsp	301 /daily/	GA4 #183 重複斜線
+GET	/web/bible/dailyverse.jsp?date=20261226	301 /daily/2026-12-26	指定日期
+GET	/m/bible/dailyverse.jsp?date=20240229	301 /daily/2024-02-29	閏日
+GET	/web/bible/dailyverse.jsp?date=20251301	old	月份不合法
+GET	/web/bible/dailyverse.jsp?date=2026-12-26	old	日期格式不對
+GET	/web/bible/dailyverse.jsp?ID=26137	301 /verse/JHN/3/16	指定經節
+GET	/web/bible/dailyverse.jsp?ID=26137&date=20261226	301 /verse/JHN/3/16	舊站 ID 優先
+GET	/web/bible/dailyverse.jsp?ID=1	old	web 版 ID 要大於 1
+GET	/web/bible/dailyverse.jsp?tool=1	old	嵌入工具版
+GET	/web/bibleenglish/englishVerse.jsp?ID=26137	old	英文單節 hold（ESV 未定）
+GET	/web/bibleenglish/dailyVerseEng.jsp?ID=26137	old	英文每日 hold
+GET	/web/bible/tbv4_no_such_page.jsp?Book=43&Chapter=3	old	沒有規則的舊路徑（舊站 404）

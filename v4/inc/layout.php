@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 const TB_VERSION_LABEL = 'v4.0.0-preview.1';
 
+/** 舊頁（/v4/*.php）用相對路徑＝''；新目錄頁（front.php）先 define('TB_BASE', '/v4/') 讓連結與資源不跟著路徑層數走 */
+function tb_base(): string {
+    return defined('TB_BASE') ? TB_BASE : '';
+}
+
 /** 左選單項目：[key, 文字, 網址(null=尚未做), 圖示] */
 function tb_nav_items(): array {
     return [
@@ -57,7 +62,7 @@ function tb_nav(string $current, array $user): string {
           <?php if ($href === null): ?>
             <span class="Nav-item is-soon"><?= tb_icon($icon) ?><?= h($label) ?><small>即將推出</small></span>
           <?php else: ?>
-            <a class="Nav-item" href="<?= h($href) ?>"<?= $key === $current ? ' aria-current="page"' : '' ?>><?= tb_icon($icon) ?><?= h($label) ?></a>
+            <a class="Nav-item" href="<?= h(tb_base() . $href) ?>"<?= $key === $current ? ' aria-current="page"' : '' ?>><?= tb_icon($icon) ?><?= h($label) ?></a>
           <?php endif; ?>
         </li>
       <?php endforeach; ?>
@@ -78,8 +83,8 @@ function tb_page_start(string $title, string $current, array $user): void { ?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title><?= h($title) ?>｜台灣聖經網（新版預覽）</title>
-<link rel="stylesheet" href="assets/app.css?v=3">
-<script src="assets/app.js?v=1" defer></script>
+<link rel="stylesheet" href="<?= h(tb_base()) ?>assets/app.css?v=3">
+<script src="<?= h(tb_base()) ?>assets/app.js?v=1" defer></script>
 </head>
 <body>
 <a class="Skip" href="#main">跳到主要內容</a>
@@ -96,10 +101,10 @@ function tb_page_start(string $title, string $current, array $user): void { ?>
 <div class="Shell">
   <header class="Top">
     <button type="button" class="IconBtn Top-menu" id="drawer-open" aria-label="選單" aria-expanded="false" aria-controls="drawer"><?= tb_icon('menu') ?></button>
-    <a class="Top-logo" href="index.php"><img src="assets/logo_small.jpg" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
+    <a class="Top-logo" href="<?= h(tb_base()) ?>index.php"><img src="<?= h(tb_base()) ?>assets/logo_small.jpg" alt="" width="40" height="40"><span>台灣聖經網<small>TAIWAN BIBLE</small></span></a>
     <div class="Top-actions">
       <?php if ($user['logged']): ?>
-        <a class="IconBtn" href="dashboard.php" aria-label="通知（示意）"><?= tb_icon('bell') ?></a>
+        <a class="IconBtn" href="<?= h(tb_base()) ?>dashboard.php" aria-label="通知（示意）"><?= tb_icon('bell') ?></a>
         <img class="Top-avatar" src="<?= h($user['avatar']) ?>" alt="<?= h($user['name']) ?>" width="36" height="36">
       <?php else: ?>
         <a class="Btn Btn--small" href="/web/login.jsp">登入</a>
@@ -123,5 +128,5 @@ function tb_guest(): array {
 }
 function tb_demo_user(): array {
     return ['logged' => true, 'name' => '示意會員', 'points' => 1250,
-            'avatar' => 'assets/avatar-demo.svg'];
+            'avatar' => tb_base() . 'assets/avatar-demo.svg'];
 }
