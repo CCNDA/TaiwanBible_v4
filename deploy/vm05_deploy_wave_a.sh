@@ -224,7 +224,7 @@ build_nginx_files() { # build_nginx_files pre|live → $TMPD/{front,handler,lega
   if [ "$CUR" != /var/www/tb-v4/current ] && grep -q '/var/www/tb-v4/current' "$TMPD"/front "$TMPD"/wave; then die "render 沒換乾淨（/var/www/tb-v4/current）"; fi
   grep -q 'include snippets/tbv4_' "$TMPD/wave" && die "render 沒換乾淨（相對 snippets include）"
   # 每個 fastcgi_pass 都要指到本環境的 pool socket（nginx -t 不檢查 socket 在不在，指錯只會在上線後 502）
-  if grep -h 'fastcgi_pass' "$TMPD"/front "$TMPD"/handler 2>/dev/null | grep -v "fastcgi_pass unix:$FPM_SOCK;" | grep -q .; then die "render 後有 fastcgi_pass 不是 unix:$FPM_SOCK"; fi
+  if grep -hE '^[[:space:]]*fastcgi_pass[[:space:]]' "$TMPD"/front "$TMPD"/handler 2>/dev/null | grep -v "fastcgi_pass unix:$FPM_SOCK;" | grep -q .; then die "render 後有 fastcgi_pass 不是 unix:$FPM_SOCK"; fi
   return 0
 }
 

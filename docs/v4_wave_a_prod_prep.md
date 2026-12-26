@@ -7,16 +7,18 @@
 | # | 項目 | 檔案／指令 | 誰按 |
 |---|---|---|---|
 | 1 | 裝 php8.3-fpm（＋php8.3-mysql、php8.3-mbstring、php8.3-intl、php8.3-opcache） | 12/27 06:3x 主工作階段 | 熊哥已按 |
-| 2 | php-fpm pool：`pm = dynamic`、`pm.max_children = 8`、`request_terminate_timeout = 15s`；`expose_php = Off`、`display_errors = Off` | `/etc/php/8.3/fpm/pool.d/www.conf` | 主工作階段 |
+| 2 | php-fpm **v4 專用 pool**：`pm = dynamic`、`pm.max_children = 8`、只聽 `/run/php/php8.3-fpm-tbv4.sock`、`request_terminate_timeout = 15s`、`display_errors off`、open_basedir；X-Powered-By 由 nginx `fastcgi_hide_header` 拿掉（不動預設 www.conf） | `deploy/vm05_deploy_wave_a.sh fpm` → `/etc/php/8.3/fpm/pool.d/tbv4.conf` | 主工作階段 |
 | 3 | DB 唯讀帳號 `www-data@localhost IDENTIFIED VIA unix_socket`，只給 8 張表 SELECT：chinesebible、cniv_book、dailyverse、englishbible、asv、ylt、bbe、web（**不給 Member 或任何會員表、不給寫入**） | `deploy/db/grants_wave_a.DRAFT.sql`（含執行前後驗證與還原） | 上線前問熊哥 |
-| 4 | 部署目錄 `/var/www/tb-v4/<commit>`＋`current` 連結（可回退上一個 commit）；擁有者 root、php-fpm 只讀 | 部署腳本未寫（計畫子票 5） | — |
-| 5 | nginx 第一段：新目錄 `^~ /chapter/ /verse/ /daily/`、`^~ /assets/`、`= /__tb_old` | `deploy/nginx/prod/tbv4_prod_locations.DRAFT.conf`＋`tbv4_front.conf.DRAFT`（放 snippets） | 送審通過後 |
-| 6 | nginx 第二段（A 波上線那一刻）：`include …/tbv4_legacy_locations.conf`＋`snippets/tbv4_legacy_handler.conf` | `deploy/nginx/prod/tbv4_legacy_handler.conf.DRAFT`、`deploy/nginx/tbv4_legacy_locations.conf`（產生器產物） | 熊哥按 A 波上線 |
+| 4 | 部署目錄 `/var/www/tb-v4/releases/<sha12>`＋`current` 連結（可回退上一個版本）；擁有者 root、php-fpm 只讀 | `deploy/vm05_deploy_wave_a.sh code`（12/26 寫好，bruno-lab 模擬通過） | 主工作階段 |
+| 5 | nginx 第一段：新目錄 `^~ /chapter/ /verse/ /daily/`、`^~ /assets/`、`= /__tb_old` | `deploy/vm05_deploy_wave_a.sh nginx-pre`（render 草稿到 snippets、site 檔插一行） | 送審通過後 |
+| 6 | nginx 第二段（A 波上線那一刻）：`include …/tbv4_legacy_locations.conf`＋`snippets/tbv4_legacy_handler.conf` | `deploy/vm05_deploy_wave_a.sh nginx-live`；回滾 `deploy/vm05_rollback_wave_a.sh --to pre／none／--release previous` | 熊哥按 A 波上線 |
 | 7 | Cloudflare：確認 `/chapter/ /verse/ /daily/` 的 PHP 回應不被整頁快取（頁面送 `Cache-Control: no-cache`；301 送 `public, max-age=3600`） | CF 規則唯讀檢查 | — |
 
 上線前還要在 vm05 唯讀確認（今晚 19–21 時有 DB 維護，留到之後）：
 - `dailyverse` 366 個月日（含 0229）都有、BibleID 都對得到 chinesebible（測試站 366/366；正式站 29,926 列比測試站多，要確認同一個月日沒有兩列）。
 - 五張英文表的 Book/Chapter/Verse 沒有索引（測試站實測每節約 3 萬列掃描、單頁 18 ms 內）；正式站量大時要不要加索引另案問。
+
+部署步驟細節、回滾與上線驗收清單：`docs/v4_wave_a_acceptance.md`（可執行版 `tests/prod_acceptance.sh`）。
 
 ## 二、環境判斷（noindex／GA4）
 

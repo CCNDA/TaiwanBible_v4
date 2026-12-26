@@ -119,20 +119,23 @@ chk "模擬環境：部署前 /chapter/JHN/3 不是 200（交給舊站）" [ "$(
 
 L=$SIM/run/out.txt
 step() { echo "── $*"; "$@" $E > $L 2>&1; local rc=$?; sed 's/^/   /' $L; return $rc; }
+# 關鍵步驟失敗就中止並拆除：否則後面的整合測試會把幾千個請求全丟給舊站 Tomcat，
+# 舊 JSP 會漏 DB 連線（12/26 第 4 輪實際把測試站 MariaDB 151 條連線吃滿，8093 變 503）
+must() { [ "$1" = 0 ] || { ng "$2（中止）"; teardown; exit 1; }; }
 
 # ── 1. code：放 A 版，再跑一次應為無動作 ─────────────────────────
-step $DEPLOY code --tar "$TARA" --commit "$SHAA"; chk "code A 成功" [ $? = 0 ]
+step $DEPLOY code --tar "$TARA" --commit "$SHAA"; must $? "code A"; ok "code A 成功"
 S1=$(snap); step $DEPLOY code --tar "$TARA" --commit "$SHAA"
 chk "code A 第二次：無變更" ran_quiet $L; chk "code A 第二次：狀態指紋不變" [ "$S1" = "$(snap)" ]
 chk "程式擁有者 root、檔 644" [ "$(stat -c '%U %a' $SIM/www/current/v4/front.php)" = "root 644" ]
 chk "nginx 片段尚未部署前 preflight 擋下（沒有 socket）" bash -c "! $DEPLOY nginx-pre $E >/dev/null 2>&1"
 # ── 2. fpm ─────────────────────────────────────────────────────
-step $DEPLOY fpm; chk "fpm 成功" [ $? = 0 ]
+step $DEPLOY fpm; must $? "fpm"; ok "fpm 成功"
 chk "pool：pm.max_children = 8" grep -qx 'pm.max_children = 8' $SIM/fpm/pool.d/tbv4sim.conf
 chk "pool：只聽 unix socket（沒有 TCP listen）" bash -c "! grep -E '^listen *= *[0-9]' $SIM/fpm/pool.d/tbv4sim.conf && [ -S $SIM/run/tbv4sim.sock ]"
 S1=$(snap); step $DEPLOY fpm; chk "fpm 第二次：無變更" ran_quiet $L; chk "fpm 第二次：指紋不變" [ "$S1" = "$(snap)" ]
 # ── 3. nginx 第一段 ────────────────────────────────────────────
-step $DEPLOY nginx-pre; chk "nginx-pre 成功" [ $? = 0 ]; sleep 1
+step $DEPLOY nginx-pre; must $? "nginx-pre"; ok "nginx-pre 成功"
 S1=$(snap); step $DEPLOY nginx-pre; chk "nginx-pre 第二次：無變更、不 reload" ran_quiet $L; chk "nginx-pre 第二次：指紋不變" [ "$S1" = "$(snap)" ]
 chk "site 檔只多一行 include" [ "$(grep -c 'tbv4sim-wave-a managed' $SITE)" = 1 ]
 for u in /chapter/JHN/3 /verse/JHN/3/16 /daily/ /chapter/ /assets/app.css; do chk "第一段：$u 200" [ "$(code_of "$BASE$u")" = 200 ]; done
@@ -152,7 +155,7 @@ chk "第一段：53 組舊網址全等同舊站＋新目錄固定項目（http_l
 bash "$REPO/tests/prod_acceptance.sh" pre $BASE --host taiwanbible.com > $SIM/run/acc_pre.txt 2>&1
 chk "上線驗收清單（第一段，正式模式 Host）全過" grep -q '失敗 0$' $SIM/run/acc_pre.txt; tail -1 $SIM/run/acc_pre.txt; grep '^FAIL' $SIM/run/acc_pre.txt
 # ── 4. nginx 第二段 ────────────────────────────────────────────
-step $DEPLOY nginx-live; chk "nginx-live 成功" [ $? = 0 ]; sleep 1
+step $DEPLOY nginx-live; must $? "nginx-live"; ok "nginx-live 成功"
 S1=$(snap); step $DEPLOY nginx-live; chk "nginx-live 第二次：無變更" ran_quiet $L; chk "nginx-live 第二次：指紋不變" [ "$S1" = "$(snap)" ]
 QUIET=1 NO_V4=1 bash "$REPO/tests/http_legacy.sh" $BASE $OLD "$REPO/tests/legacy_cases.tsv" "$REPO/tests/sample_cases.tsv" > $SIM/run/http_live.txt 2>&1
 chk "第二段：完整整合測試（legacy_cases＋sample_cases）全過" grep -q '失敗 0$' $SIM/run/http_live.txt; tail -1 $SIM/run/http_live.txt
@@ -198,5 +201,5 @@ mkdir -p /opt/tbv4sim-logs; cp $SIM/run/acc_*.txt $SIM/run/http_*.txt /opt/tbv4s
 ls -1 $SIM/backups | grep -v '^\.' | head -40 > /opt/tbv4sim-backups-list.txt
 echo; echo "部署腳本模擬：通過 $pass、失敗 $fail"
 teardown
-echo "現有測試站不受影響：8093 /chapter/JHN/3 → $(code_of http://127.0.0.1:8093/chapter/JHN/3)"
+echo "現有測試站不受影響：8093 /chapter/JHN/3 → $(code_of http://127.0.0.1:8093/chapter/JHN/3)；MariaDB 連線數 $(mariadb -N -e "SHOW GLOBAL STATUS LIKE 'Threads_connected'" | cut -f2)"
 [ $fail = 0 ]
