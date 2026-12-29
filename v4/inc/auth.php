@@ -188,22 +188,65 @@ function tb_session_discard(): void {
     if (session_status() === PHP_SESSION_ACTIVE) { session_abort(); }
 }
 
+/** 送出過期的 session cookie（同 name／path／secure／httponly／samesite，Max-Age=0），並拿掉這次回應先前發的同名 Set-Cookie */
+function tb_session_expire_cookie(): void {
+    if (headers_sent()) { return; }
+    $keep = [];
+    foreach (headers_list() as $h) {
+        if (stripos($h, 'Set-Cookie:') === 0 && stripos(ltrim(substr($h, 11)), TB_SESSION_NAME . '=') !== 0) { $keep[] = $h; }
+    }
+    header_remove('Set-Cookie');
+    foreach ($keep as $h) { header($h, false); }
+    setcookie(TB_SESSION_NAME, '', ['expires' => 1, 'path' => '/', 'secure' => tb_cookie_secure(),
+              'httponly' => true, 'samesite' => 'Lax']);
+}
+
 /**
- * 驗過 token 之後建立登入 session：①換新 session id（防 session fixation）②寫會員資料 ③寫回儲存。
- * ①失敗就不寫會員資料；③失敗就清掉記憶體裡的資料。成功回 null，失敗回代碼（'session-regen'／'session-write'），
- * 呼叫端照代碼回 503 請使用者重新登入，不可回跳。
- * $regen／$write 只給測試注入失敗用；正式呼叫不帶，用 PHP 內建函式。
+ * 撤銷一個可能已寫進儲存端的登入 session（大沈 12/30 三審）：
+ * 寫回成功但讀回確認失敗時，儲存端可能已經有會員資料，只清記憶體不夠 —— 下一次帶同一個 cookie 仍會是登入狀態。
+ * 做法：①用同一個 id 重開 session 並 session_destroy() 刪掉儲存端那筆 ②再讀一次確認那個 id 已經沒有會員資料
+ * ③送過期 cookie 叫瀏覽器丟掉這個 id。回傳儲存端是否確認已清掉（cookie 不論成敗都撤）。
  */
-function tb_session_login(array $c, int $now, ?callable $regen = null, ?callable $write = null): ?string {
+function tb_session_revoke(string $id): bool {
+    tb_session_discard();
+    $gone = false;
+    if ($id !== '' && !headers_sent()) {
+        session_id($id);
+        $destroyed = @session_start() && @session_destroy();
+        if (session_status() === PHP_SESSION_ACTIVE) { session_abort(); }
+        $_SESSION = [];
+        session_id($id);
+        if ($destroyed && @session_start(['read_and_close' => true])) {
+            // strict mode 下 id 已不存在會換一個新 id，那也代表原本那筆沒了
+            $gone = session_id() !== $id || !isset($_SESSION['u']);
+        }
+        if (session_status() === PHP_SESSION_ACTIVE) { session_abort(); }
+        $_SESSION = [];
+    }
+    tb_session_expire_cookie();
+    if (!$gone) { error_log('tbv4 auth: session revoke unconfirmed'); }
+    return $gone;
+}
+
+/**
+ * 驗過 token 之後建立登入 session：①換新 session id（防 session fixation）②寫會員資料 ③寫回儲存並讀回確認。
+ * ①失敗：不寫會員資料、撤 cookie。③失敗：撤銷——刪掉儲存端那筆（可能其實已寫進去）、確認刪掉、撤 cookie。
+ * 成功回 null，失敗回代碼（'session-regen'／'session-write'），呼叫端照代碼回 503 請使用者重新登入，不可回跳。
+ * $regen／$write／$revoke 只給測試注入用；正式呼叫不帶，用 PHP 內建函式。
+ */
+function tb_session_login(array $c, int $now, ?callable $regen = null, ?callable $write = null, ?callable $revoke = null): ?string {
     $regen ??= static fn(): bool => session_regenerate_id(true);
     $write ??= 'tb_session_write_verified';
+    $revoke ??= 'tb_session_revoke';
     if ($regen() !== true) {
         tb_session_discard();
+        tb_session_expire_cookie();
         return 'session-regen';
     }
+    $id = session_id();
     $_SESSION = ['u' => $c['u'], 'nm' => $c['nm'], 'at' => $now, 'last' => $now, 'csrf' => bin2hex(random_bytes(16))];
     if ($write() !== true) {
-        tb_session_discard();
+        $revoke($id);
         return 'session-write';
     }
     return null;

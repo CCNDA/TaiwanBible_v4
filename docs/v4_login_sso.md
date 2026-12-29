@@ -17,6 +17,7 @@ v4 頁「登入」 → GET /auth/login?next=/chapter/JHN/3                      
    驗：格式 → HMAC → v=1 → aud=tbv4 → 時效 60 秒（允許快 5 秒）→ state＝cookie → 帳號／顯示名 → 回跳白名單 → nonce 一次性
    通過：換新 session id → 寫會員資料 → 寫回並讀回確認（TBV4SESS：HttpOnly、SameSite=Lax、正式站 Secure、閒置 30 分、最長 12 小時）
    　　　換 id 或寫回任一步失敗：清掉會員資料、回 503「請重新登入」，不回跳（12/30 依大沈二審補）
+   　　　寫回後讀回確認失敗：用同一個 id 刪掉儲存端那筆並再讀一次確認、送過期的 TBV4SESS（Max-Age=0），再回 503（12/30 依大沈三審補，`tb_session_revoke()`）
 → 303 回原頁（登入後的頁面 Cache-Control: private、Vary: Cookie）
 
 登出：POST /auth/logout（CSRF token）→ 清 v4 session → 303 /web/logout.jsp（一併登出舊站；舊站 logout 也會清掉 path=/ 的 cookie）
@@ -60,6 +61,7 @@ v4 **不讀 Member、不讀不寫任何密碼欄**，DB 帳號維持 www-data �
 | 既有：layout 19、legacy 93、HTTP 整合 2,283（tests/http_legacy.sh 含擴充抽樣） | 全過 |
 | 12/30 補（大沈二審）：`php tests/run_auth_unit.php` 新增 19 項——到期邊界 1799／1800／1801 秒與 43199／43200／43201 秒、缺欄位、注入換 id 失敗與寫回失敗、callback 接線 | 80／80 |
 | 12/30 補：`php tests/run_auth_session_fail.php`——真的跑 /auth/callback，用自訂 session handler 讓 PHP 內建的換 id 與寫回真的失敗，驗 503、不回跳、儲存端沒有會員資料（拿 c597fa1 舊版跑：6 項失敗） | 12／12 |
+| 12/30 補（大沈三審）：`php tests/run_auth_session_revoke.php`——用 `php -S` 起真的 HTTP 伺服器＋假儲存端（寫入成功、讀回暫時失敗、之後恢復），驗 503、沒有 Location、Set-Cookie 撤掉 TBV4SESS、儲存端那筆已刪、下一次帶同一個 cookie 是訪客；對照組（不注入）驗 303 且下一次是登入狀態（拿 de34c24 舊版跑：4 項失敗） | 10／10 |
 | 12/30 重跑：e2e、layout、legacy、HTTP 整合 | 49／49、19、93、2,283 全過 |
 
 測試帳號 `v4sso_t1`（測試站 Member ID 903183，Email .test，密碼隨機只在 root 600 檔）。

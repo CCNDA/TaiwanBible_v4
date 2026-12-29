@@ -126,10 +126,11 @@ ok($calls === ['regen'], '換 ID 失敗 → 不往下寫回');
 $calls = [];
 $_SESSION = [];
 $e = tb_session_login($claims, $t0, function () use (&$calls) { $calls[] = 'regen'; return true; },
-                      function () use (&$calls) { $calls[] = 'write'; return false; });
+                      function () use (&$calls) { $calls[] = 'write'; return false; },
+                      function (string $id) use (&$calls) { $calls[] = 'revoke'; tb_session_discard(); return true; });
 ok($e === 'session-write', '寫回失敗 → 回 session-write');
 ok($_SESSION === [], '寫回失敗 → 記憶體裡的會員資料清掉');
-ok($calls === ['regen', 'write'], '寫回失敗 → 有先換 ID 再寫回');
+ok($calls === ['regen', 'write', 'revoke'], '寫回／讀回失敗 → 換 ID、寫回之後一定呼叫撤銷（刪儲存端＋撤 cookie，大沈 12/30 三審）');
 
 $_SESSION = [];
 $e = tb_session_login($claims, $t0, fn() => true, fn() => true);
