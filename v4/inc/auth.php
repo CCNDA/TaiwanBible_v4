@@ -148,13 +148,65 @@ function tb_session_start(bool $create): bool {
     if (!session_start()) { return false; }
     if (isset($_SESSION['u'])) {
         $now = time();
-        if ($now - (int)($_SESSION['last'] ?? 0) > TB_SESSION_IDLE || $now - (int)($_SESSION['at'] ?? 0) > TB_SESSION_MAX) {
+        if (tb_session_expired($_SESSION, $now)) {
             $_SESSION = [];
         } else {
             $_SESSION['last'] = $now;
         }
     }
     return true;
+}
+
+/**
+ * 登入 session 是否過期。閒置剛好 TB_SESSION_IDLE 秒、或登入剛好 TB_SESSION_MAX 秒仍有效，多 1 秒才過期。
+ * 缺欄位（last／at 不在）一律當過期。
+ */
+function tb_session_expired(array $s, int $now): bool {
+    if (!isset($s['last'], $s['at'])) { return true; }
+    return $now - (int)$s['last'] > TB_SESSION_IDLE || $now - (int)$s['at'] > TB_SESSION_MAX;
+}
+
+/**
+ * 寫回 session 並讀回確認。
+ * ⚠️ PHP 8.5 實測（bruno-lab 12/30，tests/run_auth_session_fail.php）：儲存端寫入失敗時 session_write_close()
+ * 只發 warning、仍回 true，所以不能只看它的回傳值；寫完用 read_and_close 重讀同一個 id，比對帳號與 csrf 才算寫成。
+ */
+function tb_session_write_verified(): bool {
+    $id = session_id();
+    $u = $_SESSION['u'] ?? null;
+    $csrf = $_SESSION['csrf'] ?? null;
+    if ($id === '' || !session_write_close()) { return false; }
+    if (!@session_start(['read_and_close' => true])) { return false; }
+    $ok = session_id() === $id && ($_SESSION['u'] ?? null) === $u && ($_SESSION['csrf'] ?? null) === $csrf;
+    if (session_status() === PHP_SESSION_ACTIVE) { session_abort(); }
+    return $ok;
+}
+
+/** 放棄目前 session 的變更（不寫回）；用在登入失敗時，確保不留下會員資料 */
+function tb_session_discard(): void {
+    $_SESSION = [];
+    if (session_status() === PHP_SESSION_ACTIVE) { session_abort(); }
+}
+
+/**
+ * 驗過 token 之後建立登入 session：①換新 session id（防 session fixation）②寫會員資料 ③寫回儲存。
+ * ①失敗就不寫會員資料；③失敗就清掉記憶體裡的資料。成功回 null，失敗回代碼（'session-regen'／'session-write'），
+ * 呼叫端照代碼回 503 請使用者重新登入，不可回跳。
+ * $regen／$write 只給測試注入失敗用；正式呼叫不帶，用 PHP 內建函式。
+ */
+function tb_session_login(array $c, int $now, ?callable $regen = null, ?callable $write = null): ?string {
+    $regen ??= static fn(): bool => session_regenerate_id(true);
+    $write ??= 'tb_session_write_verified';
+    if ($regen() !== true) {
+        tb_session_discard();
+        return 'session-regen';
+    }
+    $_SESSION = ['u' => $c['u'], 'nm' => $c['nm'], 'at' => $now, 'last' => $now, 'csrf' => bin2hex(random_bytes(16))];
+    if ($write() !== true) {
+        tb_session_discard();
+        return 'session-write';
+    }
+    return null;
 }
 
 /** 頁面用：目前使用者。有登入時順手把快取改成 private（避免 CDN 或共用快取存到個人化頁面）。 */

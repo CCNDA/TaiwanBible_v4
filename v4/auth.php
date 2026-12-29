@@ -60,10 +60,9 @@ case '/auth/callback':
     $c = $r['claims'];
     if (!tb_tbt_consume_nonce($c['n'])) { tb_auth_fail(400, 'replay', '這個登入連結已經用過了，請再登入一次。'); }
     if (!tb_session_start(true)) { tb_auth_fail(503, 'session', '系統忙碌中，請稍後再試。'); }
-    session_regenerate_id(true);   // 防 session fixation：登入一律換新 id
-    $now = time();
-    $_SESSION = ['u' => $c['u'], 'nm' => $c['nm'], 'at' => $now, 'last' => $now, 'csrf' => bin2hex(random_bytes(16))];
-    session_write_close();
+    // 換新 id（防 session fixation）→ 寫會員資料 → 寫回；任一步失敗都不回跳、不留會員資料（大沈 12/29 二審）
+    $serr = tb_session_login($c, time());
+    if ($serr !== null) { tb_auth_fail(503, $serr, '登入沒有完成（系統暫時無法建立登入狀態），請重新登入。'); }
     http_response_code(303);
     header('Location: ' . $c['x']);
     exit;

@@ -15,7 +15,8 @@ v4 頁「登入」 → GET /auth/login?next=/chapter/JHN/3                      
 → 已登入：查 Member 的 Username、Name、Status（Status≠0 不簽），簽 token，回一頁【自動送出的 POST 表單】
 → POST /auth/callback  tbt=<token>                                         （v4 auth.php）
    驗：格式 → HMAC → v=1 → aud=tbv4 → 時效 60 秒（允許快 5 秒）→ state＝cookie → 帳號／顯示名 → 回跳白名單 → nonce 一次性
-   通過：session_regenerate_id、開 v4 session（TBV4SESS：HttpOnly、SameSite=Lax、正式站 Secure、閒置 30 分、最長 12 小時）
+   通過：換新 session id → 寫會員資料 → 寫回並讀回確認（TBV4SESS：HttpOnly、SameSite=Lax、正式站 Secure、閒置 30 分、最長 12 小時）
+   　　　換 id 或寫回任一步失敗：清掉會員資料、回 503「請重新登入」，不回跳（12/30 依大沈二審補）
 → 303 回原頁（登入後的頁面 Cache-Control: private、Vary: Cookie）
 
 登出：POST /auth/logout（CSRF token）→ 清 v4 session → 303 /web/logout.jsp（一併登出舊站；舊站 logout 也會清掉 path=/ 的 cookie）
@@ -57,12 +58,16 @@ v4 **不讀 Member、不讀不寫任何密碼欄**，DB 帳號維持 www-data �
 | `php tests/run_auth_unit.php`（簽章竄改、別把金鑰、過期、未來時間、state、帳號／顯示名、回跳白名單 18 例、重放、nonce 路徑、金鑰檔、Secure） | 61／61 |
 | `sudo cat /etc/taiwanbible-lab/test_account_v4sso \| python3 tests/auth_e2e.py`（真的走舊站登入 → v4，含重放、竄改、state、過期 62 秒、回跳外站、Status=-2、登出 CSRF） | 49／49 |
 | 既有：layout 19、legacy 93、HTTP 整合 2,283（tests/http_legacy.sh 含擴充抽樣） | 全過 |
+| 12/30 補（大沈二審）：`php tests/run_auth_unit.php` 新增 19 項——到期邊界 1799／1800／1801 秒與 43199／43200／43201 秒、缺欄位、注入換 id 失敗與寫回失敗、callback 接線 | 80／80 |
+| 12/30 補：`php tests/run_auth_session_fail.php`——真的跑 /auth/callback，用自訂 session handler 讓 PHP 內建的換 id 與寫回真的失敗，驗 503、不回跳、儲存端沒有會員資料（拿 c597fa1 舊版跑：6 項失敗） | 12／12 |
+| 12/30 重跑：e2e、layout、legacy、HTTP 整合 | 49／49、19、93、2,283 全過 |
 
 測試帳號 `v4sso_t1`（測試站 Member ID 903183，Email .test，密碼隨機只在 root 600 檔）。
 
 ## 六、沒測到／要審查特別看的
 
-1. **v4 session 閒置 30 分／最長 12 小時**只讀程式，沒有實跑到期（要等 30 分鐘）。
+1. **v4 session 閒置 30 分／最長 12 小時**：12/30 起到期判斷抽成 `tb_session_expired()`，邊界（剛好 1800／43200 秒仍有效、多 1 秒過期）有單元測試；HTTP 層沒有實際等 30 分鐘。
+   ⚠️ PHP 8.5 實測：session 儲存端寫入失敗時 `session_write_close()` 只發 warning、仍回 true，所以寫回成功與否改用「讀回同一個 id 比對帳號與 csrf」判斷（`tb_session_write_verified()`）。
 2. **正式站 https**：測試站 8093 是 http；Secure cookie 行為靠 `tb_cookie_secure()` 單元測試（正式站 TB_ENV=prod 一律 Secure）。
 3. **舊站 `login_check.jsp` 的 backurl 開放轉址（sqli38）正式站還沒上**：本流程回跳寫死 `/web/v4sso.jsp`，不依賴那個修補；但 `/web/login.jsp?backurl=` 本身在正式站仍可被拿去做開放轉址（既有問題，不是這次引入）。
 4. 手機版：`/web/login.jsp` 帶 backurl 時不會轉手機版登入頁（與愛諾園同樣行為）。

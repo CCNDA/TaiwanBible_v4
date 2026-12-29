@@ -101,5 +101,54 @@ ok(tb_cookie_secure(['HTTP_HOST' => 'taiwanbible.com', 'TB_ENV' => 'prod']) === 
 ok(tb_cookie_secure(['HTTP_HOST' => '127.0.0.1:8093', 'TB_ENV' => 'test']) === false, '測試站 http 不加 Secure');
 ok(tb_cookie_secure(['HTTP_HOST' => 'x', 'HTTPS' => 'on']) === true, 'https 加 Secure');
 
+// session 到期邊界（大沈 12/29 二審）：剛好到期秒數仍有效，多 1 秒才過期
+$t0 = 1798000000;
+ok(tb_session_expired(['at' => $t0, 'last' => $t0 - 1799], $t0) === false, '閒置 1799 秒 → 有效');
+ok(tb_session_expired(['at' => $t0, 'last' => $t0 - 1800], $t0) === false, '閒置剛好 1800 秒 → 有效');
+ok(tb_session_expired(['at' => $t0, 'last' => $t0 - 1801], $t0) === true, '閒置 1801 秒 → 過期');
+ok(tb_session_expired(['at' => $t0 - 43199, 'last' => $t0], $t0) === false, '登入 43199 秒（一直有在用）→ 有效');
+ok(tb_session_expired(['at' => $t0 - 43200, 'last' => $t0], $t0) === false, '登入剛好 43200 秒 → 有效');
+ok(tb_session_expired(['at' => $t0 - 43201, 'last' => $t0], $t0) === true, '登入 43201 秒 → 過期（就算剛剛還在用）');
+ok(tb_session_expired(['at' => $t0 - 43201, 'last' => $t0 - 1801], $t0) === true, '兩個都超過 → 過期');
+ok(tb_session_expired(['last' => $t0], $t0) === true, '缺 at → 過期');
+ok(tb_session_expired(['at' => $t0], $t0) === true, '缺 last → 過期');
+
+// 建立登入 session 的失敗點（大沈 12/29 二審）：注入失敗，確認不留會員資料、回代碼讓呼叫端回 503
+$claims = ['u' => 'v4sso_t1', 'nm' => '登入測試'];
+$calls = [];
+$_SESSION = ['old' => 'x'];
+$e = tb_session_login($claims, $t0, function () use (&$calls) { $calls[] = 'regen'; return false; },
+                      function () use (&$calls) { $calls[] = 'write'; return true; });
+ok($e === 'session-regen', '換 ID 失敗 → 回 session-regen');
+ok(!isset($_SESSION['u']) && $_SESSION === [], '換 ID 失敗 → session 裡沒有會員資料（連舊資料也清掉）');
+ok($calls === ['regen'], '換 ID 失敗 → 不往下寫回');
+
+$calls = [];
+$_SESSION = [];
+$e = tb_session_login($claims, $t0, function () use (&$calls) { $calls[] = 'regen'; return true; },
+                      function () use (&$calls) { $calls[] = 'write'; return false; });
+ok($e === 'session-write', '寫回失敗 → 回 session-write');
+ok($_SESSION === [], '寫回失敗 → 記憶體裡的會員資料清掉');
+ok($calls === ['regen', 'write'], '寫回失敗 → 有先換 ID 再寫回');
+
+$_SESSION = [];
+$e = tb_session_login($claims, $t0, fn() => true, fn() => true);
+ok($e === null && $_SESSION['u'] === 'v4sso_t1' && $_SESSION['nm'] === '登入測試'
+   && $_SESSION['at'] === $t0 && $_SESSION['last'] === $t0 && preg_match('/^[0-9a-f]{32}$/', $_SESSION['csrf']) === 1,
+   '兩步都成功 → 寫入會員資料（at＝last＝登入時間、csrf 32 hex）');
+ok(tb_session_expired($_SESSION, $t0 + 1800) === false && tb_session_expired($_SESSION, $t0 + 1801) === true,
+   '剛登入的 session：1800 秒內不動仍有效、1801 秒過期');
+$_SESSION = [];
+
+// callback 接線（靜態檢查）：auth.php 必須用 tb_session_login 的結果決定 503，且回跳在檢查之後
+$src = file_get_contents(__DIR__ . '/../v4/auth.php');
+$pLogin = strpos($src, '$serr = tb_session_login(');
+$pFail = strpos($src, "if (\$serr !== null) { tb_auth_fail(503,");
+$pRedir = strpos($src, "http_response_code(303);\n    header('Location: ' . \$c['x']);");
+ok($pLogin !== false && $pFail !== false && $pRedir !== false && $pLogin < $pFail && $pFail < $pRedir,
+   'auth.php：先檢查 tb_session_login 回傳、失敗 503，之後才 303 回跳');
+ok(substr_count($src, 'session_regenerate_id') === 0 && substr_count($src, 'session_write_close();' . "\n    http_response_code(303)") === 0,
+   'auth.php：callback 不再直接呼叫 session_regenerate_id／忽略回傳的 session_write_close');
+
 echo "auth unit: pass $pass, fail $fail\n";
 exit($fail === 0 ? 0 : 1);
