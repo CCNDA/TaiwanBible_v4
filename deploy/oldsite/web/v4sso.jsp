@@ -18,10 +18,12 @@ static final Pattern V4T_NEXT = Pattern.compile("^/(chapter|verse|daily)/[A-Za-z
 static final Pattern V4T_ST = Pattern.compile("^[0-9a-f]{32}$");
 static final SecureRandom V4T_RNG = new SecureRandom();
 // 2026-12-30 小布（小薇驗收第 5 點：同一個瀏覽器兩個視窗各按登入，後按的蓋掉先按的 st／next，A 被帶到 B 的頁）：
-// 改成 st→next 對照表（舊站 session 的 tbV4Pend，以 st 為鍵、每筆 10 分鐘、最多 5 筆），st 經登入頁的 p1/v1 帶回來。
+// 改成 st→next 對照表（舊站 session 的 tbV4Pend，以 st 為鍵、每筆 30 分鐘、最多 5 筆），st 經登入頁的 p1/v1 帶回來。
+// 30 分鐘刻意比 v4 的 state cookie（10 分鐘）長：在登入頁停太久時這裡仍簽得出帶原頁的 token，由 v4 判 state 逾時並讓「再登入一次」回原頁；
+// 真正的 10 分鐘限制在 v4 那邊（cookie 過期＝state 對不上），這裡放寬不會讓逾時的登入過關。
 static final String V4T_PEND = "tbV4Pend";
 static final int V4T_PEND_MAX = 5;
-static final long V4T_PEND_TTL = 600L;
+static final long V4T_PEND_TTL = 1800L;
 
 /** 取出（必要時建立）對照表並清掉超過 10 分鐘的；值＝"簽入秒|next" */
 @SuppressWarnings("unchecked")
@@ -149,7 +151,7 @@ static String v4tToken(byte[] key, String u, String nm, String st, String next) 
     session.setAttribute(V4T_PEND, pend);
   }
   if (next == null) {
-    // 找不到這次的 st（在登入頁停留超過 10 分鐘、舊站 session 換了）：不簽 token，交給 v4 顯示「登入沒有完成」頁
+    // 找不到這次的 st（超過 30 分鐘、擠出前 5 筆、舊站 session 換了）：不簽 token，交給 v4 顯示「登入沒有完成」頁
 %><!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>登入沒有完成｜台灣聖經網</title></head>
 <body>

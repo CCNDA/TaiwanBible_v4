@@ -10,9 +10,9 @@
 v4 頁「登入」 → GET /auth/login?next=/chapter/JHN/3                      （v4 auth.php）
    產生 state（16 bytes 亂數），【加進】tbv4_st（點分隔的進行中 state 清單、最多 5 個；Path=/auth/、HttpOnly、SameSite=Lax、10 分鐘）
 → 302 /web/v4sso.jsp?st=<state>&next=%2Fchapter%2FJHN%2F3                  （舊站，新檔）
-   st→next 存進舊站 session 的對照表 tbV4Pend（以 st 為鍵、每筆 10 分鐘、最多 5 筆）；
+   st→next 存進舊站 session 的對照表 tbV4Pend（以 st 為鍵、每筆 30 分鐘、最多 5 筆；比 v4 cookie 長，逾時時仍簽得出帶原頁的 token，由 v4 判 state 失敗）；
    沒登入 → 先試記住我（tbtk）→ 再不行 302 /web/login.jsp?backurl=/web/v4sso.jsp&p1=st&v1=<state>（login_check 既有的 p1/v1，登入後回 /web/v4sso.jsp?st=<state>）
-   找不到 st 的對照（停留超過 10 分鐘、舊站 session 換了）：不簽，自動送 POST err=pending 到 /auth/callback → 「登入沒有完成」頁
+   找不到 st 的對照（超過 30 分鐘、被擠出前 5 筆、舊站 session 換了）：不簽，自動送 POST err=pending 到 /auth/callback → 「登入沒有完成」頁
    舊站 login() 照舊處理：帳號或 Email、Skip 表、bcrypt、Status、每日點數、specialLog
 → 已登入：查 Member 的 Username、Name、Status（Status≠0 不簽），簽 token，回一頁【自動送出的 POST 表單】
 → POST /auth/callback  tbt=<token>                                         （v4 auth.php）
@@ -78,7 +78,7 @@ v4 **不讀 Member、不讀不寫任何密碼欄**，DB 帳號維持 www-data �
 2. **正式站 https**：測試站 8093 是 http；Secure cookie 行為靠 `tb_cookie_secure()` 單元測試（正式站 TB_ENV=prod 一律 Secure）。
 3. **舊站 `login_check.jsp` 的 backurl 開放轉址（sqli38）正式站還沒上**：本流程回跳寫死 `/web/v4sso.jsp`，不依賴那個修補；但 `/web/login.jsp?backurl=` 本身在正式站仍可被拿去做開放轉址（既有問題，不是這次引入）。
 4. 手機版：`/web/login.jsp` 帶 backurl 時不會轉手機版登入頁（與愛諾園同樣行為）。
-5. 同一個瀏覽器最多 5 個登入同時進行（第 6 個會擠掉最舊的，那個視窗送出時看到「登入沒有完成」）；state cookie 每按一次登入重新起算 10 分鐘，所以清單裡較早的 state 可能活到「最後一次按登入」後 10 分鐘（舊站對照表每筆各自 10 分鐘）。
+5. 同一個瀏覽器最多 5 個登入同時進行（第 6 個會擠掉最舊的，那個視窗送出時看到「登入沒有完成」）；state cookie 每按一次登入重新起算 10 分鐘，所以清單裡較早的 state 可能活到「最後一次按登入」後 10 分鐘（舊站對照表每筆 30 分鐘，只用來記原頁；逾時判定以 v4 cookie 為準）。
 6. 舊站 session 15 分鐘到期與 v4 session 是分開的：v4 仍登入、舊站已過期是正常的；v4 再按登入時舊站會要求重新登入（或靠 tbtk 自動登入）。
 7. 正式站部署（另案，A 波之後）：nginx 加 `^/auth/(login|callback|logout)$` → auth.php（草稿在 `deploy/nginx/prod/tbv4_prod_locations.DRAFT.conf` 註解）、兩份金鑰、nonce 目錄、舊站上傳 `web/v4sso.jsp`（原始檔在本 repo `deploy/oldsite/web/v4sso.jsp`）。
 8. 未修（小薇 12/30 附註，與第 5 點不同根因）：v4 登出後落在舊站 `/web/logout.jsp`，舊站登出清掉整個網域的 cookie，測試站切換用的 `tblabv4` 也一起被清（只影響測試站入口，正式站沒有這個 cookie）；登出後停在舊站頁面、沒有回 v4。要不要改成登出後回 v4 頁，另案決定。

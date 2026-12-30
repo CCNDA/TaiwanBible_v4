@@ -50,7 +50,7 @@ case '/auth/callback':
     if ($method !== 'POST') { http_response_code(405); header('Allow: POST'); exit; }
     $key = tb_auth_key();
     if ($key === null) { tb_auth_fail(503, 'disabled', '會員登入暫時停用，請稍後再試。'); }
-    // 舊站找不到這次登入的 st→next（停留超過 10 分鐘、舊站 session 換了）：舊站不簽 token，只送 err=pending 過來顯示失敗頁
+    // 舊站找不到這次登入的 st→next（超過 30 分鐘、被擠出、舊站 session 換了）：舊站不簽 token，只送 err=pending 過來顯示失敗頁
     if (!isset($_POST['tbt']) && ($_POST['err'] ?? null) === 'pending') {
         tb_auth_fail(400, 'pending', '找不到這次登入的紀錄（可能在登入頁停留太久），請再登入一次。');
     }
