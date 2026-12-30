@@ -141,6 +141,38 @@ ok(tb_session_expired($_SESSION, $t0 + 1800) === false && tb_session_expired($_S
    '剛登入的 session：1800 秒內不動仍有效、1801 秒過期');
 $_SESSION = [];
 
+// 同一個瀏覽器多個視窗同時登入（小薇 12/30 驗收第 5 點）：state 清單
+$sa = str_repeat('a', 32); $sb = str_repeat('b', 32); $sc = str_repeat('c', 32);
+ok(tb_auth_states($sa) === [$sa], 'state 清單：單一個 state（舊格式）照收');
+ok(tb_auth_states("$sa.$sb") === [$sa, $sb], 'state 清單：點分隔兩個');
+ok(tb_auth_states("$sa.XYZ.$sa.$sb." . strtoupper($sc)) === [$sa, $sb], 'state 清單：格式不對的丟掉、重複的只留一個');
+ok(tb_auth_states(null) === [] && tb_auth_states('') === [] && tb_auth_states(['x']) === [] && tb_auth_states(str_repeat("$sa.", 20)) === [],
+   'state 清單：沒有／空字串／非字串／過長 → 空清單');
+$many = []; for ($i = 0; $i < 7; $i++) { $many[] = sprintf('%032x', $i + 1); }
+ok(tb_auth_states(implode('.', $many)) === array_slice($many, -5), 'state 清單：超過 5 個只留最新 5 個');
+ok(tb_auth_states_add([$sa], $sb) === [$sa, $sb], '加 state：放在最後、前一個視窗的留著（不會蓋掉）');
+ok(tb_auth_states_add([$sa, $sb], $sa) === [$sb, $sa], '加 state：重複的移到最後');
+ok(tb_auth_states_add(array_slice($many, 0, 5), $sa) === array_merge(array_slice($many, 1, 4), [$sa]), '加 state：滿 5 個丟最舊的');
+ok(tb_auth_states_remove([$sa, $sb], $sa) === [$sb] && tb_auth_states_remove([$sa], $sc) === [$sa], '拿掉 state：只拿掉用過的那個');
+$tA = tb_tbt_sign(['s' => $sa, 'x' => '/chapter/JHN/3'] + $base, $key);
+ok(tb_auth_claimed($tA) === ['s' => $sa, 'x' => '/chapter/JHN/3'], '未驗簽讀 s／x：正常 token');
+ok(tb_auth_claimed(tb_tbt_sign(['s' => 'zz', 'x' => 'https://evil.example/'] + $base, $other)) === ['s' => null, 'x' => null],
+   '未驗簽讀 s／x：s 格式錯 → null、x 不在白名單 → null');
+ok(tb_auth_claimed('') === ['s' => null, 'x' => null] && tb_auth_claimed('!!.x') === ['s' => null, 'x' => null] && tb_auth_claimed(null) === ['s' => null, 'x' => null],
+   '未驗簽讀 s／x：空／壞格式／非字串 → 都 null');
+// 交錯：A、B 兩個 state 都在清單裡，各自的 token 都驗得過、互相不能頂替
+$tB = tb_tbt_sign(['s' => $sb, 'x' => '/daily/', 'n' => bin2hex(random_bytes(16))] + $base, $key);
+$list = tb_auth_states_add(tb_auth_states_add([], $sa), $sb);
+$pick = fn(string $t, array $l) => (($c = tb_auth_claimed($t)['s']) !== null && in_array($c, $l, true)) ? $c : '';
+ok(tb_tbt_verify($tA, $key, $pick($tA, $list), $now)['ok'] && tb_tbt_verify($tA, $key, $pick($tA, $list), $now)['claims']['x'] === '/chapter/JHN/3',
+   '交錯：A 的 token 用 A 的 state 驗過、回跳 A 的頁');
+$list = tb_auth_states_remove($list, $sa);
+ok(tb_tbt_verify($tB, $key, $pick($tB, $list), $now)['ok'] && tb_tbt_verify($tB, $key, $pick($tB, $list), $now)['claims']['x'] === '/daily/',
+   '交錯：A 用掉後 B 仍在清單裡，B 的 token 驗過、回跳 B 的頁');
+ok($err(tb_tbt_verify($tA, $key, $pick($tA, $list), $now)) === 'state', '交錯：A 的 state 已用掉 → A 的 token 再來是 state（不會借 B 的 state 過關）');
+$forged = tb_tbt_sign(['s' => $sb] + $base, $other);
+ok($err(tb_tbt_verify($forged, $key, $pick($forged, $list), $now)) === 'sig', '交錯：宣稱 B 的 state 但簽章錯 → sig（挑 state 不等於信任 token）');
+
 // callback 接線（靜態檢查）：auth.php 必須用 tb_session_login 的結果決定 503，且回跳在檢查之後
 $src = file_get_contents(__DIR__ . '/../v4/auth.php');
 $pLogin = strpos($src, '$serr = tb_session_login(');
@@ -150,6 +182,12 @@ ok($pLogin !== false && $pFail !== false && $pRedir !== false && $pLogin < $pFai
    'auth.php：先檢查 tb_session_login 回傳、失敗 503，之後才 303 回跳');
 ok(substr_count($src, 'session_regenerate_id') === 0 && substr_count($src, 'session_write_close();' . "\n    http_response_code(303)") === 0,
    'auth.php：callback 不再直接呼叫 session_regenerate_id／忽略回傳的 session_write_close');
+
+$pS = strpos($src, '$claimed = tb_auth_claimed($tbt);');
+$pV = strpos($src, '$r = tb_tbt_verify($tbt, $key, $state, time());');
+ok($pS !== false && $pV !== false && $pS < $pV && str_contains($src, 'in_array($claimed[\'s\'], $states, true)')
+   && str_contains($src, 'tb_auth_states_add(tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null), $state)'),
+   'auth.php：/auth/login 加進清單不蓋掉；callback 只拿清單裡有的 state 去驗');
 
 echo "auth unit: pass $pass, fail $fail\n";
 exit($fail === 0 ? 0 : 1);

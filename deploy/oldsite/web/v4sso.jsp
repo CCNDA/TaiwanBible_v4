@@ -17,6 +17,26 @@ static final String V4T_DEFAULT_NEXT = "/chapter/";
 static final Pattern V4T_NEXT = Pattern.compile("^/(chapter|verse|daily)/[A-Za-z0-9/_.\\-]{0,150}(\\?[A-Za-z0-9=&_.\\-]{0,100})?$");
 static final Pattern V4T_ST = Pattern.compile("^[0-9a-f]{32}$");
 static final SecureRandom V4T_RNG = new SecureRandom();
+// 2026-12-30 小布（小薇驗收第 5 點：同一個瀏覽器兩個視窗各按登入，後按的蓋掉先按的 st／next，A 被帶到 B 的頁）：
+// 改成 st→next 對照表（舊站 session 的 tbV4Pend，以 st 為鍵、每筆 10 分鐘、最多 5 筆），st 經登入頁的 p1/v1 帶回來。
+static final String V4T_PEND = "tbV4Pend";
+static final int V4T_PEND_MAX = 5;
+static final long V4T_PEND_TTL = 600L;
+
+/** 取出（必要時建立）對照表並清掉超過 10 分鐘的；值＝"簽入秒|next" */
+@SuppressWarnings("unchecked")
+static LinkedHashMap<String, String> v4tPend(HttpSession ses, long now) {
+  Object o = ses.getAttribute(V4T_PEND);
+  LinkedHashMap<String, String> m = (o instanceof LinkedHashMap) ? (LinkedHashMap<String, String>) o : new LinkedHashMap<String, String>();
+  Iterator<Map.Entry<String, String>> it = m.entrySet().iterator();
+  while (it.hasNext()) {
+    Map.Entry<String, String> e = it.next();
+    long t = -1;
+    try { t = Long.parseLong(e.getValue().substring(0, e.getValue().indexOf('|'))); } catch (Exception ex) { t = -1; }
+    if (t < 0 || now - t > V4T_PEND_TTL || now < t) it.remove();
+  }
+  return m;
+}
 
 static String v4tNext(String n) {
   if (n == null || n.length() > 260 || !V4T_NEXT.matcher(n).matches()) return null;
@@ -108,25 +128,48 @@ static String v4tToken(byte[] key, String u, String nm, String st, String next) 
   response.setHeader("Referrer-Policy", "no-referrer");
   response.setHeader("X-Frame-Options", "DENY");
 
-  // 1. 這次從 v4 帶來的 st／next 先存進舊站 session（中間可能要先登入，登入頁回來時網址上就沒有參數了）
-  String pSt = request.getParameter("st");
-  if (pSt != null) {
-    if (!V4T_ST.matcher(pSt).matches()) { response.sendRedirect(V4T_DEFAULT_NEXT); return; }
-    String pNext = v4tNext(request.getParameter("next"));
-    session.setAttribute("tbV4St", pSt);
-    session.setAttribute("tbV4Next", pNext != null ? pNext : V4T_DEFAULT_NEXT);
-  }
-  String st = (String) session.getAttribute("tbV4St");
-  String next = v4tNext((String) session.getAttribute("tbV4Next"));
-  if (st == null || next == null) { response.sendRedirect(V4T_DEFAULT_NEXT); return; }   // 不是從 v4 登入按鈕來的
-
-  // 2. 沒登入：先試記住我（tbtk），再不行就去舊站登入頁，登入後回到這支（回跳網址寫死，不吃參數）
-  if (!loggedIn(session)) tbCookieLogin(request, session);
-  if (!loggedIn(session)) { response.sendRedirect("/web/login.jsp?backurl=/web/v4sso.jsp"); return; }
-
-  // 3. 已登入：用完就清（一次流程一張 token）
-  session.removeAttribute("tbV4St");
+  // 1. st 一定在網址上：從 v4 來時帶 st＋next（存進對照表），從舊站登入頁回來時只帶 st（login_check 依 p1/v1 補回 ?st=）
+  String st = request.getParameter("st");
+  if (st == null) { response.sendRedirect(V4T_DEFAULT_NEXT); return; }   // 不是從 v4 登入按鈕來的
+  if (!V4T_ST.matcher(st).matches()) { response.sendRedirect(V4T_DEFAULT_NEXT); return; }
+  session.removeAttribute("tbV4St");     // 12/27 版單一欄位，已不用；順手清掉
   session.removeAttribute("tbV4Next");
+  String next;
+  long nowS = System.currentTimeMillis() / 1000L;
+  synchronized (session) {   // 兩個視窗同時進來時，對照表的讀改寫不要交錯
+    LinkedHashMap<String, String> pend = v4tPend(session, nowS);
+    if (request.getParameter("next") != null) {
+      String pNext = v4tNext(request.getParameter("next"));
+      pend.remove(st);
+      pend.put(st, nowS + "|" + (pNext != null ? pNext : V4T_DEFAULT_NEXT));
+      while (pend.size() > V4T_PEND_MAX) { Iterator<String> it = pend.keySet().iterator(); it.next(); it.remove(); }
+    }
+    String e = pend.get(st);
+    next = e == null ? null : v4tNext(e.substring(e.indexOf('|') + 1));
+    session.setAttribute(V4T_PEND, pend);
+  }
+  if (next == null) {
+    // 找不到這次的 st（在登入頁停留超過 10 分鐘、舊站 session 換了）：不簽 token，交給 v4 顯示「登入沒有完成」頁
+%><!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>登入沒有完成｜台灣聖經網</title></head>
+<body>
+<form id="v4sso" method="post" action="/auth/callback"><input type="hidden" name="err" value="pending">
+<p>找不到這次登入的紀錄，正在回到新版台灣聖經網…</p><noscript><button type="submit">繼續</button></noscript></form>
+<script>document.getElementById('v4sso').submit();</script>
+</body></html><%
+    return;
+  }
+
+  // 2. 沒登入：先試記住我（tbtk），再不行就去舊站登入頁；登入後回到這支並帶回 st（p1/v1 是 login_check 既有的參數機制，st 只有 32 個十六進位字）
+  if (!loggedIn(session)) tbCookieLogin(request, session);
+  if (!loggedIn(session)) { response.sendRedirect("/web/login.jsp?backurl=/web/v4sso.jsp&p1=st&v1=" + st); return; }
+
+  // 3. 已登入：這個 st 用完就從對照表拿掉（一次流程一張 token）；別的視窗的 st 留著
+  synchronized (session) {
+    LinkedHashMap<String, String> pend = v4tPend(session, nowS);
+    pend.remove(st);
+    session.setAttribute(V4T_PEND, pend);
+  }
   byte[] key = v4tKey();
   String tbt = null;
   if (key != null) {

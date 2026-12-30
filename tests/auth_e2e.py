@@ -50,6 +50,9 @@ def payload(tbt):
     p = tbt.split('.')[0]
     return json.loads(base64.urlsafe_b64decode(p + '=' * (-len(p) % 4)))
 
+def tbt_state(tbt):
+    return payload(tbt).get('s', '') if tbt else ''
+
 def tbt_of(body):
     m = re.search(r'name="tbt" value="([A-Za-z0-9_\-.]+)"', body)
     return m.group(1) if m else None
@@ -60,16 +63,28 @@ def mysql(sql):
 def flow_to_token(op, jar, nxt='/chapter/JHN/3', login=True):
     """v4 登入 → 舊站（必要時登入）→ 拿到自動送出表單裡的 token。回 (token, state)。"""
     s, h, _ = req(op, '/auth/login?next=' + urllib.parse.quote(nxt, safe=''))
-    st = cookie(jar, 'tbv4_st')
+    m = re.search(r'[?&]st=([0-9a-f]{32})&', loc(h))
     l = loc(h)
-    if s != 302 or not st: return None, None, (s, l)
+    if s != 302 or not m: return None, None, (s, l)
+    stv = m.group(1)   # 這次的 state（cookie 裡可能還有別的視窗進行中的 state）
     s, h, b = req(op, l)
-    if s == 302 and loc(h) == '/web/login.jsp?backurl=/web/v4sso.jsp':
-        if not login: return None, st.value, (s, loc(h))
-        s, h, _ = req(op, '/web/login_check.jsp', {'username': USER, 'password': PW, 'backurl': '/web/v4sso.jsp'})
-        if s != 302 or not loc(h).startswith('/web/v4sso.jsp'): return None, st.value, ('login', s, loc(h))
+    if s == 302 and loc(h) == login_url(stv):
+        if not login: return None, stv, (s, loc(h))
+        s, h, _ = req(op, '/web/login_check.jsp', login_form(stv))
+        if s != 302 or loc(h) != '/web/v4sso.jsp?st=' + stv: return None, stv, ('login', s, loc(h))
         s, h, b = req(op, loc(h))
-    return tbt_of(b), st.value, (s, loc(h))
+    return tbt_of(b), stv, (s, loc(h))
+
+def login_url(stv):
+    return '/web/login.jsp?backurl=/web/v4sso.jsp&p1=st&v1=' + stv
+
+def login_form(stv):
+    # 照舊站 loginBox.jsp 的隱藏欄位送：backurl＋p1/v1（login_check 依這兩個補回 ?st=）
+    return {'username': USER, 'password': PW, 'backurl': '/web/v4sso.jsp', 'p1': 'st', 'v1': stv}
+
+def states(jar):
+    c = cookie(jar, 'tbv4_st')
+    return c.value.split('.') if c and c.value else []
 
 # ── 1. 正向：從沒登入到登入 v4 ──
 op, jar = session()
@@ -86,9 +101,9 @@ check('samesite=lax' in (h.get('Set-Cookie') or '').lower(), 'state cookie SameS
 check('no-store' in (h.get('Cache-Control') or ''), '/auth/login 不快取')
 
 s, h, b = req(op, l)
-check(s == 302 and loc(h) == '/web/login.jsp?backurl=/web/v4sso.jsp', '舊站沒登入 → 舊站登入頁，回跳寫死 /web/v4sso.jsp', (s, loc(h)))
-s, h, b = req(op, '/web/login_check.jsp', {'username': USER, 'password': PW, 'backurl': '/web/v4sso.jsp'})
-check(s == 302 and loc(h).startswith('/web/v4sso.jsp'), '舊站 login_check 登入成功回 v4sso.jsp', (s, loc(h)))
+check(s == 302 and loc(h) == login_url(st.value), '舊站沒登入 → 舊站登入頁，回跳 /web/v4sso.jsp 並以 p1/v1 帶這次的 st', (s, loc(h)))
+s, h, b = req(op, '/web/login_check.jsp', login_form(st.value))
+check(s == 302 and loc(h) == '/web/v4sso.jsp?st=' + st.value, '舊站 login_check 登入成功回 v4sso.jsp?st=（自己的 st）', (s, loc(h)))
 s, h, b = req(op, loc(h))
 tok = tbt_of(b)
 check(s == 200 and tok and 'action="/auth/callback"' in b and 'method="post"' in b, 'v4sso.jsp 回自動送出的 POST 表單（token 不在網址）', s)
@@ -187,7 +202,51 @@ s, h, b = req(op, '/chapter/JHN/3')
 check(s == 200 and 'v4登入測試' not in b and '/auth/login?next=' in b, '登出後回到訪客', s)
 req(op, '/web/logout.jsp')
 s, h, b = req(op, '/web/v4sso.jsp?st=' + 'b' * 32 + '&next=%2Fchapter%2F')
-check(s == 302 and loc(h) == '/web/login.jsp?backurl=/web/v4sso.jsp', '舊站也已登出：v4sso.jsp 要求重新登入', (s, loc(h)))
+check(s == 302 and loc(h) == login_url('b' * 32), '舊站也已登出：v4sso.jsp 要求重新登入', (s, loc(h)))
+
+# ── 9. 同一個瀏覽器兩個視窗各按登入、交錯送出（小薇 12/30 驗收第 5 點）──
+def two_windows(order):
+    opw, jarw = session()
+    pages = {'A': '/chapter/JHN/3', 'B': '/daily/'}
+    stw = {}
+    for w in ('A', 'B'):   # A 先按、B 後按，兩個登入頁都停著
+        s, h, _ = req(opw, '/auth/login?next=' + urllib.parse.quote(pages[w], safe=''))
+        m = re.search(r'[?&]st=([0-9a-f]{32})&', loc(h))
+        stw[w] = m and m.group(1)
+        s, h, _ = req(opw, loc(h))
+        check(s == 302 and loc(h) == login_url(stw[w] or ''), f'[{order}] 視窗 {w}：舊站登入頁帶自己的 st', (s, loc(h)))
+    check(states(jarw) == [stw['A'], stw['B']], f'[{order}] 後按的 B 沒有蓋掉 A：cookie 裡兩個 state 都在', states(jarw))
+    for w in order:
+        s, h, _ = req(opw, '/web/login_check.jsp', login_form(stw[w]))
+        check(s == 302 and loc(h) == '/web/v4sso.jsp?st=' + stw[w], f'[{order}] 送出 {w}：login_check 回 v4sso.jsp?st=（{w} 的）', (s, loc(h)))
+        s, h, b = req(opw, loc(h))
+        t = tbt_of(b)
+        pl = payload(t) if t else {}
+        check(pl.get('s') == stw[w] and pl.get('x') == pages[w], f'[{order}] 送出 {w}：token 的 s／x 是 {w} 自己的', {k: pl.get(k) for k in ('x',)})
+        s, h, b = req(opw, '/auth/callback', {'tbt': t or ''})
+        check(s == 303 and loc(h) == pages[w], f'[{order}] 送出 {w}：回到 {w} 的頁 {pages[w]}', (s, loc(h)))
+    check(states(jarw) == [], f'[{order}] 兩個都用完：state cookie 清空', states(jarw))
+    s, h, b = req(opw, '/daily/')
+    check(s == 200 and 'v4登入測試' in b, f'[{order}] 兩個視窗都是登入狀態', s)
+    req(opw, '/web/logout.jsp')
+two_windows('AB')
+two_windows('BA')
+
+# ── 10. 找不到對應 state → 「登入沒有完成」頁＋再登入一次（回原頁）──
+opx, jarx = session()
+s, h, _ = req(opx, '/auth/login?next=%2Fverse%2FJHN%2F3%2F16')
+stx = re.search(r'[?&]st=([0-9a-f]{32})&', loc(h)).group(1)
+tx, _, info = flow_to_token(opx, jarx, '/daily/')                    # 另一個視窗走完舊站登入拿到 token（還沒送）
+s, h, b = req(opx, '/auth/callback', {'tbt': tx}, {'Cookie': 'tbv4_st=' + stx})   # 這個瀏覽器的 cookie 裡沒有那個 state
+check(s == 400 and '登入沒有完成' in b and '代碼：state' in b, '對不上的 state → 「登入沒有完成」頁（state）', s)
+check('/auth/login?next=%2Fdaily%2F' in b, '「再登入一次」回到原本那一頁，不是 /chapter/', re.findall(r'/auth/login\?next=[^"]*', b))
+s, h, b = req(opx, '/web/v4sso.jsp?st=' + 'c' * 32)                  # 舊站已登入，但這個 st 沒有對照（停太久／舊站 session 換了）
+check(s == 200 and tbt_of(b) is None and 'name="err" value="pending"' in b and 'action="/auth/callback"' in b, 'v4sso.jsp 找不到 st 的對照 → 不簽 token、轉 v4 失敗頁', s)
+s, h, b = req(opx, '/auth/callback', {'err': 'pending'})
+check(s == 400 and '登入沒有完成' in b and '代碼：pending' in b and '再登入一次' in b, 'callback err=pending → 「登入沒有完成」頁＋再登入一次', s)
+s, h, b = req(opx, '/auth/callback', {'tbt': tx}, {'Cookie': 'tbv4_st=' + tbt_state(tx)})
+check(s == 303 and loc(h) == '/daily/', '失敗嘗試沒有燒掉別人的 token：帶對的 state 仍可用', (s, loc(h)))
+req(opx, '/web/logout.jsp')
 
 n_ok = sum(1 for ok, _ in results if ok)
 print(f'auth e2e: pass {n_ok}, fail {len(results) - n_ok}')

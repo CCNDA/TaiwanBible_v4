@@ -10,19 +10,22 @@ header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
 
-function tb_auth_set_state_cookie(string $value, int $maxAge): void {
-    setcookie(TB_STATE_COOKIE, $value, ['expires' => $maxAge > 0 ? time() + $maxAge : 1, 'path' => '/auth/',
+/** 寫回進行中的 state 清單；清單空了就刪掉 cookie */
+function tb_auth_set_states(array $states): void {
+    $v = implode('.', $states);
+    setcookie(TB_STATE_COOKIE, $v, ['expires' => $v !== '' ? time() + TB_STATE_TTL : 1, 'path' => '/auth/',
               'secure' => tb_cookie_secure(), 'httponly' => true, 'samesite' => 'Lax']);
 }
 
-/** 登入沒完成：一律回訪客頁面＋一句話；代碼只是給回報問題時對照，不含 token 內容 */
-function tb_auth_fail(int $status, string $code, string $msg): never {
+/** 登入沒完成：一律回訪客頁面＋一句話；代碼只是給回報問題時對照，不含 token 內容。$retry＝「再登入一次」之後要回到的 v4 頁（過白名單，壞的用預設） */
+function tb_auth_fail(int $status, string $code, string $msg, ?string $retry = null): never {
+    $retry = tb_auth_next_ok($retry) ?? TB_AUTH_DEFAULT_NEXT;
     error_log('tbv4 auth fail: ' . $code);
     http_response_code($status);
     tb_page_start('登入沒有完成', '', ['logged' => false], ['noindex' => true]); ?>
 <h1 class="Title">登入沒有完成</h1>
 <p><?= h($msg) ?></p>
-<p><a class="Btn" href="<?= h(tb_login_url(TB_AUTH_DEFAULT_NEXT)) ?>">再登入一次</a> <a class="Btn Btn--soft" href="<?= h(TB_AUTH_DEFAULT_NEXT) ?>">回聖經閱讀</a></p>
+<p><a class="Btn" href="<?= h(tb_login_url($retry)) ?>">再登入一次</a> <a class="Btn Btn--soft" href="<?= h($retry) ?>">回聖經閱讀</a></p>
 <p class="Nav-ver">代碼：<?= h($code) ?></p>
 <?php tb_page_end();
     exit;
@@ -37,7 +40,8 @@ case '/auth/login':
     $next = tb_auth_next_ok($_GET['next'] ?? null) ?? TB_AUTH_DEFAULT_NEXT;
     if (tb_auth_key() === null) { tb_auth_fail(503, 'disabled', '會員登入暫時停用，請稍後再試。'); }
     $state = bin2hex(random_bytes(16));
-    tb_auth_set_state_cookie($state, 600);
+    // 加進清單、不蓋掉：同一個瀏覽器另一個視窗正在登入的 state 要留著（小薇 12/30 驗收第 5 點）
+    tb_auth_set_states(tb_auth_states_add(tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null), $state));
     http_response_code(302);
     header('Location: /web/v4sso.jsp?st=' . $state . '&next=' . rawurlencode($next));
     exit;
@@ -46,23 +50,31 @@ case '/auth/callback':
     if ($method !== 'POST') { http_response_code(405); header('Allow: POST'); exit; }
     $key = tb_auth_key();
     if ($key === null) { tb_auth_fail(503, 'disabled', '會員登入暫時停用，請稍後再試。'); }
-    $state = is_string($_COOKIE[TB_STATE_COOKIE] ?? null) ? $_COOKIE[TB_STATE_COOKIE] : '';
-    tb_auth_set_state_cookie('', 0);   // state 只用一次：不論成敗都清掉
-    $r = tb_tbt_verify($_POST['tbt'] ?? null, $key, $state, time());
+    // 舊站找不到這次登入的 st→next（停留超過 10 分鐘、舊站 session 換了）：舊站不簽 token，只送 err=pending 過來顯示失敗頁
+    if (!isset($_POST['tbt']) && ($_POST['err'] ?? null) === 'pending') {
+        tb_auth_fail(400, 'pending', '找不到這次登入的紀錄（可能在登入頁停留太久），請再登入一次。');
+    }
+    $tbt = $_POST['tbt'] ?? null;
+    $claimed = tb_auth_claimed($tbt);   // 未驗簽，只用來挑 state 與失敗頁的回跳頁
+    $states = tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null);
+    $state = ($claimed['s'] !== null && in_array($claimed['s'], $states, true)) ? $claimed['s'] : '';
+    // 用到的那個 state 只用一次：不論成敗都從清單拿掉；其他視窗進行中的 state 留著
+    if ($state !== '') { tb_auth_set_states(tb_auth_states_remove($states, $state)); }
+    $r = tb_tbt_verify($tbt, $key, $state, time());
     if (!$r['ok']) {
         $msg = match ($r['err']) {
             'expired', 'future' => '登入連結已經過期（超過一分鐘），請再登入一次。',
-            'state' => '登入流程對不上（可能開了兩個視窗，或是從別的網站點進來），請從本站再按一次登入。',
+            'state' => '登入流程對不上（可能在登入頁停留太久，或是從別的網站點進來），請從本站再按一次登入。',
             default => '登入資料不正確，請再登入一次。',
         };
-        tb_auth_fail(400, $r['err'], $msg);
+        tb_auth_fail(400, $r['err'], $msg, $claimed['x']);
     }
     $c = $r['claims'];
-    if (!tb_tbt_consume_nonce($c['n'])) { tb_auth_fail(400, 'replay', '這個登入連結已經用過了，請再登入一次。'); }
-    if (!tb_session_start(true)) { tb_auth_fail(503, 'session', '系統忙碌中，請稍後再試。'); }
+    if (!tb_tbt_consume_nonce($c['n'])) { tb_auth_fail(400, 'replay', '這個登入連結已經用過了，請再登入一次。', $c['x']); }
+    if (!tb_session_start(true)) { tb_auth_fail(503, 'session', '系統忙碌中，請稍後再試。', $c['x']); }
     // 換新 id（防 session fixation）→ 寫會員資料 → 寫回；任一步失敗都不回跳、不留會員資料（大沈 12/29 二審）
     $serr = tb_session_login($c, time());
-    if ($serr !== null) { tb_auth_fail(503, $serr, '登入沒有完成（系統暫時無法建立登入狀態），請重新登入。'); }
+    if ($serr !== null) { tb_auth_fail(503, $serr, '登入沒有完成（系統暫時無法建立登入狀態），請重新登入。', $c['x']); }
     http_response_code(303);
     header('Location: ' . $c['x']);
     exit;

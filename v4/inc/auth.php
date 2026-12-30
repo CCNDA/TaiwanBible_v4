@@ -1,10 +1,12 @@
 <?php
 // v4 會員登入（乙：舊站當身分來源）。票 1221671980614421，熊哥 12/26 按 v4login:yi。
 // 流程：
-//   1. v4「登入」→ /auth/login?next=<v4 頁>：產生 state（亂數）放進 cookie tbv4_st（只送 /auth/），轉 /web/v4sso.jsp?st=&next=
-//   2. 舊站 v4sso.jsp：沒登入先走舊站登入頁（login() 照舊處理帳號／Email／Skip 表／bcrypt／Status／每日點數）；
+//   1. v4「登入」→ /auth/login?next=<v4 頁>：產生 state（亂數）【加進】cookie tbv4_st（只送 /auth/），轉 /web/v4sso.jsp?st=&next=
+//      tbv4_st 存「進行中的 state 清單」（點分隔，最多 TB_STATE_MAX 個），同一個瀏覽器開好幾個視窗各按登入，彼此不會蓋掉（小薇 12/30 驗收第 5 點）
+//   2. 舊站 v4sso.jsp：st→next 存進舊站 session 的對照表（以 st 為鍵）；沒登入先走舊站登入頁，st 經登入頁的 p1/v1 帶回來，
+//      所以每個視窗回來都找得到自己的 next（login() 照舊處理帳號／Email／Skip 表／bcrypt／Status／每日點數）；
 //      登入後簽一張 TBT（照 loveuno.jsp 的格式，aud=tbv4），用自動送出的 POST 表單交給 /auth/callback
-//   3. /auth/callback：驗簽、aud、時效（60 秒）、state＝cookie、一次性 nonce、回跳網址白名單 → 開 v4 自己的 session
+//   3. /auth/callback：驗簽、aud、時效（60 秒）、state 在 cookie 清單裡、一次性 nonce、回跳網址白名單 → 開 v4 自己的 session
 // v4 不讀不寫任何密碼、不碰 Member 表；DB 帳號維持只有經文表 SELECT。
 // 🔴 金鑰與愛諾園（LOVEUNO_TBT_KEY）、台灣聖經網 SSO（ES256）、記住我（tbtk）都【分開】，是專用的一把。
 // token：b64url(payload) . b64url(HMAC-SHA256(key, b64url(payload)))，無補位。
@@ -20,6 +22,8 @@ const TB_AUTH_NONCE_DIR = '/var/lib/tbv4/tbt_nonce';
 const TB_AUTH_NONCE_KEEP = 300;  // 用過的 nonce 至少留 300 秒（> TTL＋SKEW）
 const TB_SESSION_NAME = 'TBV4SESS';
 const TB_STATE_COOKIE = 'tbv4_st';
+const TB_STATE_MAX = 5;          // 同一個瀏覽器同時進行中的登入最多 5 個（再多就丟最舊的）
+const TB_STATE_TTL = 600;        // state cookie 10 分鐘（每按一次登入重新起算；舊站對照表每筆各自 10 分鐘）
 const TB_SESSION_IDLE = 1800;    // 閒置 30 分鐘登出
 const TB_SESSION_MAX = 43200;    // 最長 12 小時
 const TB_AUTH_DEFAULT_NEXT = '/chapter/';
@@ -57,6 +61,44 @@ function tb_b64u_dec(string $s): ?string {
 function tb_tbt_sign(array $claims, string $key): string {
     $p64 = tb_b64u_enc(json_encode($claims, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR));
     return $p64 . '.' . tb_b64u_enc(hash_hmac('sha256', $p64, $key, true));
+}
+
+/** tbv4_st cookie → 進行中的 state 清單（只留 32 個十六進位字的、去重、最多 TB_STATE_MAX 個，舊的在前）。單一個 state（舊格式）也照收。 */
+function tb_auth_states(mixed $v): array {
+    if (!is_string($v) || $v === '' || strlen($v) > 400) { return []; }
+    $out = [];
+    foreach (explode('.', $v) as $s) {
+        if (preg_match('/^[0-9a-f]{32}$/D', $s) && !in_array($s, $out, true)) { $out[] = $s; }
+    }
+    return array_slice($out, -TB_STATE_MAX);
+}
+
+/** 清單加一個新 state（放最後；超過 TB_STATE_MAX 丟最舊的） */
+function tb_auth_states_add(array $states, string $new): array {
+    $states = array_values(array_filter($states, static fn($s) => $s !== $new));
+    $states[] = $new;
+    return array_slice($states, -TB_STATE_MAX);
+}
+
+/** 清單拿掉一個 state（用過就丟，不論成敗） */
+function tb_auth_states_remove(array $states, string $used): array {
+    return array_values(array_filter($states, static fn($s) => $s !== $used));
+}
+
+/**
+ * 【未驗簽】讀 token 裡宣稱的 s 與 x，只用來①挑 cookie 清單裡的哪一個 state 拿去驗 ②失敗頁「再登入一次」回到哪一頁。
+ * 真正的檢查仍在 tb_tbt_verify（簽章、state 相等）；x 一律過 tb_auth_next_ok 白名單，壞的回 null。
+ */
+function tb_auth_claimed(mixed $tbt): array {
+    $out = ['s' => null, 'x' => null];
+    if (!is_string($tbt) || $tbt === '' || strlen($tbt) > 2048) { return $out; }
+    $p = tb_b64u_dec(explode('.', $tbt, 2)[0]);
+    if ($p === null) { return $out; }
+    $c = json_decode($p, true, 3);
+    if (!is_array($c)) { return $out; }
+    if (is_string($c['s'] ?? null) && preg_match('/^[0-9a-f]{32}$/D', $c['s'])) { $out['s'] = $c['s']; }
+    $out['x'] = tb_auth_next_ok($c['x'] ?? null);
+    return $out;
 }
 
 function tb_auth_user_ok(mixed $u): bool {
