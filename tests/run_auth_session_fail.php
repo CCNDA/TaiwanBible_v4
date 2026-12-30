@@ -84,7 +84,7 @@ $_SERVER['HTTP_HOST'] = '127.0.0.1:8093';
 $_SERVER['TB_ENV'] = 'test';
 require_once __DIR__ . '/../v4/inc/auth.php';
 $st = bin2hex(random_bytes(16));
-$_COOKIE[TB_STATE_COOKIE] = $st;
+$_COOKIE[TB_STATE_COOKIE] = $st . '-' . time();
 $_POST['tbt'] = tb_tbt_sign(['v' => 1, 'aud' => 'tbv4', 'u' => 'v4sso_t1', 'nm' => '登入測試', 's' => $st,
                              'x' => '/chapter/JHN/3', 't' => time(), 'n' => bin2hex(random_bytes(16))], $key);
 ob_start();

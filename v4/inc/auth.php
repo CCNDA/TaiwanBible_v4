@@ -2,7 +2,7 @@
 // v4 會員登入（乙：舊站當身分來源）。票 1221671980614421，熊哥 12/26 按 v4login:yi。
 // 流程：
 //   1. v4「登入」→ /auth/login?next=<v4 頁>：產生 state（亂數）【加進】cookie tbv4_st（只送 /auth/），轉 /web/v4sso.jsp?st=&next=
-//      tbv4_st 存「進行中的 state 清單」（點分隔，最多 TB_STATE_MAX 個），同一個瀏覽器開好幾個視窗各按登入，彼此不會蓋掉（小薇 12/30 驗收第 5 點）
+//      tbv4_st 存「進行中的 state 清單」（點分隔、每筆帶自己的按登入時間，最多 TB_STATE_MAX 個），同一個瀏覽器開好幾個視窗各按登入，彼此不會蓋掉（小薇 12/30 驗收第 5 點）
 //   2. 舊站 v4sso.jsp：st→next 存進舊站 session 的對照表（以 st 為鍵）；沒登入先走舊站登入頁，st 經登入頁的 p1/v1 帶回來，
 //      所以每個視窗回來都找得到自己的 next（login() 照舊處理帳號／Email／Skip 表／bcrypt／Status／每日點數）；
 //      登入後簽一張 TBT（照 loveuno.jsp 的格式，aud=tbv4），用自動送出的 POST 表單交給 /auth/callback
@@ -23,7 +23,7 @@ const TB_AUTH_NONCE_KEEP = 300;  // 用過的 nonce 至少留 300 秒（> TTL＋
 const TB_SESSION_NAME = 'TBV4SESS';
 const TB_STATE_COOKIE = 'tbv4_st';
 const TB_STATE_MAX = 5;          // 同一個瀏覽器同時進行中的登入最多 5 個（再多就丟最舊的）
-const TB_STATE_TTL = 600;        // state cookie 10 分鐘（每按一次登入重新起算）；登入頁停太久的判定以這個為準（舊站對照表留 30 分鐘只為記原頁）
+const TB_STATE_TTL = 600;        // 每個 state 從自己按登入那刻起 10 分鐘，別的視窗不會替它延長；登入頁停太久的判定以這個為準（舊站對照表留 30 分鐘只為記原頁）
 const TB_SESSION_IDLE = 1800;    // 閒置 30 分鐘登出
 const TB_SESSION_MAX = 43200;    // 最長 12 小時
 const TB_AUTH_DEFAULT_NEXT = '/chapter/';
@@ -63,26 +63,42 @@ function tb_tbt_sign(array $claims, string $key): string {
     return $p64 . '.' . tb_b64u_enc(hash_hmac('sha256', $p64, $key, true));
 }
 
-/** tbv4_st cookie → 進行中的 state 清單（只留 32 個十六進位字的、去重、最多 TB_STATE_MAX 個，舊的在前）。單一個 state（舊格式）也照收。 */
-function tb_auth_states(mixed $v): array {
+/**
+ * tbv4_st cookie → 進行中的 state 清單：[state => 按登入的時間（秒）]，舊的在前，最多 TB_STATE_MAX 個。
+ * 每一筆是「32 個十六進位字-10 位秒數」，各自從按登入那刻起算 TB_STATE_TTL，到期就不收；
+ * 別的視窗按登入或完成登入都不會替它延長（大沈 12/30 審 1fa16c3）。同一個 state 重複出現只認第一筆。
+ */
+function tb_auth_states(mixed $v, int $now): array {
     if (!is_string($v) || $v === '' || strlen($v) > 400) { return []; }
     $out = [];
-    foreach (explode('.', $v) as $s) {
-        if (preg_match('/^[0-9a-f]{32}$/D', $s) && !in_array($s, $out, true)) { $out[] = $s; }
+    foreach (explode('.', $v) as $e) {
+        if (!preg_match('/^([0-9a-f]{32})-([0-9]{10})$/D', $e, $m) || isset($out[$m[1]])) { continue; }
+        $t = (int)$m[2];
+        if ($t > $now || $now - $t >= TB_STATE_TTL) { continue; }
+        $out[$m[1]] = $t;
     }
-    return array_slice($out, -TB_STATE_MAX);
+    return array_slice($out, -TB_STATE_MAX, null, true);
 }
 
-/** 清單加一個新 state（放最後；超過 TB_STATE_MAX 丟最舊的） */
-function tb_auth_states_add(array $states, string $new): array {
-    $states = array_values(array_filter($states, static fn($s) => $s !== $new));
-    $states[] = $new;
-    return array_slice($states, -TB_STATE_MAX);
+/** 清單加一個新 state（放最後；超過 TB_STATE_MAX 丟最舊的）；其他筆的時間不動 */
+function tb_auth_states_add(array $states, string $new, int $now): array {
+    unset($states[$new]);
+    $states[$new] = $now;
+    return array_slice($states, -TB_STATE_MAX, null, true);
 }
 
-/** 清單拿掉一個 state（用過就丟，不論成敗） */
+/** 清單拿掉一個 state（用過就丟，不論成敗）；其他筆的時間不動 */
 function tb_auth_states_remove(array $states, string $used): array {
-    return array_values(array_filter($states, static fn($s) => $s !== $used));
+    unset($states[$used]);
+    return $states;
+}
+
+/** 清單 → [cookie 值, cookie 到期秒]；到期＝最晚按的那一筆的截止時間，空清單回 ['', 1]（刪 cookie） */
+function tb_auth_states_cookie(array $states): array {
+    if ($states === []) { return ['', 1]; }
+    $e = [];
+    foreach ($states as $s => $t) { $e[] = $s . '-' . $t; }
+    return [implode('.', $e), max($states) + TB_STATE_TTL];
 }
 
 /**

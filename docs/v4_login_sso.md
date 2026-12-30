@@ -8,7 +8,7 @@
 
 ```
 v4 頁「登入」 → GET /auth/login?next=/chapter/JHN/3                      （v4 auth.php）
-   產生 state（16 bytes 亂數），【加進】tbv4_st（點分隔的進行中 state 清單、最多 5 個；Path=/auth/、HttpOnly、SameSite=Lax、10 分鐘）
+   產生 state（16 bytes 亂數），【加進】tbv4_st（點分隔的進行中 state 清單，每筆是 state-按登入的秒數、最多 5 個、各自 10 分鐘；Path=/auth/、HttpOnly、SameSite=Lax、cookie 到期＝最晚那筆的截止時間）
 → 302 /web/v4sso.jsp?st=<state>&next=%2Fchapter%2FJHN%2F3                  （舊站，新檔）
    st→next 存進舊站 session 的對照表 tbV4Pend（以 st 為鍵、每筆 30 分鐘、最多 5 筆；比 v4 cookie 長，逾時時仍簽得出帶原頁的 token，由 v4 判 state 失敗）；
    沒登入 → 先試記住我（tbtk）→ 再不行 302 /web/login.jsp?backurl=/web/v4sso.jsp&p1=st&v1=<state>（login_check 既有的 p1/v1，登入後回 /web/v4sso.jsp?st=<state>）
@@ -68,6 +68,7 @@ v4 **不讀 Member、不讀不寫任何密碼欄**，DB 帳號維持 www-data �
 | 12/30 補（大沈三審）：`php tests/run_auth_session_revoke.php`——用 `php -S` 起真的 HTTP 伺服器＋假儲存端（寫入成功、讀回暫時失敗、之後恢復），驗 503、沒有 Location、Set-Cookie 撤掉 TBV4SESS、儲存端那筆已刪、下一次帶同一個 cookie 是訪客；對照組（不注入）驗 303 且下一次是登入狀態（拿 de34c24 舊版跑：4 項失敗） | 10／10 |
 | 12/30 重跑：e2e、layout、legacy、HTTP 整合 | 49／49、19、93、2,283 全過 |
 | 12/30 補（小薇驗收第 5 點：同一瀏覽器兩個視窗各按登入，後按的蓋掉先按的，A 被帶到 B 的頁）：unit 新增 state 清單、未驗簽讀 s／x、交錯 A／B、接線靜態檢查 17 項；e2e 新增兩個視窗 AB／BA 兩種送出順序各 11 項、對不上的 state 與 err=pending 失敗頁 5 項 | unit 97／97、e2e 76／76、session_fail 12、session_revoke 11、layout 19、legacy 93、HTTP 83＋擴充 2,229 全過 |
+| 12/30 補（大沈審 1fa16c3：完成 B 會把 A 的期限延長；舊站同一個 st 讀取與移除分兩次鎖）：unit 加每筆到期、590／700 秒情境；e2e 加「完成 B 後到期不變」、601／590 秒、同一個 st 同時 8 個請求 × 15 組只簽一張 | unit 103／103、e2e 81／81、session_fail 12、session_revoke 11、layout 19、legacy 93、HTTP 83＋擴充 2,229 全過；拿 1fa16c3 跑新 e2e：完成 B 後到期被延長 7 秒、15 組並發有 2 組簽出兩張，都 FAIL |
 
 測試帳號 `v4sso_t1`（測試站 Member ID 903183，Email .test，密碼隨機只在 root 600 檔）。
 
@@ -78,7 +79,7 @@ v4 **不讀 Member、不讀不寫任何密碼欄**，DB 帳號維持 www-data �
 2. **正式站 https**：測試站 8093 是 http；Secure cookie 行為靠 `tb_cookie_secure()` 單元測試（正式站 TB_ENV=prod 一律 Secure）。
 3. **舊站 `login_check.jsp` 的 backurl 開放轉址（sqli38）正式站還沒上**：本流程回跳寫死 `/web/v4sso.jsp`，不依賴那個修補；但 `/web/login.jsp?backurl=` 本身在正式站仍可被拿去做開放轉址（既有問題，不是這次引入）。
 4. 手機版：`/web/login.jsp` 帶 backurl 時不會轉手機版登入頁（與愛諾園同樣行為）。
-5. 同一個瀏覽器最多 5 個登入同時進行（第 6 個會擠掉最舊的，那個視窗送出時看到「登入沒有完成」）；state cookie 每按一次登入重新起算 10 分鐘，所以清單裡較早的 state 可能活到「最後一次按登入」後 10 分鐘（舊站對照表每筆 30 分鐘，只用來記原頁；逾時判定以 v4 cookie 為準）。
+5. 同一個瀏覽器最多 5 個登入同時進行（第 6 個會擠掉最舊的，那個視窗送出時看到「登入沒有完成」）；每個 state 從自己按登入那刻起 10 分鐘，由 v4 伺服器端檢查，別的視窗按登入或完成登入都不會替它延長（舊站對照表每筆 30 分鐘，只用來記原頁；逾時判定以 v4 為準）。時間寫在使用者自己的 cookie、沒有簽章：改它只能延長自己瀏覽器的 state，state 要擋的是別人塞登入，不靠這個時間。
 6. 舊站 session 15 分鐘到期與 v4 session 是分開的：v4 仍登入、舊站已過期是正常的；v4 再按登入時舊站會要求重新登入（或靠 tbtk 自動登入）。
 7. 正式站部署（另案，A 波之後）：nginx 加 `^/auth/(login|callback|logout)$` → auth.php（草稿在 `deploy/nginx/prod/tbv4_prod_locations.DRAFT.conf` 註解）、兩份金鑰、nonce 目錄、舊站上傳 `web/v4sso.jsp`（原始檔在本 repo `deploy/oldsite/web/v4sso.jsp`）。
 8. 未修（小薇 12/30 附註，與第 5 點不同根因）：v4 登出後落在舊站 `/web/logout.jsp`，舊站登出清掉整個網域的 cookie，測試站切換用的 `tblabv4` 也一起被清（只影響測試站入口，正式站沒有這個 cookie）；登出後停在舊站頁面、沒有回 v4。要不要改成登出後回 v4 頁，另案決定。

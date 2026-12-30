@@ -143,17 +143,31 @@ $_SESSION = [];
 
 // 同一個瀏覽器多個視窗同時登入（小薇 12/30 驗收第 5 點）：state 清單
 $sa = str_repeat('a', 32); $sb = str_repeat('b', 32); $sc = str_repeat('c', 32);
-ok(tb_auth_states($sa) === [$sa], 'state 清單：單一個 state（舊格式）照收');
-ok(tb_auth_states("$sa.$sb") === [$sa, $sb], 'state 清單：點分隔兩個');
-ok(tb_auth_states("$sa.XYZ.$sa.$sb." . strtoupper($sc)) === [$sa, $sb], 'state 清單：格式不對的丟掉、重複的只留一個');
-ok(tb_auth_states(null) === [] && tb_auth_states('') === [] && tb_auth_states(['x']) === [] && tb_auth_states(str_repeat("$sa.", 20)) === [],
+$T = 1800000000; $c1 = fn(string $s, int $t) => "$s-$t";
+ok(tb_auth_states($c1($sa, $T), $T) === [$sa => $T], 'state 清單：一筆（state-秒數）');
+ok(tb_auth_states($sa, $T) === [], 'state 清單：沒帶時間的不收');
+ok(tb_auth_states($c1($sa, $T) . '.' . $c1($sb, $T + 1), $T + 1) === [$sa => $T, $sb => $T + 1], 'state 清單：點分隔兩筆、各帶自己的時間');
+ok(tb_auth_states($c1($sa, $T - 9) . '.XYZ.' . $c1($sa, $T) . '.' . $c1($sb, $T) . '.' . $c1(strtoupper($sc), $T) . ".$sc-123", $T) === [$sa => $T - 9, $sb => $T],
+   'state 清單：格式不對的丟掉、重複的只認第一筆（不能靠重複延長）');
+ok(tb_auth_states(null, $T) === [] && tb_auth_states('', $T) === [] && tb_auth_states(['x'], $T) === [] && tb_auth_states(str_repeat($c1($sa, $T) . '.', 20), $T) === [],
    'state 清單：沒有／空字串／非字串／過長 → 空清單');
-$many = []; for ($i = 0; $i < 7; $i++) { $many[] = sprintf('%032x', $i + 1); }
-ok(tb_auth_states(implode('.', $many)) === array_slice($many, -5), 'state 清單：超過 5 個只留最新 5 個');
-ok(tb_auth_states_add([$sa], $sb) === [$sa, $sb], '加 state：放在最後、前一個視窗的留著（不會蓋掉）');
-ok(tb_auth_states_add([$sa, $sb], $sa) === [$sb, $sa], '加 state：重複的移到最後');
-ok(tb_auth_states_add(array_slice($many, 0, 5), $sa) === array_merge(array_slice($many, 1, 4), [$sa]), '加 state：滿 5 個丟最舊的');
-ok(tb_auth_states_remove([$sa, $sb], $sa) === [$sb] && tb_auth_states_remove([$sa], $sc) === [$sa], '拿掉 state：只拿掉用過的那個');
+ok(tb_auth_states($c1($sa, $T), $T + 599) === [$sa => $T] && tb_auth_states($c1($sa, $T), $T + 600) === [] && tb_auth_states($c1($sa, $T + 1), $T) === [],
+   'state 到期：599 秒仍收、600 秒不收；時間在未來的不收');
+$many = []; for ($i = 0; $i < 7; $i++) { $many[sprintf('%032x', $i + 1)] = $T; }
+$j5 = array_slice($many, -5, null, true);
+ok(tb_auth_states(tb_auth_states_cookie($many)[0], $T) === $j5, 'state 清單：超過 5 個只留最新 5 個');
+ok(tb_auth_states(tb_auth_states_cookie(['12345678901234567890123456789012' => $T])[0], $T) === ['12345678901234567890123456789012' => $T], 'state 清單：全是數字的 state 也對（鍵不會變型別）');
+ok(tb_auth_states_add([$sa => $T], $sb, $T + 60) === [$sa => $T, $sb => $T + 60], '加 state：放在最後、前一個視窗的留著且時間不動');
+ok(tb_auth_states_add([$sa => $T, $sb => $T], $sa, $T + 5) === [$sb => $T, $sa => $T + 5], '加 state：重複的移到最後');
+ok(tb_auth_states_add($j5, $sa, $T) === array_slice($j5, 1, null, true) + [$sa => $T], '加 state：滿 5 個丟最舊的');
+ok(tb_auth_states_remove([$sa => $T, $sb => $T], $sa) === [$sb => $T] && tb_auth_states_remove([$sa => $T], $sc) === [$sa => $T], '拿掉 state：只拿掉用過的那個');
+ok(tb_auth_states_cookie([]) === ['', 1] && tb_auth_states_cookie([$sa => $T, $sb => $T + 60]) === [$c1($sa, $T) . '.' . $c1($sb, $T + 60), $T + 660], 'cookie：到期＝最晚那筆＋600；空清單刪 cookie');
+// 大沈 12/30 的情境：0 秒開 A、60 秒開 B、590 秒完成 B、700 秒才送 A
+$l = tb_auth_states_add([], $sa, $T);
+$l = tb_auth_states_add(tb_auth_states(tb_auth_states_cookie($l)[0], $T + 60), $sb, $T + 60);
+$l = tb_auth_states_remove(tb_auth_states(tb_auth_states_cookie($l)[0], $T + 590), $sb);
+ok($l === [$sa => $T] && tb_auth_states_cookie($l)[1] === $T + 600, '590 秒完成 B：A 的截止時間仍是第 600 秒，沒有被延長');
+ok(tb_auth_states(tb_auth_states_cookie($l)[0], $T + 700) === [], '第 700 秒：A 已過期（就算瀏覽器還把 cookie 送來）');
 $tA = tb_tbt_sign(['s' => $sa, 'x' => '/chapter/JHN/3'] + $base, $key);
 ok(tb_auth_claimed($tA) === ['s' => $sa, 'x' => '/chapter/JHN/3'], '未驗簽讀 s／x：正常 token');
 ok(tb_auth_claimed(tb_tbt_sign(['s' => 'zz', 'x' => 'https://evil.example/'] + $base, $other)) === ['s' => null, 'x' => null],
@@ -162,8 +176,8 @@ ok(tb_auth_claimed('') === ['s' => null, 'x' => null] && tb_auth_claimed('!!.x')
    '未驗簽讀 s／x：空／壞格式／非字串 → 都 null');
 // 交錯：A、B 兩個 state 都在清單裡，各自的 token 都驗得過、互相不能頂替
 $tB = tb_tbt_sign(['s' => $sb, 'x' => '/daily/', 'n' => bin2hex(random_bytes(16))] + $base, $key);
-$list = tb_auth_states_add(tb_auth_states_add([], $sa), $sb);
-$pick = fn(string $t, array $l) => (($c = tb_auth_claimed($t)['s']) !== null && in_array($c, $l, true)) ? $c : '';
+$list = tb_auth_states_add(tb_auth_states_add([], $sa, $now), $sb, $now);
+$pick = fn(string $t, array $l) => (($c = tb_auth_claimed($t)['s']) !== null && isset($l[$c])) ? $c : '';
 ok(tb_tbt_verify($tA, $key, $pick($tA, $list), $now)['ok'] && tb_tbt_verify($tA, $key, $pick($tA, $list), $now)['claims']['x'] === '/chapter/JHN/3',
    '交錯：A 的 token 用 A 的 state 驗過、回跳 A 的頁');
 $list = tb_auth_states_remove($list, $sa);
@@ -185,8 +199,8 @@ ok(substr_count($src, 'session_regenerate_id') === 0 && substr_count($src, 'sess
 
 $pS = strpos($src, '$claimed = tb_auth_claimed($tbt);');
 $pV = strpos($src, '$r = tb_tbt_verify($tbt, $key, $state, time());');
-ok($pS !== false && $pV !== false && $pS < $pV && str_contains($src, 'in_array($claimed[\'s\'], $states, true)')
-   && str_contains($src, 'tb_auth_states_add(tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null), $state)'),
+ok($pS !== false && $pV !== false && $pS < $pV && str_contains($src, 'isset($states[$claimed[\'s\']])')
+   && str_contains($src, 'tb_auth_states_add(tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null, $now), $state, $now)'),
    'auth.php：/auth/login 加進清單不蓋掉；callback 只拿清單裡有的 state 去驗');
 
 echo "auth unit: pass $pass, fail $fail\n";

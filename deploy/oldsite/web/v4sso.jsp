@@ -25,7 +25,7 @@ static final String V4T_PEND = "tbV4Pend";
 static final int V4T_PEND_MAX = 5;
 static final long V4T_PEND_TTL = 1800L;
 
-/** 取出（必要時建立）對照表並清掉超過 10 分鐘的；值＝"簽入秒|next" */
+/** 取出（必要時建立）對照表並清掉超過 30 分鐘（V4T_PEND_TTL）的；值＝"簽入秒|next" */
 @SuppressWarnings("unchecked")
 static LinkedHashMap<String, String> v4tPend(HttpSession ses, long now) {
   Object o = ses.getAttribute(V4T_PEND);
@@ -150,8 +150,21 @@ static String v4tToken(byte[] key, String u, String nm, String st, String next) 
     next = e == null ? null : v4tNext(e.substring(e.indexOf('|') + 1));
     session.setAttribute(V4T_PEND, pend);
   }
+  // 2. 沒登入：先試記住我（tbtk），再不行就去舊站登入頁；登入後回到這支並帶回 st（p1/v1 是 login_check 既有的參數機制，st 只有 32 個十六進位字）
+  if (next != null) {
+    if (!loggedIn(session)) tbCookieLogin(request, session);
+    if (!loggedIn(session)) { response.sendRedirect("/web/login.jsp?backurl=/web/v4sso.jsp&p1=st&v1=" + st); return; }
+
+    // 3. 已登入：在同一個鎖裡取出並移除（一個 st 只簽一張 token；同一個 st 同時來兩次，第二個拿到 null 走下面的失敗頁）；別的視窗的 st 留著
+    synchronized (session) {
+      LinkedHashMap<String, String> pend = v4tPend(session, System.currentTimeMillis() / 1000L);
+      String e = pend.remove(st);
+      next = e == null ? null : v4tNext(e.substring(e.indexOf('|') + 1));
+      session.setAttribute(V4T_PEND, pend);
+    }
+  }
   if (next == null) {
-    // 找不到這次的 st（超過 30 分鐘、擠出前 5 筆、舊站 session 換了）：不簽 token，交給 v4 顯示「登入沒有完成」頁
+    // 找不到這次的 st（超過 30 分鐘、擠出前 5 筆、舊站 session 換了、已被同時的另一個請求用掉）：不簽 token，交給 v4 顯示「登入沒有完成」頁
 %><!DOCTYPE html>
 <html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>登入沒有完成｜台灣聖經網</title></head>
 <body>
@@ -162,16 +175,6 @@ static String v4tToken(byte[] key, String u, String nm, String st, String next) 
     return;
   }
 
-  // 2. 沒登入：先試記住我（tbtk），再不行就去舊站登入頁；登入後回到這支並帶回 st（p1/v1 是 login_check 既有的參數機制，st 只有 32 個十六進位字）
-  if (!loggedIn(session)) tbCookieLogin(request, session);
-  if (!loggedIn(session)) { response.sendRedirect("/web/login.jsp?backurl=/web/v4sso.jsp&p1=st&v1=" + st); return; }
-
-  // 3. 已登入：這個 st 用完就從對照表拿掉（一次流程一張 token）；別的視窗的 st 留著
-  synchronized (session) {
-    LinkedHashMap<String, String> pend = v4tPend(session, nowS);
-    pend.remove(st);
-    session.setAttribute(V4T_PEND, pend);
-  }
   byte[] key = v4tKey();
   String tbt = null;
   if (key != null) {

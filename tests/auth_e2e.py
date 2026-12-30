@@ -3,7 +3,7 @@
 # 用法（測試帳號密碼從 root 600 檔經 stdin 進來，不印出、不進命令列）：
 #   sudo cat /etc/taiwanbible-lab/test_account_v4sso | python3 tests/auth_e2e.py [--skip-expiry]
 # 會做的寫入（都只在測試站）：舊站登入一次（specialLog、每日點數）、測 Status 時把 v4sso_t1 暫改 -2 再改回 0。
-import base64, http.cookiejar, json, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
+import base64, concurrent.futures, email.utils, http.cookiejar, json, re, secrets, subprocess, sys, threading, time, urllib.error, urllib.parse, urllib.request
 
 BASE = 'http://127.0.0.1:8093'
 TEST_USER = 'v4sso_t1'
@@ -84,7 +84,11 @@ def login_form(stv):
 
 def states(jar):
     c = cookie(jar, 'tbv4_st')
-    return c.value.split('.') if c and c.value else []
+    return [e.split('-')[0] for e in c.value.split('.')] if c and c.value else []
+
+def stc(state, age=0):
+    """手動送的 state cookie：state 加上按登入的時間（age 秒前）"""
+    return {'Cookie': f'tbv4_st={state}-{int(time.time()) - age}'}
 
 # ── 1. 正向：從沒登入到登入 v4 ──
 op, jar = session()
@@ -95,21 +99,22 @@ check(cookie(jar, 'TBV4SESS') is None, '訪客不會被發 v4 session cookie')
 s, h, b = req(op, '/auth/login?next=%2Fchapter%2FJHN%2F3')
 l = loc(h)
 st = cookie(jar, 'tbv4_st')
+stv1 = (states(jar) or [''])[0]
 check(s == 302 and re.fullmatch(r'/web/v4sso\.jsp\?st=[0-9a-f]{32}&next=%2Fchapter%2FJHN%2F3', l or ''), '/auth/login 轉舊站 v4sso.jsp 帶 st 與 next', (s, l))
 check(st is not None and st.path == '/auth/' and st.has_nonstandard_attr('HttpOnly'), 'state cookie 只送 /auth/、HttpOnly', st and (st.path, st._rest))
 check('samesite=lax' in (h.get('Set-Cookie') or '').lower(), 'state cookie SameSite=Lax', h.get('Set-Cookie'))
 check('no-store' in (h.get('Cache-Control') or ''), '/auth/login 不快取')
 
 s, h, b = req(op, l)
-check(s == 302 and loc(h) == login_url(st.value), '舊站沒登入 → 舊站登入頁，回跳 /web/v4sso.jsp 並以 p1/v1 帶這次的 st', (s, loc(h)))
-s, h, b = req(op, '/web/login_check.jsp', login_form(st.value))
-check(s == 302 and loc(h) == '/web/v4sso.jsp?st=' + st.value, '舊站 login_check 登入成功回 v4sso.jsp?st=（自己的 st）', (s, loc(h)))
+check(s == 302 and loc(h) == login_url(stv1), '舊站沒登入 → 舊站登入頁，回跳 /web/v4sso.jsp 並以 p1/v1 帶這次的 st', (s, loc(h)))
+s, h, b = req(op, '/web/login_check.jsp', login_form(stv1))
+check(s == 302 and loc(h) == '/web/v4sso.jsp?st=' + stv1, '舊站 login_check 登入成功回 v4sso.jsp?st=（自己的 st）', (s, loc(h)))
 s, h, b = req(op, loc(h))
 tok = tbt_of(b)
 check(s == 200 and tok and 'action="/auth/callback"' in b and 'method="post"' in b, 'v4sso.jsp 回自動送出的 POST 表單（token 不在網址）', s)
 check('no-store' in (h.get('Cache-Control') or '') and h.get('Referrer-Policy') == 'no-referrer', 'v4sso.jsp no-store＋no-referrer')
 pl = payload(tok) if tok else {}
-check(pl.get('aud') == 'tbv4' and pl.get('u') == TEST_USER and pl.get('x') == '/chapter/JHN/3' and pl.get('s') == st.value, 'token 內容：aud/u/x/s 正確', {k: pl.get(k) for k in ('aud', 'x')})
+check(pl.get('aud') == 'tbv4' and pl.get('u') == TEST_USER and pl.get('x') == '/chapter/JHN/3' and pl.get('s') == stv1, 'token 內容：aud/u/x/s 正確', {k: pl.get(k) for k in ('aud', 'x')})
 check('e' not in pl and not any('pass' in k.lower() for k in pl), 'token 不帶 Email、不帶任何密碼欄', list(pl))
 check(isinstance(pl.get('t'), int) and abs(pl['t'] - time.time()) < 10, 'token 簽發時間正確')
 
@@ -128,19 +133,19 @@ csrf = re.search(r'name="csrf" value="([0-9a-f]{32})"', b)
 
 # ── 2. 重放：同一張 token 帶對的 state 再送一次 ──
 op2, jar2 = session()
-s, h, b = req(op2, '/auth/callback', {'tbt': tok}, {'Cookie': 'tbv4_st=' + st.value})
+s, h, b = req(op2, '/auth/callback', {'tbt': tok}, stc(stv1))
 check(s == 400 and '代碼：replay' in b and not any(c.startswith('TBV4SESS=') for c in (h.get_all('Set-Cookie') or [])), '重放：同一張 token 第二次被拒（replay）', s)
 
 # ── 3. 竄改 ──
 p64, s64 = tok.split('.')
 evil = dict(pl, u='admin')
 ep = base64.urlsafe_b64encode(json.dumps(evil, ensure_ascii=False, separators=(',', ':')).encode()).decode().rstrip('=')
-s, h, b = req(op2, '/auth/callback', {'tbt': ep + '.' + s64}, {'Cookie': 'tbv4_st=' + st.value})
+s, h, b = req(op2, '/auth/callback', {'tbt': ep + '.' + s64}, stc(stv1))
 check(s == 400 and '代碼：sig' in b, '竄改：改帳號沿用簽章 → sig', s)
 s2 = s64[:-2] + ('AA' if s64[-2:] != 'AA' else 'BA')
-s, h, b = req(op2, '/auth/callback', {'tbt': p64 + '.' + s2}, {'Cookie': 'tbv4_st=' + st.value})
+s, h, b = req(op2, '/auth/callback', {'tbt': p64 + '.' + s2}, stc(stv1))
 check(s == 400 and ('代碼：sig' in b or '代碼：format' in b), '竄改：改簽章 → 拒絕', s)
-s, h, b = req(op2, '/auth/callback', {'tbt': ''}, {'Cookie': 'tbv4_st=' + st.value})
+s, h, b = req(op2, '/auth/callback', {'tbt': ''}, stc(stv1))
 check(s == 400 and '代碼：format' in b, '空 token → format', s)
 s, h, b = req(op2, '/auth/callback?' + urllib.parse.urlencode({'tbt': tok}))
 check(s == 405, 'GET /auth/callback → 405（token 只收 POST）', s)
@@ -150,12 +155,12 @@ check(s == 405, 'POST /auth/login → 405', s)
 # ── 4. state 對不上（login CSRF：別人的 token 塞給你）＋舊站已登入不再問密碼 ──
 tok2, st2, info = flow_to_token(op, jar, '/verse/JHN/3/16', login=False)
 check(tok2 is not None, '舊站已登入：再按 v4 登入直接拿到 token（不再輸入密碼）', info)
-s, h, b = req(op2, '/auth/callback', {'tbt': tok2}, {'Cookie': 'tbv4_st=' + '0' * 32})
+s, h, b = req(op2, '/auth/callback', {'tbt': tok2}, stc('0' * 32))
 check(s == 400 and '代碼：state' in b, 'state 與 cookie 不同 → state', s)
 s, h, b = req(op2, '/auth/callback', {'tbt': tok2})
 check(s == 400 and '代碼：state' in b, '沒有 state cookie（別的瀏覽器）→ state', s)
 op3, jar3 = session()
-s, h, b = req(op3, '/auth/callback', {'tbt': tok2}, {'Cookie': 'tbv4_st=' + st2})
+s, h, b = req(op3, '/auth/callback', {'tbt': tok2}, stc(st2))
 check(s == 303 and loc(h) == '/verse/JHN/3/16', 'state 錯的嘗試不會燒掉 token：帶對的 state 仍可用一次', (s, loc(h)))
 
 # ── 5. 回跳網址只能是 v4 站內路徑 ──
@@ -186,7 +191,7 @@ if '--skip-expiry' not in sys.argv:
     t4, st4, info = flow_to_token(op, jar, '/daily/', login=False)
     time.sleep(62)
     op4, _ = session()
-    s, h, b = req(op4, '/auth/callback', {'tbt': t4}, {'Cookie': 'tbv4_st=' + (st4 or '')})
+    s, h, b = req(op4, '/auth/callback', {'tbt': t4}, stc(st4 or ''))
     check(s == 400 and '代碼：expired' in b, '過期：62 秒後送 → expired', s)
 
 # ── 8. 登出 ──
@@ -237,16 +242,62 @@ opx, jarx = session()
 s, h, _ = req(opx, '/auth/login?next=%2Fverse%2FJHN%2F3%2F16')
 stx = re.search(r'[?&]st=([0-9a-f]{32})&', loc(h)).group(1)
 tx, _, info = flow_to_token(opx, jarx, '/daily/')                    # 另一個視窗走完舊站登入拿到 token（還沒送）
-s, h, b = req(opx, '/auth/callback', {'tbt': tx}, {'Cookie': 'tbv4_st=' + stx})   # 這個瀏覽器的 cookie 裡沒有那個 state
+s, h, b = req(opx, '/auth/callback', {'tbt': tx}, stc(stx))   # 這個瀏覽器的 cookie 裡沒有那個 state
 check(s == 400 and '登入沒有完成' in b and '代碼：state' in b, '對不上的 state → 「登入沒有完成」頁（state）', s)
 check('/auth/login?next=%2Fdaily%2F' in b, '「再登入一次」回到原本那一頁，不是 /chapter/', re.findall(r'/auth/login\?next=[^"]*', b))
 s, h, b = req(opx, '/web/v4sso.jsp?st=' + 'c' * 32)                  # 舊站已登入，但這個 st 沒有對照（停太久／舊站 session 換了）
 check(s == 200 and tbt_of(b) is None and 'name="err" value="pending"' in b and 'action="/auth/callback"' in b, 'v4sso.jsp 找不到 st 的對照 → 不簽 token、轉 v4 失敗頁', s)
 s, h, b = req(opx, '/auth/callback', {'err': 'pending'})
 check(s == 400 and '登入沒有完成' in b and '代碼：pending' in b and '再登入一次' in b, 'callback err=pending → 「登入沒有完成」頁＋再登入一次', s)
-s, h, b = req(opx, '/auth/callback', {'tbt': tx}, {'Cookie': 'tbv4_st=' + tbt_state(tx)})
+s, h, b = req(opx, '/auth/callback', {'tbt': tx}, stc(tbt_state(tx)))
 check(s == 303 and loc(h) == '/daily/', '失敗嘗試沒有燒掉別人的 token：帶對的 state 仍可用', (s, loc(h)))
 req(opx, '/web/logout.jsp')
+
+# ── 11. 完成 B 不會延長 A 的期限（大沈 12/30 審 1fa16c3）──
+def st_expiry(h):
+    """回應裡 tbv4_st 的到期時間（epoch 秒）；沒設回 None"""
+    for c in h.get_all('Set-Cookie') or []:
+        m = re.match(r'tbv4_st=[^;]+;.*?expires=([^;]+)', c, re.I)
+        if m: return email.utils.parsedate_to_datetime(m.group(1)).timestamp()
+    return None
+opy, jary = session()
+s, h, _ = req(opy, '/auth/login?next=%2Fchapter%2FJHN%2F3')          # A
+expA = st_expiry(h); stA = states(jary)[0]; tA0 = time.time()
+time.sleep(4)
+tB, stB, info = flow_to_token(opy, jary, '/daily/')                   # B 走完舊站登入
+expB = cookie(jary, 'tbv4_st').expires
+time.sleep(3)
+s, h, b = req(opy, '/auth/callback', {'tbt': tB or ''})
+expAfter = st_expiry(h)
+check(s == 303 and states(jary) == [stA], '完成 B 後清單只剩 A', (s, states(jary)))
+check(expA and expAfter and abs(expAfter - expA) < 1, '完成 B 後 cookie 到期仍是 A 原本的截止時間（沒有延長）', (expA, expAfter))
+# 用真的 token，把 cookie 裡的時間往回撥，驗伺服器自己擋逾時（不只靠瀏覽器丟 cookie）
+tC, stC, info = flow_to_token(opy, jary, '/daily/', login=False)
+opz, _ = session()
+s, h, b = req(opz, '/auth/callback', {'tbt': tC or ''}, stc(stC or '', 601))
+check(s == 400 and '代碼：state' in b and '/auth/login?next=%2Fdaily%2F' in b, '按登入 601 秒後才送：state 失敗，再登入一次回原頁', s)
+s, h, b = req(opz, '/auth/callback', {'tbt': tC or ''}, stc(stC or '', 590))
+check(s == 303 and loc(h) == '/daily/', '按登入 590 秒後送：仍可登入', (s, loc(h)))
+req(opy, '/web/logout.jsp')
+
+# ── 12. 同一個 st 同時送多次，舊站只簽一張 token ──
+counts = []
+for _ in range(3):
+    opc, jarc = session()
+    sts = []
+    for i in range(5):                                                # 沒登入時先放 5 個 st 進對照表
+        st_i = secrets.token_hex(16); sts.append(st_i)
+        req(opc, '/web/v4sso.jsp?st=' + st_i + '&next=%2Fdaily%2F')
+    req(opc, '/web/login_check.jsp', login_form(sts[0]))
+    ck = {'Cookie': '; '.join(f'{c.name}={c.value}' for c in jarc)}
+    for st_i in sts:
+        gate = threading.Barrier(8)
+        def hit(_i):
+            o, _j = session(); gate.wait()
+            return tbt_of(req(o, '/web/v4sso.jsp?st=' + st_i, headers=ck)[2]) is not None
+        with concurrent.futures.ThreadPoolExecutor(8) as ex: counts.append(sum(ex.map(hit, range(8))))
+    req(opc, '/web/logout.jsp')
+check(counts == [1] * 15, '同一個 st 同時 8 個請求 × 15 組：每組只簽一張 token', counts)
 
 n_ok = sum(1 for ok, _ in results if ok)
 print(f'auth e2e: pass {n_ok}, fail {len(results) - n_ok}')

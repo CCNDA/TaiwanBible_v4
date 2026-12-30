@@ -10,10 +10,10 @@ header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
 header('X-Frame-Options: DENY');
 
-/** 寫回進行中的 state 清單；清單空了就刪掉 cookie */
+/** 寫回進行中的 state 清單（各筆保留原本的截止時間）；清單空了就刪掉 cookie */
 function tb_auth_set_states(array $states): void {
-    $v = implode('.', $states);
-    setcookie(TB_STATE_COOKIE, $v, ['expires' => $v !== '' ? time() + TB_STATE_TTL : 1, 'path' => '/auth/',
+    [$v, $exp] = tb_auth_states_cookie($states);
+    setcookie(TB_STATE_COOKIE, $v, ['expires' => $exp, 'path' => '/auth/',
               'secure' => tb_cookie_secure(), 'httponly' => true, 'samesite' => 'Lax']);
 }
 
@@ -41,7 +41,8 @@ case '/auth/login':
     if (tb_auth_key() === null) { tb_auth_fail(503, 'disabled', '會員登入暫時停用，請稍後再試。'); }
     $state = bin2hex(random_bytes(16));
     // 加進清單、不蓋掉：同一個瀏覽器另一個視窗正在登入的 state 要留著（小薇 12/30 驗收第 5 點）
-    tb_auth_set_states(tb_auth_states_add(tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null), $state));
+    $now = time();
+    tb_auth_set_states(tb_auth_states_add(tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null, $now), $state, $now));
     http_response_code(302);
     header('Location: /web/v4sso.jsp?st=' . $state . '&next=' . rawurlencode($next));
     exit;
@@ -56,8 +57,8 @@ case '/auth/callback':
     }
     $tbt = $_POST['tbt'] ?? null;
     $claimed = tb_auth_claimed($tbt);   // 未驗簽，只用來挑 state 與失敗頁的回跳頁
-    $states = tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null);
-    $state = ($claimed['s'] !== null && in_array($claimed['s'], $states, true)) ? $claimed['s'] : '';
+    $states = tb_auth_states($_COOKIE[TB_STATE_COOKIE] ?? null, time());
+    $state = ($claimed['s'] !== null && isset($states[$claimed['s']])) ? $claimed['s'] : '';
     // 用到的那個 state 只用一次：不論成敗都從清單拿掉；其他視窗進行中的 state 留著
     if ($state !== '') { tb_auth_set_states(tb_auth_states_remove($states, $state)); }
     $r = tb_tbt_verify($tbt, $key, $state, time());

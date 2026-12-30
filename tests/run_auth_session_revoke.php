@@ -36,7 +36,7 @@ function sfr_run(string $root, string $mode): array {
     $tbt = tb_tbt_sign(['v' => 1, 'aud' => 'tbv4', 'u' => 'v4sso_t1', 'nm' => '登入測試', 's' => $st,
                         'x' => '/chapter/JHN/3', 't' => time(), 'n' => bin2hex(random_bytes(16))], $key);
     $ctx = stream_context_create(['http' => ['method' => 'POST', 'ignore_errors' => true, 'follow_location' => 0,
-        'header' => "Content-Type: application/x-www-form-urlencoded\r\nCookie: " . TB_STATE_COOKIE . "=$st\r\n",
+        'header' => "Content-Type: application/x-www-form-urlencoded\r\nCookie: " . TB_STATE_COOKIE . "=$st-" . time() . "\r\n",
         'content' => http_build_query(['tbt' => $tbt])]]);
     $body = (string)@file_get_contents("http://127.0.0.1:$port/auth/callback", false, $ctx);
     $h1 = $http_response_header ?? [];
