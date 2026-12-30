@@ -78,6 +78,27 @@ function sfr_final_session_cookie(array $h): ?string {
     }
     return $v;
 }
+/**
+ * 嚴格版（大沈 12/30 對 82428f6 的附註）：回應裡最後一個 TBV4SESS 的 Set-Cookie 必須同時
+ * ①名稱與登入 cookie 相同（TB_SESSION_NAME）②Max-Age=0 或 Expires 在過去 ③Path=/（與登入時發的 cookie 同 path，瀏覽器才會刪到同一個）。
+ * 回傳空字串＝符合；否則回不符合的原因。
+ */
+function sfr_session_cookie_revoked_strict(array $h): string {
+    $last = null;
+    foreach (sfr_headers($h, 'Set-Cookie') as $c) {
+        if (strpos($c, TB_SESSION_NAME . '=') === 0) { $last = $c; }   // 名稱大小寫也要一樣
+    }
+    if ($last === null) { return '沒有 ' . TB_SESSION_NAME . ' 的 Set-Cookie'; }
+    $attrs = []; $parts = array_map('trim', explode(';', $last));
+    array_shift($parts);
+    foreach ($parts as $a) { $kv = explode('=', $a, 2); $attrs[strtolower($kv[0])] = $kv[1] ?? ''; }
+    $maxAge0 = array_key_exists('max-age', $attrs) && (int)$attrs['max-age'] <= 0 && preg_match('/^-?\d+$/', $attrs['max-age']) === 1;
+    $exp = isset($attrs['expires']) ? strtotime($attrs['expires']) : false;
+    $expPast = $exp !== false && $exp < time();
+    if (!$maxAge0 && !$expPast) { return '最後一個 ' . TB_SESSION_NAME . ' 沒有 Max-Age=0 也沒有過去的 Expires'; }
+    if (($attrs['path'] ?? null) !== '/') { return '最後一個 ' . TB_SESSION_NAME . ' 的 Path 不是 /（' . var_export($attrs['path'] ?? null, true) . '）'; }
+    return '';
+}
 function sfr_has_u(array $store): bool {
     foreach ($store['sessions'] as $d) { if (str_contains((string)$d, 'u|')) { return true; } }
     return false;
@@ -105,6 +126,8 @@ $chk(sfr_status($r['h1']) === 503, 'readback：callback 回 503', 'status ' . sf
 $chk(sfr_headers($r['h1'], 'Location') === [], 'readback：沒有 Location（不回跳）');
 $chk(sfr_final_session_cookie($r['h1']) === '', 'readback：回應帶撤掉 TBV4SESS 的 Set-Cookie，且沒有存活的 TBV4SESS',
      'final=' . var_export(sfr_final_session_cookie($r['h1']), true));
+$why = sfr_session_cookie_revoked_strict($r['h1']);
+$chk($why === '', 'readback：最後一個 TBV4SESS Set-Cookie 同名、Max-Age=0 或過去的 Expires、且 Path=/（大沈附註）', $why);
 $chk(!sfr_has_u($r['store']), 'readback：callback 結束時儲存端已沒有會員資料（那筆被刪）');
 $chk($r['wid'] !== '' && ($r['who']['logged'] ?? null) === false, 'readback：儲存端恢復後，下一次請求帶同一個 cookie → 訪客');
 $chk(!sfr_has_u($r['store2']), 'readback：下一次請求之後儲存端仍沒有會員資料');
