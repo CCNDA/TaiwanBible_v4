@@ -76,11 +76,9 @@ for ($i = 0; $i < 30; $i++) {
     $emit("/web/bibleenglish/chineseVerse.jsp?Book=$code&Chapter=$ch&Verse=" . ($lastVerse["$code/$ch"] + 1), 'old', 'edge 經節不存在');
 }
 
-// 3. 手機版選經文 bibleVerseTool
-for ($i = 0; $i < $N; $i++) {
-    [$id, $b, $c, $v] = $randVerse();
-    $emit('/m/bible/bibleVerseTool.jsp?action=submit&Book=' . ($noOf[$b] + 1) . "&Chapter=$c&Verse=$v", "301 /verse/$b/$c/$v", 'sample bibleVerseTool');
-}
+// 3. 手機版選經文 bibleVerseTool：r2 起 verse-tool 是 hold（正式站 SQL 注入止血中，整頁留舊站），不產生抽樣。
+//    不要改成預期 old 照打：bruno-lab 舊站這頁 action=submit 每次請求漏一條 DB 連線，200 筆×2 次會把 lab MariaDB（151）吃滿。
+//    止血拆除、改回 on 時恢復：$emit('/m/bible/bibleVerseTool.jsp?action=submit&Book=' . ($noOf[$b] + 1) . "&Chapter=$c&Verse=$v", "301 /verse/$b/$c/$v", 'sample bibleVerseTool');
 
 // 4. 每日經文 dailyverse：ID（>1）、date
 for ($i = 0; $i < $N; $i++) {

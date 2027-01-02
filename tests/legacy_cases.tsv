@@ -38,7 +38,7 @@ GET	/web/bibleenglish/chineseVerse.jsp	old	不帶參數＝舊站隨機一節
 GET	/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=3&Verse=99	old	經節不存在
 GET	/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=3&Verse=16&ID=1	old	兩種參數混用
 GET	//web/bibleenglish/chineseVerse.jsp?ID=14237	301 /verse/PSM/23/1	開頭重複斜線
-GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=3&Verse=16	301 /verse/JHN/3/16	選經文工具的結果
+GET	/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=3&Verse=16	old	選經文工具的結果（r2：verse-tool hold，正式站 SQL 注入止血中）
 GET	/m/bible/bibleVerseTool.jsp	old	選經文工具本身
 GET	/m/bible/bibleVerseTool.jsp?action=other&Book=43&Chapter=3&Verse=16	old	action 值不對
 POST	/m/bible/bibleVerseTool.jsp	old	表單 POST 不轉

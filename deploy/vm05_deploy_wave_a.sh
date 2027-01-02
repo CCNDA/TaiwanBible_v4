@@ -210,6 +210,48 @@ preflight_nginx() {
   fi
 }
 
+# r2（2027-01-02）：第二段每個 location = <舊路徑> 都會蓋過同一個 server 裡命中同一路徑的 regex location（nginx 先比 =）。
+# 正式站有用 regex location 做的止血（例：snippets/tb-sqlinc-1230.conf 讓 /m/bible/bibleVerseTool.jsp 回 503），
+# 照上會讓那些請求改走 legacy.php／__tb_old 直送 Tomcat，等於靜靜拆掉止血。所以逐一比對，有任何命中就停。
+legacy_conflicts() {
+  local files=("$NGINX_SITE") inc g
+  while IFS= read -r inc; do
+    [[ $inc == /* ]] || inc=/etc/nginx/$inc
+    for g in $inc; do [ -f "$g" ] && [[ $g != "$SNIPPET_DIR/${P}_"* ]] && files+=("$g"); done
+  done < <(sed -nE 's/^[[:space:]]*include[[:space:]]+([^;[:space:]]+);.*/\1/p' "$NGINX_SITE")
+  command -v python3 >/dev/null || die "找不到 python3，無法檢查舊路徑與既有 regex location 是否衝突"
+  if ! python3 - "$TMPD/legacy" "${files[@]}" > "$TMPD/legacy_conflict" 2>&1 <<'PY'
+import re, sys
+paths = []
+for l in open(sys.argv[1], encoding='utf-8'):
+    m = re.match(r'\s*location\s*=\s*(\S+)\s*\{', l)
+    if m:
+        paths.append(m.group(1))
+if not paths:
+    print('舊網址清單裡沒有任何 location =（清單壞了？）'); sys.exit(1)
+bad = 0
+for f in sys.argv[2:]:
+    for n, l in enumerate(open(f, encoding='utf-8', errors='replace'), 1):
+        m = re.match(r'\s*location\s+(~\*?)\s*(?:"([^"]+)"|(\S+))\s*\{', l)
+        if not m:
+            continue
+        pat = m.group(2) if m.group(2) is not None else m.group(3)
+        pat_py = re.sub(r'\(\?<(?![=!])', '(?P<', pat)      # PCRE 具名群組 (?<x>…) → Python 寫法
+        try:
+            rx = re.compile(pat_py, re.I if m.group(1) == '~*' else 0)
+        except re.error as e:
+            print(f'{f}:{n}: 無法解析這條 regex（保守當成衝突）：{pat[:100]}'); bad += 1; continue
+        for p in paths:
+            if rx.search(p):
+                print(f'{f}:{n}: {p} 目前由這條 regex location 處理：{l.strip()[:140]}'); bad += 1
+sys.exit(1 if bad else 0)
+PY
+  then
+    sed 's/^/   /' "$TMPD/legacy_conflict" >&2
+    die "第二段的舊路徑會蓋過上面這些既有 regex location（可能是止血或下架規則）；先把該條規則改 hold（docs/redirects.tsv）或拆掉止血，再跑 nginx-live"
+  fi
+}
+
 # 第一段／第二段的「應該長怎樣」
 build_nginx_files() { # build_nginx_files pre|live → $TMPD/{front,handler,legacy,wave}
   local stage=$1 D=$CUR/deploy/nginx
@@ -221,6 +263,7 @@ build_nginx_files() { # build_nginx_files pre|live → $TMPD/{front,handler,lega
     render "$D/tbv4_legacy_locations.conf" > "$TMPD/legacy"
     printf '\n# ── 第二段（A 波上線）：舊網址交給 legacy.php ──\ninclude %s;\n' "$F_LEGACY" >> "$TMPD/wave"
     grep -q 'include snippets/' "$TMPD/legacy" && die "舊網址清單裡還有沒換掉的相對 include"
+    legacy_conflicts   # r2：舊路徑用 location = 精確比對，會蓋過同一個 server 既有的 regex location（例：SQL 注入止血 503），有就停
   fi
   # 換完不可殘留正式站寫死、但本環境不同的值
   if [ "$CUR" != /var/www/tb-v4/current ] && grep -q '/var/www/tb-v4/current' "$TMPD"/front "$TMPD"/wave; then die "render 沒換乾淨（/var/www/tb-v4/current）"; fi

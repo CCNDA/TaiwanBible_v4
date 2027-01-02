@@ -24,7 +24,6 @@ LEGACY=(
   "/bible/readChapter.jsp?Book=19&Chapter=23|/chapter/PSM/23"
   "/web/bibleenglish/chineseVerse.jsp?Book=JHN&Chapter=3&Verse=16|/verse/JHN/3/16"
   "/web/bibleenglish/chineseVerse.jsp?ID=26137|/verse/JHN/3/16"
-  "/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=3&Verse=16|/verse/JHN/3/16"
   "/web/bible/dailyverse.jsp|/daily/"
   "/m/bible/dailyverse.jsp?date=20240229|/daily/2024-02-29"
   "/web/bible/dailyverse.jsp?ID=26137|/verse/JHN/3/16"
@@ -35,6 +34,7 @@ KEEP=(
   "/web/bible/readChapter.jsp?Book=43&Chapter=3&foo=1"
   "/web/bibleenglish/englishVerse.jsp?ID=26137"
   "/web/bibleenglish/dailyVerseEng.jsp?ID=26137"
+  "/m/bible/bibleVerseTool.jsp?action=submit&Book=43&Chapter=3&Verse=16"   # r2：verse-tool hold（正式站 SQL 注入止血 503）
 )
 
 if [ "$STAGE" = none ]; then
