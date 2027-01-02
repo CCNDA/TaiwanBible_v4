@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # 在 bruno-lab 用「同一支」deploy/vm05_deploy_wave_a.sh 對模擬 vm05 跑一輪：可重複執行、nginx -t 失敗自動還原、回滾還原。
 # 模擬環境全部在 /opt/tbv4sim（程式、snippets、php-fpm 獨立 master、備份）＋ /etc/nginx/sites-enabled/tbv4sim-vm05（實體檔，同 vm05）。
-# 只聽 127.0.0.1:8094；不碰 8093、tb-v4、tb-v4-next、系統 php8.5-fpm（用另起的 php-fpm master，不 reload 系統那個）。
+# 只聽 127.0.0.1:$SIM_PORT（預設 8096）；不碰 8093、tb-v4、tb-v4-next、系統 php8.5-fpm（用另起的 php-fpm master，不 reload 系統那個）。
 #   sudo bash run_sim.sh <repo 目錄> <tarA> <shaA> <tarB> <shaB>     跑完自動拆掉模擬環境（留 /opt/tbv4sim-logs）
 #   sudo bash run_sim.sh teardown
 set -uo pipefail
 SIM=/opt/tbv4sim
 SITE=/etc/nginx/sites-enabled/tbv4sim-vm05
-BASE=http://127.0.0.1:8094
+SIM_PORT=${SIM_PORT:-8096}   # r2：8094 已被 bruno-lab store-lab 佔用（0.0.0.0:8094），改 8096
+BASE=http://127.0.0.1:$SIM_PORT
 OLD=http://127.0.0.1:8080
 OLDHOST=taiwanbible.ps194.net
 PHPV=8.5
@@ -39,7 +40,7 @@ ran_quiet() { grep -q "沒有變更" "$1" || grep -q "已是目標狀態\|已指
 
 # ── 建模擬環境 ─────────────────────────────────────────────
 [ -e $SIM ] && { echo "$SIM 已存在，先 teardown"; exit 1; }
-ss -ltn | grep -q '127.0.0.1:8094 ' && { echo "8094 已被佔用"; exit 1; }
+ss -ltn | grep -qE "[:.]$SIM_PORT[[:space:]]" && { echo "$SIM_PORT 已被佔用（任何位址）"; exit 1; }
 mkdir -p $SIM/{www,snippets,run,backups,fpm/pool.d}
 chmod 755 $SIM $SIM/run
 cat > $SIM/env.sh <<EOF
@@ -87,7 +88,7 @@ $SIM/fpmctl.sh reload; sleep 1
 cat > $SITE <<EOF
 # 模擬 vm05 /etc/nginx/sites-enabled/taiwanbible.com（bruno-lab 部署腳本測試用，測完刪）
 server {
-    listen 127.0.0.1:8094;
+    listen 127.0.0.1:$SIM_PORT;
     location ~* "^/web/main/edit2\\.jsp(;|\$)" { return 404; }
     server_name taiwanbible.com;
     set \$bedel "";
@@ -114,7 +115,7 @@ EOF
 if nginx -t 2>/dev/null; then systemctl reload nginx; else echo "模擬 site 檔 nginx -t 失敗"; rm -f $SITE; exit 1; fi
 sleep 1
 ORIG_SHA=$(sha256sum < $SITE)
-chk "模擬環境：舊站經 8094 可達（/web/bible/readChapter.jsp）" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
+chk "模擬環境：舊站經 $SIM_PORT 可達（/web/bible/readChapter.jsp）" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
 chk "模擬環境：部署前 /chapter/JHN/3 不是 200（交給舊站）" [ "$(code_of "$BASE/chapter/JHN/3")" != 200 ]
 
 L=$SIM/run/out.txt
@@ -162,6 +163,17 @@ chk "第二段：完整整合測試（legacy_cases＋sample_cases）全過" grep
 grep '^FAIL' $SIM/run/http_live.txt | head -5
 bash "$REPO/tests/prod_acceptance.sh" live $BASE --host taiwanbible.com > $SIM/run/acc_live.txt 2>&1
 chk "上線驗收清單（第二段）全過" grep -q '失敗 0$' $SIM/run/acc_live.txt; tail -1 $SIM/run/acc_live.txt; grep '^FAIL' $SIM/run/acc_live.txt
+# ── 4b. r2：舊路徑會蓋過既有 regex location（正式站止血寫法）→ nginx-live 要停、什麼都不動 ──────
+CONFL='    location ~* "^/web/bible/dailyverse\\.jsp(;|$)" { return 503; }   # tbv4sim-conflict-test'
+S1=$(snap); SITE_BEFORE=$(sha256sum < $SITE)
+awk -v l="$CONFL" '{print} /^[[:space:]]*server_name taiwanbible\.com;/ {print l}' $SITE > $SIM/run/site.c && cat $SIM/run/site.c > $SITE
+step $DEPLOY nginx-live; rc=$?
+chk "衝突注入：nginx-live 以非 0 結束" [ $rc != 0 ]
+chk "衝突注入：訊息指出被蓋過的 regex location" grep -q '/web/bible/dailyverse.jsp 目前由這條 regex location 處理' $L
+grep -vF 'tbv4sim-conflict-test' $SITE > $SIM/run/site.c && cat $SIM/run/site.c > $SITE
+chk "衝突注入：site 檔拿掉測試行後與注入前逐位元組相同" [ "$SITE_BEFORE" = "$(sha256sum < $SITE)" ]
+chk "衝突注入：受管檔案沒被動（指紋相同）" [ "$S1" = "$(snap)" ]
+chk "衝突注入後線上仍是第二段（readChapter 301）" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 301 ]
 # ── 5. nginx -t 失敗自動還原（真的讓 nginx -t 失敗：proxy_pass 多一個參數）──────
 cp $SIM/env.sh $SIM/env_bad.sh; echo 'OLD_UPSTREAM="http://127.0.0.1:8080 bogus"' >> $SIM/env_bad.sh
 S1=$(snap)
@@ -193,7 +205,7 @@ chk "nginx -T 沒有 tbv4sim_" bash -c "! nginx -T 2>/dev/null | grep -q tbv4sim
 chk "/chapter/JHN/3 回到舊站行為" [ "$(code_of "$BASE/chapter/JHN/3")" != 200 ]
 bash "$REPO/tests/prod_acceptance.sh" none $BASE --host taiwanbible.com > $SIM/run/acc_none.txt 2>&1
 chk "上線驗收清單（回滾後）全過" grep -q '失敗 0$' $SIM/run/acc_none.txt; tail -1 $SIM/run/acc_none.txt; grep '^FAIL' $SIM/run/acc_none.txt
-chk "舊站經 8094 仍可達" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
+chk "舊站經 $SIM_PORT 仍可達" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
 # ── 8. 回滾後再部署（證明可從乾淨狀態重來）＋最後拆除 ────────────────
 for a in fpm nginx-pre nginx-live; do step $DEPLOY $a; done
 chk "回滾後重新部署第二段：readChapter 301" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 301 ]
