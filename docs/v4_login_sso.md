@@ -81,7 +81,7 @@ v4 **不讀 Member、不讀不寫任何密碼欄**，DB 帳號維持 www-data �
 4. 手機版：`/web/login.jsp` 帶 backurl 時不會轉手機版登入頁（與愛諾園同樣行為）。
 5. 同一個瀏覽器最多 5 個登入同時進行（第 6 個會擠掉最舊的，那個視窗送出時看到「登入沒有完成」）；每個 state 從自己按登入那刻起 10 分鐘，由 v4 伺服器端檢查，別的視窗按登入或完成登入都不會替它延長（舊站對照表每筆 30 分鐘，只用來記原頁；逾時判定以 v4 為準）。時間寫在使用者自己的 cookie、沒有簽章：改它只能延長自己瀏覽器的 state，state 要擋的是別人塞登入，不靠這個時間。
 6. 舊站 session 15 分鐘到期與 v4 session 是分開的：v4 仍登入、舊站已過期是正常的；v4 再按登入時舊站會要求重新登入（或靠 tbtk 自動登入）。
-7. 正式站部署（另案，A 波之後）：nginx 加 `^/auth/(login|callback|logout)$` → auth.php（草稿在 `deploy/nginx/prod/tbv4_prod_locations.DRAFT.conf` 註解）、兩份金鑰、nonce 目錄、舊站上傳 `web/v4sso.jsp`（原始檔在本 repo `deploy/oldsite/web/v4sso.jsp`）。
+7. 正式站部署步驟與還原：**`docs/v4_login_deploy.md`**（2027-01-02，含 bruno-lab 演練；部署工具 `deploy/vm05_deploy_login.sh`）。原始說明：nginx 加 `^/auth/(login|callback|logout)$` → auth.php（草稿在 `deploy/nginx/prod/tbv4_prod_locations.DRAFT.conf` 註解）、兩份金鑰、nonce 目錄、舊站上傳 `web/v4sso.jsp`（原始檔在本 repo `deploy/oldsite/web/v4sso.jsp`）。
 8. 未修（小薇 12/30 附註，與第 5 點不同根因）：v4 登出後落在舊站 `/web/logout.jsp`，舊站登出清掉整個網域的 cookie，測試站切換用的 `tblabv4` 也一起被清（只影響測試站入口，正式站沒有這個 cookie）；登出後停在舊站頁面、沒有回 v4。要不要改成登出後回 v4 頁，另案決定。
 
 ## 七、改了哪些檔
