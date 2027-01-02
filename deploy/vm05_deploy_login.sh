@@ -248,6 +248,67 @@ preflight_nginx() {
     for g in $inc; do [ -f "$g" ] && [ "$g" != "$F_AUTHLOC" ] && [ "$g" != "$F_AUTH" ] && files+=("$g"); done
   done < <(sed -nE 's/^[[:space:]]*include[[:space:]]+([^;[:space:]]+);.*/\1/p' "$NGINX_SITE")
   if grep -hE '^[[:space:]]*location[^{]*/auth' "${files[@]}" 2>/dev/null | grep -q .; then die "site 檔或它 include 的檔已經有 /auth 的 location，停下來人工看"; fi
+  auth_conflicts "${files[@]}"
+}
+
+# 同 A 波 r2 的 legacy_conflicts（2027-01-02）：字面不含 /auth 的 regex location（例：止血、下架、擋副檔名）
+# 也可能命中 /auth/login 等三條路徑——排在前面的會讓登入走不到 auth.php，排在後面的會被登入蓋掉。
+# 把三條路徑拿去比 site 檔＋它 include 的檔（再往下一層 include）裡每個 location，命中就停。
+# 判準：regex（~ ~*）用 search、= 用全等、^~ 用前綴、一般前綴只在長度 > 1 時算（location / 不算衝突：regex 本來就優先於它）。
+auth_conflicts() {
+  command -v python3 >/dev/null || die "找不到 python3，無法檢查 /auth 路徑與既有 location 是否衝突"
+  if ! python3 - "$F_AUTH" "$F_AUTHLOC" "$@" > "$TMPD/auth_conflict" 2>&1 <<'PY'
+import glob, os, re, sys
+mine = {os.path.realpath(sys.argv[1]), os.path.realpath(sys.argv[2])}
+paths = ['/auth/login', '/auth/callback', '/auth/logout']
+seen, files = set(), []
+def add(f, depth):
+    rf = os.path.realpath(f)
+    if rf in seen or rf in mine or not os.path.isfile(rf):
+        return
+    seen.add(rf); files.append(f)
+    if depth >= 2:
+        return
+    for l in open(f, encoding='utf-8', errors='replace'):
+        m = re.match(r'''\s*include\s+["']?([^;"'\s]+)["']?\s*;''', l)
+        if m:
+            inc = m.group(1)
+            if not inc.startswith('/'):
+                inc = '/etc/nginx/' + inc
+            for g in sorted(glob.glob(inc)):
+                add(g, depth + 1)
+for f in sys.argv[3:]:
+    add(f, 0)
+loc = re.compile(r'''\s*location\s+(=|\^~|~\*|~)?\s*(?:"([^"]+)"|'([^']+)'|([^\s{]+))''')
+bad = 0
+for f in files:
+    for n, l in enumerate(open(f, encoding='utf-8', errors='replace'), 1):
+        m = loc.match(l)
+        if not m:
+            continue
+        mod = m.group(1) or ''
+        pat = next(x for x in m.group(2, 3, 4) if x is not None)
+        hit = []
+        if mod in ('~', '~*'):
+            try:
+                rx = re.compile(re.sub(r'\(\?<(?![=!])', '(?P<', pat), re.I if mod == '~*' else 0)
+            except re.error:
+                print(f'{f}:{n}: 無法解析這條 regex（保守當成衝突）：{pat[:100]}'); bad += 1; continue
+            hit = [p for p in paths if rx.search(p)]
+        elif mod == '=':
+            hit = [p for p in paths if p == pat]
+        elif mod == '^~' or len(pat) > 1:
+            hit = [p for p in paths if p.startswith(pat)]
+        for p in hit:
+            print(f'{f}:{n}: {p} 會被這條 location 命中：{l.strip()[:140]}'); bad += 1
+print(f'檢查 {len(files)} 個檔')
+sys.exit(1 if bad else 0)
+PY
+  then
+    sed 's/^/   /' "$TMPD/auth_conflict" >&2
+    die "登入的三條 /auth 路徑會跟上面這些既有 location 衝突（可能是止血、下架或擋副檔名的規則）；停下來人工看"
+  fi
+  say "/auth 路徑衝突檢查：$(tail -1 "$TMPD/auth_conflict")、0 筆命中"
 }
 
 do_nginx() {
