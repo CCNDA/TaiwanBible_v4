@@ -212,41 +212,91 @@ preflight_nginx() {
 # 正式站有用 regex location 做的止血（例：snippets/tb-sqlinc-1230.conf 讓 /m/bible/bibleVerseTool.jsp 回 503），
 # 照上會讓那些請求改走 legacy.php／__tb_old 直送 Tomcat，等於靜靜拆掉止血。所以逐一比對，有任何命中就停。
 legacy_conflicts() {
-  local files=("$NGINX_SITE") inc g
-  while IFS= read -r inc; do
-    [[ $inc == /* ]] || inc=/etc/nginx/$inc
-    for g in $inc; do [ -f "$g" ] && [[ $g != "$SNIPPET_DIR/${P}_"* ]] && files+=("$g"); done
-  done < <(sed -nE 's/^[[:space:]]*include[[:space:]]+([^;[:space:]]+);.*/\1/p' "$NGINX_SITE")
-  command -v python3 >/dev/null || die "找不到 python3，無法檢查舊路徑與既有 regex location 是否衝突"
-  if ! python3 - "$TMPD/legacy" "${files[@]}" > "$TMPD/legacy_conflict" 2>&1 <<'PY'
-import re, sys
-paths = []
-for l in open(sys.argv[1], encoding='utf-8'):
-    m = re.match(r'\s*location\s*=\s*(\S+)\s*\{', l)
-    if m:
-        paths.append(m.group(1))
+  command -v python3 >/dev/null || die "找不到 python3，無法檢查舊路徑與既有 location 是否衝突"
+  # r3：設定用斷詞方式讀（單／雙引號、{ 換行、註解都認得），include 由 Python 遞迴展開；^~ 與一般前綴（/ 除外）也比對
+  if ! python3 - "$TMPD/legacy" "$NGINX_SITE" "$SNIPPET_DIR/${P}_" "${NGINX_CONF_ROOT:-/etc/nginx}" > "$TMPD/legacy_conflict" 2>&1 <<'PY'
+import glob, os, re, sys
+legacy, site, managed, root = sys.argv[1:5]
+
+def statements(text):
+    """照 nginx 的斷詞規則切成 (行號, [字詞…], 結尾符號)；結尾符號是 ; 或 { 或 }。"""
+    i, line, words, start, n = 0, 1, [], 0, len(text)
+    while i < n:
+        c = text[i]
+        if c == '\n': line += 1; i += 1; continue
+        if c.isspace(): i += 1; continue
+        if c == '#':
+            while i < n and text[i] != '\n': i += 1
+            continue
+        if c in ';{}':
+            yield (start or line), words, c
+            words, start, i = [], 0, i + 1
+            continue
+        if not words: start = line
+        quote = c if c in '"\'' else ''
+        if quote: i += 1
+        out = ''
+        while True:
+            if i >= n: raise ValueError(f'第 {line} 行附近：字詞或引號沒有結束')
+            c = text[i]
+            if c == '\\' and i + 1 < n:
+                out += text[i + 1] if text[i + 1] in '"\'\\' else text[i:i + 2]
+                i += 2; continue
+            if quote and c == quote: i += 1; break
+            if not quote and (c.isspace() or c == ';' or (c == '{' and not out.endswith('$'))): break
+            if c == '\n': line += 1
+            out += c; i += 1
+        words.append(out)
+    if words: raise ValueError('檔尾的指令沒有結束')
+
+paths = [w[2] for _, w, e in statements(open(legacy, encoding='utf-8').read()) if e == '{' and w[:2] == ['location', '=']]
 if not paths:
     print('舊網址清單裡沒有任何 location =（清單壞了？）'); sys.exit(1)
-bad = 0
-for f in sys.argv[2:]:
-    for n, l in enumerate(open(f, encoding='utf-8', errors='replace'), 1):
-        m = re.match(r'\s*location\s+(~\*?)\s*(?:"([^"]+)"|(\S+))\s*\{', l)
-        if not m:
+bad, seen = 0, set()
+
+def scan(f):
+    global bad
+    real = os.path.realpath(f)
+    if real in seen: return
+    seen.add(real)
+    try:
+        stmts = list(statements(open(f, encoding='utf-8', errors='replace').read()))
+    except (OSError, ValueError) as e:
+        print(f'{f}: 讀不到或讀不懂（保守當成衝突）：{e}'); bad += 1; return
+    for n, w, end in stmts:
+        if end == ';' and w[:1] == ['include'] and len(w) == 2:
+            pat = w[1] if w[1].startswith('/') else root + '/' + w[1]
+            hits = sorted(glob.glob(pat))
+            if not hits and not re.search(r'[*?\[]', pat):
+                print(f'{f}:{n}: include 的檔不存在（保守當成衝突）：{pat}'); bad += 1
+            for g in hits:
+                if os.path.isfile(g) and not g.startswith(managed): scan(g)
             continue
-        pat = m.group(2) if m.group(2) is not None else m.group(3)
-        pat_py = re.sub(r'\(\?<(?![=!])', '(?P<', pat)      # PCRE 具名群組 (?<x>…) → Python 寫法
-        try:
-            rx = re.compile(pat_py, re.I if m.group(1) == '~*' else 0)
-        except re.error as e:
-            print(f'{f}:{n}: 無法解析這條 regex（保守當成衝突）：{pat[:100]}'); bad += 1; continue
+        if end != '{' or w[:1] != ['location'] or len(w) < 2: continue
+        mod, pat = '', w[1]
+        m = re.match(r'(~\*|~|\^~|=)(.*)$', pat, re.S)
+        if m:
+            mod, pat = m.group(1), m.group(2) or (w[2] if len(w) > 2 else '')
+        if mod == '=' or pat.startswith('@') or (mod == '' and pat == '/'): continue
+        if mod in ('~', '~*'):
+            try:
+                rx = re.compile(re.sub(r'\(\?<(?![=!])', '(?P<', pat), re.I if mod == '~*' else 0)  # PCRE (?<x>…) → Python 寫法
+            except re.error:
+                print(f'{f}:{n}: 無法解析這條 regex（保守當成衝突）：{pat[:100]}'); bad += 1; continue
+            hit, kind = rx.search, 'regex'
+        else:
+            hit, kind = (lambda p, pre=pat: p.startswith(pre)), '前綴'
         for p in paths:
-            if rx.search(p):
-                print(f'{f}:{n}: {p} 目前由這條 regex location 處理：{l.strip()[:140]}'); bad += 1
+            if hit(p):
+                print(f'{f}:{n}: {p} 目前由這條 {kind} location 處理：{" ".join(w)[:140]}'); bad += 1
+
+scan(site)
+print(f'共讀 {len(seen)} 個設定檔，衝突 {bad}')
 sys.exit(1 if bad else 0)
 PY
   then
     sed 's/^/   /' "$TMPD/legacy_conflict" >&2
-    die "第二段的舊路徑會蓋過上面這些既有 regex location（可能是止血或下架規則）；先把該條規則改 hold（docs/redirects.tsv）或拆掉止血，再跑 nginx-live"
+    die "第二段的舊路徑會蓋過上面這些既有 location（可能是止血或下架規則）；先把該條規則改 hold（docs/redirects.tsv）或拆掉止血，再跑 nginx-live"
   fi
 }
 

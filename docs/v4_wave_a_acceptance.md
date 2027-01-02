@@ -75,7 +75,7 @@
 
 ## 四、模擬結果（bruno-lab，2026-12-26 20:11～20:13，第 5 輪 62 項全過）
 
-`tests/deploy_sim/run_sim.sh`：用**同一支**部署腳本、`--env-file` 指到模擬環境（`/opt/tbv4sim`、127.0.0.1:8094、獨立 php-fpm master、site 檔照 vm05 結構：server 層 regex location 在 server_name 前、靜態檔 regex＋`try_files @tomcat`、`location /` 在最後），跑完自動拆除。不碰 8093、tb-v4、tb-v4-next、系統 php8.5-fpm。
+`tests/deploy_sim/run_sim.sh`：用**同一支**部署腳本、`--env-file` 指到模擬環境（`/opt/tbv4sim`、127.0.0.1:8096、獨立 php-fpm master、site 檔照 vm05 結構：server 層 regex location 在 server_name 前、靜態檔 regex＋`try_files @tomcat`、`location /` 在最後），跑完自動拆除。不碰 8093、tb-v4、tb-v4-next、系統 php8.5-fpm。
 
 涵蓋：code／fpm／nginx-pre／nginx-live 各跑兩次（第二次無變更、受管檔案指紋不變）；第一段 53 組舊網址全部等同舊站直連；第二段完整整合測試 2,278 項（legacy_cases＋sample_cases，`NO_V4=1`）；本清單腳本 pre／live／none 三段；**真的讓 nginx -t 失敗**（proxy_pass 多一個參數）→ 自動還原、受管檔案回到改前、線上仍是第二段；換版 A→B→previous→B；release 內容被改會被擋；回滾 `--to pre`、`--to none` 各兩次，site 檔與部署前**逐位元組相同**、snippets 與 pool 全清、socket 消失；回滾後可從乾淨狀態重新部署。紀錄：`~/agent-work/hostops/tbv4_deploy_sim_20261226.txt`（本機）。
 
