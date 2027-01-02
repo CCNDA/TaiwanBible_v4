@@ -1,5 +1,5 @@
 <?php
-// 自動產生，不要手改：來源 docs/redirects.tsv（sha256 前 12 碼 5f4942d03fea），產生器 tools/gen_redirects.php
+// 自動產生，不要手改：來源 docs/redirects.tsv（sha256 前 12 碼 0e5478df6c09），產生器 tools/gen_redirects.php
 declare(strict_types=1);
 
 return array (
@@ -66,27 +66,6 @@ return array (
   ),
   3 => 
   array (
-    'id' => 'verse-tool',
-    'wave' => 'A',
-    'paths' => 
-    array (
-      0 => '/m/bible/bibleVerseTool.jsp',
-    ),
-    'require' => 
-    array (
-      'action' => 'submit',
-      'Book' => NULL,
-      'Chapter' => NULL,
-      'Verse' => NULL,
-    ),
-    'allow' => 
-    array (
-    ),
-    'resolver' => 'verse_bcv_num',
-    'target' => '/verse/{book}/{chapter}/{verse}',
-  ),
-  4 => 
-  array (
     'id' => 'daily-id',
     'wave' => 'A',
     'paths' => 
@@ -105,7 +84,7 @@ return array (
     'resolver' => 'verse_id_daily',
     'target' => '/verse/{book}/{chapter}/{verse}',
   ),
-  5 => 
+  4 => 
   array (
     'id' => 'daily-date',
     'wave' => 'A',
@@ -124,7 +103,7 @@ return array (
     'resolver' => 'daily_date',
     'target' => '/daily/{date}',
   ),
-  6 => 
+  5 => 
   array (
     'id' => 'daily-today',
     'wave' => 'A',

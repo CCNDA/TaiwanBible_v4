@@ -76,10 +76,10 @@ for ($i = 0; $i < 30; $i++) {
     $emit("/web/bibleenglish/chineseVerse.jsp?Book=$code&Chapter=$ch&Verse=" . ($lastVerse["$code/$ch"] + 1), 'old', 'edge 經節不存在');
 }
 
-// 3. 手機版選經文 bibleVerseTool
+// 3. 手機版選經文 bibleVerseTool（r2 起 verse-tool 是 hold：正式站 SQL 注入止血中，整頁留舊站；止血拆除改回 on 時這裡改回 301）
 for ($i = 0; $i < $N; $i++) {
     [$id, $b, $c, $v] = $randVerse();
-    $emit('/m/bible/bibleVerseTool.jsp?action=submit&Book=' . ($noOf[$b] + 1) . "&Chapter=$c&Verse=$v", "301 /verse/$b/$c/$v", 'sample bibleVerseTool');
+    $emit('/m/bible/bibleVerseTool.jsp?action=submit&Book=' . ($noOf[$b] + 1) . "&Chapter=$c&Verse=$v", "old", 'sample bibleVerseTool（r2：verse-tool hold）');
 }
 
 // 4. 每日經文 dailyverse：ID（>1）、date
