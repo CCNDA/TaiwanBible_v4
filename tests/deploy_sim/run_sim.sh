@@ -174,6 +174,13 @@ grep -vF 'tbv4sim-conflict-test' $SITE > $SIM/run/site.c && cat $SIM/run/site.c 
 chk "衝突注入：site 檔拿掉測試行後與注入前逐位元組相同" [ "$SITE_BEFORE" = "$(sha256sum < $SITE)" ]
 chk "衝突注入：受管檔案沒被動（指紋相同）" [ "$S1" = "$(snap)" ]
 chk "衝突注入後線上仍是第二段（readChapter 301）" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 301 ]
+# ── 4c. r3：PHP 停掉時舊網址退回舊站（不是 502），新目錄照樣 502（告警看得到）──────
+$SIM/fpmctl.sh stop
+chk "PHP 停掉：readChapter 200（退回舊站）" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
+chk "PHP 停掉：HEAD readChapter 200" [ "$(code_of -I "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 200 ]
+chk "PHP 停掉：/chapter/JHN/3 502" [ "$(code_of "$BASE/chapter/JHN/3")" = 502 ]
+$SIM/fpmctl.sh reload; sleep 1
+chk "PHP 恢復：readChapter 301" [ "$(code_of "$BASE/web/bible/readChapter.jsp?Book=43&Chapter=3")" = 301 ]
 # ── 5. nginx -t 失敗自動還原（真的讓 nginx -t 失敗：proxy_pass 多一個參數）──────
 cp $SIM/env.sh $SIM/env_bad.sh; echo 'OLD_UPSTREAM="http://127.0.0.1:8080 bogus"' >> $SIM/env_bad.sh
 S1=$(snap)
