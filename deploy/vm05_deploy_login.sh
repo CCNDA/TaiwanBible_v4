@@ -14,8 +14,12 @@
 #   off-nginx                   拿掉 include 行與兩個 snippet（/auth/* 回到舊站，與上線前相同）
 #   off-oldsite                 移走 $JSP（留在備份目錄，不刪）
 #   off-keys                    移走兩份金鑰（留在備份目錄）→ v4 回「會員登入暫時停用」、舊站不簽
+#   off-sessions                刪掉 $TB_AUTH_VAR/sessions 裡全部 v4 session 檔（已登入的人全部變訪客）＋超過 300 秒的 nonce 檔
+#   rollback-check --rel <sha12>  唯讀：確認 releases/<sha12> 是可回退的 A 波版（不含 auth.php、r2 以後），不符就停
 #   status                      印目前狀態（金鑰只印有無、權限、格式、是否相同，不印內容）
 # 共通選項：--env-file <檔>（覆寫下面的預設值，bruno-lab 模擬用）、--dry-run
+# 結束碼：0 成功／1 一般錯誤（沒改或已自動還原）／3 reload 失敗、已回復改前檔案且實際路由與改前相同（停，不要做下一步）
+#         4 無法確認已回復 → 人工接手（不要重跑其他步驟、不要做 S7）
 set -euo pipefail
 umask 022
 
@@ -41,16 +45,21 @@ TB_ENV_VALUE=prod
 NGINX_TEST_CMD="nginx -t"
 NGINX_RELOAD_CMD="systemctl reload nginx"
 NGINX_DUMP_CMD="nginx -T"
+# 實際路由回讀：在本機打自己的 nginx（不經 Cloudflare）。路徑只用 GET 無副作用的（/auth/login 上線前是舊站 404、/ 是舊站首頁）
+PROBE_BASE=https://taiwanbible.com
+PROBE_CURL="curl -sk --max-time 15 --resolve taiwanbible.com:443:127.0.0.1"
+PROBE_PATHS="/auth/login /auth/other /chapter/JHN/3 /"
 BACKUP_ROOT=/root/bruno_backups/tbv4_login
 TICKET=1221671980614421
 
 ACTION=${1:-}; [ $# -gt 0 ] && shift
-SRC=""; SRC_SHA=""; DRY=0; ENV_FILE=""
+SRC=""; SRC_SHA=""; DRY=0; ENV_FILE=""; REL=""
 while [ $# -gt 0 ]; do
   case $1 in
     --src) SRC=$2; shift 2 ;;
     --sha256) SRC_SHA=$2; shift 2 ;;
     --env-file) ENV_FILE=$2; shift 2 ;;
+    --rel) REL=$2; shift 2 ;;
     --dry-run) DRY=1; shift ;;
     *) echo "不認得的參數：$1" >&2; exit 2 ;;
   esac
@@ -69,6 +78,7 @@ F_AUTHLOC=$SNIPPET_DIR/${P}_auth_locations.conf
 MARK="# ${P}-auth managed by vm05_deploy_login.sh（票 $TICKET）"
 INCLUDE_LINE="    include $F_AUTHLOC;  $MARK"
 TEMPLATE=$(cd "$(dirname "$0")" && pwd)/nginx/prod/tbv4_auth.conf.DRAFT
+PENDING_NAME=.nginx_pending   # 改了 nginx 檔、reload 還沒確認完成時存在（內容＝那一步的備份目錄）
 
 die() { echo "❌ $*" >&2; exit 1; }
 say() { echo "▸ $*"; }
@@ -79,6 +89,7 @@ mkdir -p "$BACKUP_ROOT"; chmod 700 "$BACKUP_ROOT"
 exec 9>"$BACKUP_ROOT/.lock"
 flock -n 9 || die "另一個部署正在跑（$BACKUP_ROOT/.lock）"
 LOG=$BACKUP_ROOT/deploy.log
+PENDING=$BACKUP_ROOT/$PENDING_NAME
 logline() { printf '%s\t%s\t%s\n' "$(date '+%F %T%z')" "$ACTION" "$*" >> "$LOG"; }
 TMPD=$(mktemp -d); trap 'rm -rf "$TMPD"' EXIT
 
@@ -196,13 +207,53 @@ do_off_oldsite() {
 }
 
 # ── nginx ───────────────────────────────────────────────────────────
+# 實際路由指紋（狀態碼＋轉址目標；state 亂數正規化）與受管檔案指紋，reload 失敗時拿來比「改前」
+probe() {
+  local p
+  for p in $PROBE_PATHS; do
+    printf '%s %s\n' "$p" "$($PROBE_CURL -o /dev/null -w '%{http_code} %{redirect_url}' "$PROBE_BASE$p" 2>/dev/null || true)"
+  done | sed -E 's#(st=)[0-9a-f]{32}#\1<st>#'
+}
+files_sha() { local f; for f in "$NGINX_SITE" "$F_AUTH" "$F_AUTHLOC"; do if [ -e "$f" ]; then echo "$f $(sha256sum < "$f" | cut -c1-16)"; else echo "$f absent"; fi; done; }
+FORCED=0
+pre_snapshot() { # 改任何檔之前呼叫：記改前檔案 SHA 與實際路由；上次 reload 沒確認完成就強制重做
+  files_sha > "$TMPD/sha.before"; probe > "$TMPD/probe.before"
+  if [ -e "$PENDING" ]; then
+    FORCED=1
+    echo "⚠️ 上一次 nginx 變更的 reload 沒有確認完成（$(cat "$PENDING")）：檔案與線上可能不一致，這次不論檔案是否相同都會重新 reload 並回讀" >&2
+  fi
+}
+manual() {
+  echo "🆘 人工接手：$1" >&2
+  echo "   檔案 改前 → 現在：" >&2; diff <(cat "$TMPD/sha.before") <(files_sha) | sed 's/^/   /' >&2 || true
+  echo "   路由 改前 → 現在：" >&2; diff "$TMPD/probe.before" <(probe) | sed 's/^/   /' >&2 && echo "   （路由相同）" >&2 || true
+  echo "   待確認標記留在 $PENDING；不要重跑本腳本其他步驟、不要做 S7。備份 $BK（MANIFEST 逐檔列出）" >&2
+  logline "人工接手：$1（備份 $BK）"
+  exit 4
+}
+reload_failed() { # nginx -t 過但 reload 回非零：回復備份 → 重驗設定 → 讓線上回到改前 → 比對改前 SHA 與實際路由
+  local rc=$1 rc2=0
+  echo "❌ nginx -t 通過，但 reload 回 $rc：" >&2; sed 's/^/   /' "$TMPD/rl.err" >&2
+  logline "reload FAIL rc=$rc（備份 $BK）"
+  [ $FORCED = 1 ] && manual "上一次沒確認完成的變更重新 reload 仍失敗（本次沒有可回復的改前檔案）"
+  bk_restore
+  files_sha > "$TMPD/sha.after"
+  cmp -s "$TMPD/sha.before" "$TMPD/sha.after" || manual "回復後檔案 SHA 與改前不同"
+  $NGINX_TEST_CMD 2>/dev/null || manual "回復後 nginx -t 失敗"
+  $NGINX_RELOAD_CMD 2>/dev/null || rc2=$?   # 若剛才那次 reload 其實已生效，這次讓線上回到改前設定
+  sleep 3
+  probe > "$TMPD/probe.after"
+  echo "   改前／回復後檔案 SHA：相同" >&2; sed 's/^/     /' "$TMPD/sha.after" >&2
+  echo "   回復後實際路由（第二次 reload rc=$rc2）：" >&2; sed 's/^/     /' "$TMPD/probe.after" >&2
+  cmp -s "$TMPD/probe.before" "$TMPD/probe.after" || manual "回復後實際路由與改前不同"
+  rm -f "$PENDING"
+  logline "reload FAIL → 已回復，SHA 與路由同改前（備份 $BK）"
+  echo "⛔ reload 失敗（rc=$rc），已回復改前檔案（SHA 相同）、實際路由與改前相同。停在這一步：不要做下一步（S7），先查 reload 為什麼失敗（systemctl status nginx、error.log）" >&2
+  exit 3
+}
 nginx_apply() {
   if [ $DRY = 1 ]; then say "(dry-run) 不跑 nginx -t／reload"; return 0; fi
-  if $NGINX_TEST_CMD 2>"$TMPD/nt.err"; then
-    $NGINX_RELOAD_CMD
-    sleep 3   # reload 非同步：舊 worker 處理完手上的連線才換
-    say "nginx -t 通過，已 reload"; logline "nginx reload ok（備份 $BK）"
-  else
+  if ! $NGINX_TEST_CMD 2>"$TMPD/nt.err"; then
     sed 's/^/   /' "$TMPD/nt.err" >&2
     bk_restore
     if $NGINX_TEST_CMD 2>/dev/null; then say "還原後 nginx -t 通過（沒有 reload，線上設定未變）"
@@ -210,6 +261,14 @@ nginx_apply() {
     logline "nginx -t FAIL → 已還原（備份 $BK）"
     die "nginx -t 失敗，已自動還原"
   fi
+  printf '%s\t%s\n' "$BK" "$ACTION" > "$PENDING"
+  local rc=0
+  $NGINX_RELOAD_CMD 2>"$TMPD/rl.err" || rc=$?
+  [ $rc = 0 ] || reload_failed $rc
+  sleep 3   # reload 非同步：舊 worker 處理完手上的連線才換
+  rm -f "$PENDING"
+  say "nginx -t 通過，已 reload"; logline "nginx reload ok（備份 $BK）"
+  say "實際路由（改後）："; probe | sed 's/^/   /'
 }
 write_if_diff() { # 0＝有改、1＝相同
   local dst=$1 src=$2
@@ -316,7 +375,8 @@ do_nginx() {
   [ -f "$CUR/v4/auth.php" ] || echo "ℹ️ $CUR/v4/auth.php 還不在（current 還是 A 波版本）：/auth/* 會先回 404，直到 code 換到含登入的版本"
   build_nginx_files
   bk_begin nginx
-  local c=0
+  pre_snapshot
+  local c=$FORCED
   write_if_diff "$F_AUTH" "$TMPD/auth" && c=1
   write_if_diff "$F_AUTHLOC" "$TMPD/authloc" && c=1
   if ! site_has_include; then
@@ -338,7 +398,8 @@ do_nginx() {
 
 do_off_nginx() {
   bk_begin off-nginx
-  local c=0
+  pre_snapshot
+  local c=$FORCED
   if site_has_include; then
     if [ $DRY = 1 ]; then say "(dry-run) 會從 $NGINX_SITE 拿掉 include"; c=1
     else bk "$NGINX_SITE"; grep -vF "$MARK" "$NGINX_SITE" > "$TMPD/site.new" || true; cat "$TMPD/site.new" > "$NGINX_SITE"; c=1; fi
@@ -352,6 +413,31 @@ do_off_nginx() {
   say "登入段已拿掉，/auth/* 回到舊站（備份 $BK）"
 }
 
+# ── session／回退前檢查 ─────────────────────────────────────────────
+do_off_sessions() { # 已登入的 v4 session 全部失效（下次開頁就是訪客）；nonce 只清超過 300 秒的（新的要留著擋重放）
+  [ -d "$SESS_DIR" ] || { say "$SESS_DIR 不在，沒有變更"; return 0; }
+  local n o
+  n=$(find "$SESS_DIR" -maxdepth 1 -type f -name 'sess_*' | wc -l)
+  o=$( [ -d "$NONCE_DIR" ] && find "$NONCE_DIR" -maxdepth 1 -type f -mmin +5 | wc -l || echo 0)
+  if [ $DRY = 1 ]; then say "(dry-run) 會刪 $n 個 session 檔、$o 個舊 nonce 檔"; return 0; fi
+  find "$SESS_DIR" -maxdepth 1 -type f -name 'sess_*' -delete
+  [ -d "$NONCE_DIR" ] && find "$NONCE_DIR" -maxdepth 1 -type f -mmin +5 -delete
+  say "已刪 $n 個 session 檔、$o 個超過 5 分鐘的 nonce 檔；現在 session 檔 $(find "$SESS_DIR" -maxdepth 1 -type f -name 'sess_*' | wc -l) 個"
+  logline "off-sessions 刪 $n 個 session、$o 個舊 nonce"
+}
+do_rollback_check() { # 唯讀：回退目標必須是不含登入的 A 波版（r2 以後），否則「切回去」仍有登入鈕
+  [ -n "$REL" ] || die "要給 --rel <sha12>（上線前 current 的版本）"
+  local d=$TB_ROOT/releases/$REL bad=0
+  chk() { if eval "$2"; then echo "✅ $1"; else echo "❌ $1"; bad=1; fi; }
+  chk "releases/$REL 存在且有 v4/front.php" "[ -f '$d/v4/front.php' ]"
+  chk "releases/$REL 不含 v4/auth.php（沒有登入）" "[ ! -e '$d/v4/auth.php' ]"
+  chk "releases/$REL 的 .tbv4_commit 開頭是 $REL" "[ \"\$(head -c ${#REL} '$d/.tbv4_commit' 2>/dev/null)\" = '$REL' ]"
+  chk "releases/$REL 是 A 波 r2 以後（部署腳本有 legacy_conflicts）" "grep -q legacy_conflicts '$d/deploy/vm05_deploy_wave_a.sh'"
+  chk "releases/$REL 的 verse-tool 是 hold" "grep -qP '^verse-tool\\t[^\\t]*\\thold\\t' '$d/docs/redirects.tsv'"
+  [ $bad = 0 ] || die "回退目標 $REL 不合格：先用 vm05_deploy_wave_a.sh code 放好 A 波 r3（不含 auth.php）再來，缺就停"
+  say "回退目標 $REL 合格（A 波、無登入）"
+}
+
 # ── 檢查與狀態 ──────────────────────────────────────────────────────
 do_status() {
   echo "current：$(readlink "$CUR" 2>/dev/null || echo 無)；含 auth.php：$([ -f "$CUR/v4/auth.php" ] && echo 是 || echo 否)"
@@ -359,6 +445,7 @@ do_status() {
   echo "金鑰：$(keys_state)（舊站 $(key_desc "$KEY_OLD")；v4 $(key_desc "$KEY_V4")；與愛諾園$( [ -f "$KEY_V4" ] && [ -f "$LOVEUNO_KEY" ] && cmp -s "$KEY_V4" "$LOVEUNO_KEY" && echo 相同❌ || echo 不同)）"
   local d; for d in "$TB_AUTH_VAR" "$NONCE_DIR" "$SESS_DIR"; do echo "目錄 $d：$( [ -e "$d" ] && stat -c '%U:%G %a' "$d" || echo 無)"; done
   echo "舊站 $JSP：$( [ -f "$JSP" ] && echo "$(stat -c '%U:%G %a' "$JSP") sha256 $(sha256sum "$JSP" | cut -c1-12)" || echo 無)"
+  echo "session 檔：$( [ -d "$SESS_DIR" ] && find "$SESS_DIR" -maxdepth 1 -type f -name 'sess_*' | wc -l || echo 無) 個；nonce 檔：$( [ -d "$NONCE_DIR" ] && find "$NONCE_DIR" -maxdepth 1 -type f | wc -l || echo 無) 個；reload 待確認標記：$( [ -e "$PENDING" ] && echo "有（$(cat "$PENDING")）" || echo 無)"
   echo "nginx：site include $(site_has_include && echo 有 || echo 無)；$F_AUTH $([ -f "$F_AUTH" ] && echo 有 || echo 無)；$F_AUTHLOC $([ -f "$F_AUTHLOC" ] && echo 有 || echo 無)；A 波 include 行 $(grep -cF "$WAVE_MARK" "$NGINX_SITE" 2>/dev/null || echo 0) 次"
 }
 
@@ -375,6 +462,7 @@ do_preflight() {
   chk "舊站 web 目錄 $(dirname "$JSP") 存在" "[ -d '$(dirname "$JSP")' ]"
   chk "金鑰狀態是 none 或 pair（不是只有一份）" "case \$(keys_state) in none|pair) true;; *) false;; esac"
   chk "nginx -t 現在就通過" "$NGINX_TEST_CMD 2>/dev/null"
+  chk "沒有上次留下的 reload 待確認標記（$PENDING）" "[ ! -e '$PENDING' ]"
   echo "── 目前狀態"; do_status
   [ $bad = 0 ] || die "preflight 有 ❌，不要往下做"
   say "preflight 全過"
@@ -389,6 +477,8 @@ case $ACTION in
   off-nginx) do_off_nginx ;;
   off-oldsite) do_off_oldsite ;;
   off-keys) do_off_keys ;;
+  off-sessions) do_off_sessions ;;
+  rollback-check) do_rollback_check ;;
   status) do_status ;;
   *) die "不認得的動作：$ACTION" ;;
 esac
