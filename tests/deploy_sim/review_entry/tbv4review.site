@@ -1,0 +1,20 @@
+# bruno-lab 隔離測試入口：v4 登入（v4-login-deploy）給大沈桌機／手機實測。小布 2027-01-03，票 1221671980614421。
+# 只聽內網 192.168.194.22:8097；/ 轉測試站舊站 Tomcat（同 taiwanbible.ps194.net 那份程式與測試資料庫），不碰 8093／80。
+# 拆除：sudo bash /opt/tbv4review/review_entry.sh down
+server {
+    listen 192.168.194.22:8097;
+    server_name tbv4review.local;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_buffer_size 16k;
+        proxy_buffers 8 16k;
+        proxy_set_header Host taiwanbible.ps194.net;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto http;       # 這個入口是 http：舊站的 JSESSIONID 不能帶 Secure，否則瀏覽器不送回
+        proxy_redirect http://taiwanbible.ps194.net/ /;  # 舊站用 Host 組絕對網址轉址，改回本入口
+        proxy_redirect https://taiwanbible.ps194.net/ /;
+        proxy_cookie_flags ~ nosecure;                  # 舊站 Tomcat 一律發 Secure cookie；http 入口的瀏覽器會拒收，這裡拿掉（只影響本入口）
+    }
+}
