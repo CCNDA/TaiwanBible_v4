@@ -1,0 +1,8 @@
+# 【範本】vm05：deploy/vm05_deploy_login.sh nginx 步驟換好路徑後放 /etc/nginx/snippets/tbv4_auth.conf。v4 會員登入三個網址共用（票 1221671980614421）。
+include fastcgi_params;
+fastcgi_param SCRIPT_FILENAME /var/www/tb-v4/current/v4/auth.php;
+fastcgi_param SCRIPT_NAME /auth.php;
+fastcgi_param TB_ENV prod;
+fastcgi_pass unix:/run/php/php8.3-fpm-tbv4.sock;   # v4 專用 pool（vm05_deploy_wave_a.sh fpm 建）
+fastcgi_read_timeout 15s;
+fastcgi_hide_header X-Powered-By;

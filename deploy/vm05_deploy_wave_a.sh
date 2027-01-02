@@ -24,6 +24,8 @@ PHP_VER=8.3
 FPM_POOL_FILE=/etc/php/8.3/fpm/pool.d/tbv4.conf
 FPM_SOCK=/run/php/php8.3-fpm-tbv4.sock
 FPM_USER=www-data
+TB_AUTH_ETC=/etc/taiwanbible-v4          # v4 登入金鑰目錄（vm05_deploy_login.sh keys 建）
+TB_AUTH_VAR=/var/lib/tbv4               # nonce 與 session 目錄（vm05_deploy_login.sh dirs 建）
 FPM_TEST_CMD="php-fpm8.3 -t"
 FPM_RELOAD_CMD="systemctl reload php8.3-fpm"
 NGINX_SITE=/etc/nginx/sites-enabled/taiwanbible.com
@@ -277,7 +279,13 @@ php_admin_flag[display_errors] = off
 php_admin_flag[log_errors] = on
 php_admin_value[memory_limit] = 64M
 php_admin_value[max_execution_time] = 10
-php_admin_value[open_basedir] = $TB_ROOT/:/tmp/
+; 會員登入（票 1221671980614421）：auth.php 要讀 $TB_AUTH_ETC/tbv4_tbt.key、寫 $TB_AUTH_VAR/tbt_nonce；session 放 $TB_AUTH_VAR/sessions
+; （open_basedir 也管 session 檔；Ubuntu 的 sessionclean 只清 /var/lib/php/sessions，所以這個目錄由 PHP 自己的 gc 清）
+php_admin_value[open_basedir] = $TB_ROOT/:/tmp/:$TB_AUTH_ETC/:$TB_AUTH_VAR/
+php_admin_value[session.save_path] = $TB_AUTH_VAR/sessions
+php_admin_value[session.gc_maxlifetime] = 3600
+php_admin_value[session.gc_probability] = 1
+php_admin_value[session.gc_divisor] = 100
 php_admin_value[disable_functions] = exec,passthru,shell_exec,system,proc_open,popen,pcntl_exec
 php_admin_flag[allow_url_fopen] = off
 EOF
