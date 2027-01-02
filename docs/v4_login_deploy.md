@@ -2,8 +2,9 @@
 
 - 票：1221671980614421（母票 1221672383170955）。作者：小布 工作線 2027-01-02。狀態：**送兩審中，正式站未動**
 - 審過的程式：v4-login-yi `9fe490d`（大沈 12/30 通過、小雙 1/2 通過、小薇 12/30 測試站 r3 通過）
-- 本次要上的版本：分支 `v4-login-deploy` **`fd25236`**＝9fe490d＋上線工具三處（下面第一節②③），v4 程式本身與 9fe490d 相同
-  - `git archive` tar：`tbv4-fd25236276b7.tar.gz`，sha256 `8a11997708da53485d5414dde8af19c310ecadf078f1d5231aac3ea384b60f53`
+- 本次要上的版本：分支 `v4-login-deploy` **`51959b8`**＝9fe490d＋上線工具（第一節②③④）＋併入 A 波 `legacy-redirects-a-r2@2a227df`（第一節⑥）＋/auth 衝突檢查；v4 登入程式（auth.php、inc/auth.php、v4sso.jsp）與 9fe490d 相同
+  - `git archive` tar：`tbv4-51959b8f0719.tar.gz`，sha256 `1c58527f0e7e17c45baf33e66988c19023827b11f8c616671bc5fa035e141d5e`
+  - 🔴 相依：**A 波要用 r2（2a227df 或之後）先上，或與本文件同批上**；A 波若照 03ee563 上線，S7 之前要先換成 r2（第一節⑥）
   - 舊站新檔 `deploy/oldsite/web/v4sso.jsp`，sha256 `260972b38250938eb7644bee6c716e45a9d269fcc95055a2da25ced84217bb26`（與測試站現行檔相同）
 - 流程與設計：`docs/v4_login_sso.md`；A 波部署：`docs/v4_wave_a_acceptance.md`、`deploy/vm05_deploy_wave_a.sh`
 
@@ -20,6 +21,11 @@
 
 ④ 新寫 `deploy/vm05_deploy_login.sh`（333 行，寫法照 A 波腳本）：`preflight／keys／dirs／oldsite／nginx／off-nginx／off-oldsite／off-keys／status`。每步先比對現況、相同就不動不 reload；改檔前備份到 `/root/bruno_backups/tbv4_login/<時間>-<動作>-<pid>/`；nginx 一律 `nginx -t` 通過才 reload、失敗自動還原；金鑰只檢查格式與是否相同，**任何輸出都不印金鑰內容**。
 
+⑥ **併入 A 波 r2（2a227df）＋兩個衝突檢查**。A 波 03ee563 的 `location = /m/bible/bibleVerseTool.jsp` 會蓋過正式站 `snippets/tb-sqlinc-1230.conf` 的 regex 503 止血（12/30 SQL 注入，熊哥 sqlinc:1230:block），r2 把 verse-tool 改 hold，並在 `vm05_deploy_wave_a.sh` nginx-live 前跑 `legacy_conflicts()`。本分支原從 03ee563 長出，S7 換 current 後再跑 nginx-live 會把 verse-tool 帶回來、而且沒有檢查 ⇒ 已 merge 2a227df（無衝突，6e00f05）。
+　同一個道理也套到登入：`vm05_deploy_login.sh nginx` 前新增 `auth_conflicts`——把 `/auth/login|callback|logout` 拿去比 site 檔與遞迴 include 的每個 location（regex 用 search、`=` 全等、`^~` 與長度 > 1 的前綴用前綴比對；`location /` 不算），命中就停、什麼都不寫。
+　證據：vm05 真實設定唯讀跑一次＝35 個檔 0 筆命中；反證＝假 site 檔注入 regex `^/(auth|member)/`、`^~ /`、`= /auth/login`、`/au` 四種全部擋下（rc=1），只有 `location /` 與擋副檔名 regex 的對照組 rc=0（`test_auth_conflicts.txt`）。
+　⚠️ A 波另有 r3（`d10a1c8`：衝突檢查認得單引號／巢狀 include、PHP 掛掉退回舊站）**沒有併**，因為交辦只指定 2a227df；r3 審過後要再併一次、重打 tar。
+
 ⑤ 上線不碰：SSO／authToken／loginapi 的金鑰與設定、愛諾園 `loveuno_tbt.key`、舊站既有 JSP、資料庫（www-data 權限不變，v4 不讀 Member）。舊站只**新增**一支 `web/v4sso.jsp`，不改 include，所以不會有 12/8 footer 那種全站重新編譯。
 
 ## 二、誰、什麼時段
@@ -29,7 +35,7 @@
 | 執行 | 小布主工作階段（vm05 維運），照本文件逐步貼指令，每步看回讀結果才做下一步 |
 | 核可 | 兩審（小雙、大沈）通過本文件 → 熊哥按上線時段按鈕 |
 | 時段 | 熊哥選。建議**平日 10:00–11:00**：非夜間、小薇在線可接著做正式站驗收；避開 03:30 DB 備份、05:00 備份拉取。預估 40 分鐘（上線 10 分、自動驗收 5 分、小薇驗收 20 分、收尾 5 分） |
-| 前置 | A 波 code＋fpm＋nginx-pre 已上且驗收通過（另案，熊哥按鈕） |
+| 前置 | A 波 **r2（2a227df 或之後）** code＋fpm＋nginx-pre 已上且驗收通過（另案，熊哥按鈕）；或與本文件同一批上（先跑 A 波文件到 nginx-pre 驗收，再接本文件 S1） |
 | 事前通知 | 前一天寄小秘時段（流量可忽略：tar 約 100 KB） |
 | 驗收 | ①小布外部自動驗收（匿名、第五節 A）②小薇正式站瀏覽器驗收（第五節 B，要正式站帳號） |
 | 還原決定 | 第六節判準任一成立，小布當場還原（可還原的 nginx／檔案動作），事後一句話報熊哥 |
@@ -40,10 +46,10 @@
 ssh vm05
 date '+%F %T'
 # 3-1 版本與檔案
-scp ~/agent-work/lanes/v4deploy_0102/tbv4-fd25236276b7.tar.gz vm05:     # 在本機跑
-sha256sum ~/tbv4-fd25236276b7.tar.gz        # 必須 8a11997708da53485d5414dde8af19c310ecadf078f1d5231aac3ea384b60f53
-rm -rf ~/tbv4-deploy-fd2523 && mkdir ~/tbv4-deploy-fd2523 && tar -xzf ~/tbv4-fd25236276b7.tar.gz -C ~/tbv4-deploy-fd2523
-D=~/tbv4-deploy-fd2523/deploy
+scp ~/agent-work/lanes/v4deploy_0102/tbv4-51959b8f0719.tar.gz vm05:     # 在本機跑
+sha256sum ~/tbv4-51959b8f0719.tar.gz        # 必須 1c58527f0e7e17c45baf33e66988c19023827b11f8c616671bc5fa035e141d5e
+rm -rf ~/tbv4-deploy-51959b && mkdir ~/tbv4-deploy-51959b && tar -xzf ~/tbv4-51959b8f0719.tar.gz -C ~/tbv4-deploy-51959b
+D=~/tbv4-deploy-51959b/deploy
 sha256sum $D/oldsite/web/v4sso.jsp          # 必須 260972b38250938eb7644bee6c716e45a9d269fcc95055a2da25ced84217bb26
 # 3-2 服務與現況
 systemctl is-active nginx tomcat10 mariadb php8.3-fpm            # 四個 active
@@ -52,6 +58,8 @@ sudo sha256sum /etc/nginx/sites-enabled/taiwanbible.com          # 記下來（�
 sudo nginx -T 2>/dev/null | grep "^# configuration file" | grep -c taiwanbible.com   # 1
 sudo bash $D/vm05_deploy_wave_a.sh status                        # A 波：current、pool、nginx-pre 都在
 sudo cat /var/www/tb-v4/current/.tbv4_commit                     # 記下來＝ROLLBACK_REL（取前 12 碼）
+sudo grep -c "legacy_conflicts" /var/www/tb-v4/current/deploy/vm05_deploy_wave_a.sh   # ≥1＝A 波是 r2 以後；0＝還是 03ee563，停：先照 A 波文件換 r2
+sudo grep -P "^verse-tool\t" /var/www/tb-v4/current/docs/redirects.tsv | cut -f3        # hold
 sudo tail -3 /var/www/tb-v4/.release_history
 sudo bash $D/vm05_deploy_login.sh status                         # 金鑰 none、目錄無、v4sso.jsp 無、nginx 登入段無
 ls -l /home2/ubuntu/taiwanbible/ROOT/web/v4sso.jsp 2>&1          # No such file
@@ -63,7 +71,7 @@ curl -s -o /dev/null -w '%{http_code}\n' "https://taiwanbible.com/auth/login"   
 
 ## 四、上線步驟（每步都有回讀）
 
-以下 `D=~/tbv4-deploy-fd2523/deploy`、`L="sudo bash $D/vm05_deploy_login.sh"`、`W="sudo bash $D/vm05_deploy_wave_a.sh"`。
+以下 `D=~/tbv4-deploy-51959b/deploy`、`L="sudo bash $D/vm05_deploy_login.sh"`、`W="sudo bash $D/vm05_deploy_wave_a.sh"`。
 
 **S1 pool 換成含登入設定的版本**（A 波腳本的 fpm，可重複）
 ```bash
@@ -102,20 +110,20 @@ sudo grep -c 'v4sso' /var/log/tomcat10/catalina.$(date +%F).log; sudo tail -3000
 **S6 nginx 三條 /auth/ 網址**（此時 current 還是 A 波版，/auth/* 先回 404，使用者頁面上還沒有登入鈕）
 ```bash
 $L nginx --dry-run
-$L nginx                     # nginx -t 過才 reload；失敗自動還原
+$L nginx                     # 先跑 /auth 衝突檢查（印「/auth 路徑衝突檢查：檢查 N 個檔、0 筆命中」，命中就停、什麼都沒寫）；nginx -t 過才 reload；失敗自動還原
 sudo nginx -T 2>/dev/null | grep -c 'tbv4-auth managed by'     # 1
 curl -s -o /dev/null -w '%{http_code}\n' https://taiwanbible.com/auth/login   # 404（auth.php 還不在 current）
 curl -s -o /dev/null -w '%{http_code}\n' https://taiwanbible.com/chapter/JHN/3  # 200
 ```
 
-**S7 v4 程式換到 fd25236**（這一刻起頁面出現登入鈕）
+**S7 v4 程式換到 51959b8**（這一刻起頁面出現登入鈕）
 ```bash
-$W code --tar ~/tbv4-fd25236276b7.tar.gz --commit fd25236276b78aa9a2bb868430e32222991f509d --sha256 8a11997708da53485d5414dde8af19c310ecadf078f1d5231aac3ea384b60f53
+$W code --tar ~/tbv4-51959b8f0719.tar.gz --commit 51959b8f071996663e8f11eb4f952a8564937c79 --sha256 1c58527f0e7e17c45baf33e66988c19023827b11f8c616671bc5fa035e141d5e
 # php8.3 -l 全過才切換；會印「新版本的 nginx 片段與線上不同，請再跑一次 nginx-pre」（A 波片段註解有改，演練也是），照做：
 $W nginx-pre
 curl -s -o /dev/null -w '%{http_code} %{redirect_url}\n' "https://taiwanbible.com/auth/login?next=/chapter/JHN/3"   # 302 …/web/v4sso.jsp?st=<32 個十六進位>&next=%2Fchapter%2FJHN%2F3
 ```
-S6→S7 之間不要隔超過 5 分鐘。若 A 波上線時用的 release 已經含登入程式（fd25236 或之後），S7 會顯示「已放好」不切換，S6 之後 /auth/login 就直接是 302。
+S6→S7 之間不要隔超過 5 分鐘。若 A 波上線時用的 release 已經含登入程式（51959b8 或之後），S7 會顯示「已放好」不切換，S6 之後 /auth/login 就直接是 302。
 
 **S8 驗收**：第五節 A 全過 → 請小薇做第五節 B。
 
@@ -123,7 +131,7 @@ S6→S7 之間不要隔超過 5 分鐘。若 A 波上線時用的 release 已經
 - 主機操作紀錄一步一列（S1～S7，含備份目錄路徑）；DD-code `.history`。
 - 正式站 nginx 有改：把 `snippets/tbv4_auth.conf`、`tbv4_auth_locations.conf` 與 site 檔補回 TaiwanBible_OLD 的 `deploy/nginx/`（推新分支，主工作階段合併）。
 - 舊站多一支檔：照 12/03 規則版本號加一（`web/include/tbVersion.jsp`，正式站與 bruno-lab 一起改），release notes＋Discord 草稿等小薇正式站驗收通過後推熊哥。
-- 刪 `~/tbv4-fd25236276b7.tar.gz`、`~/tbv4-deploy-fd2523`。
+- 刪 `~/tbv4-51959b8f0719.tar.gz`、`~/tbv4-deploy-51959b`。
 
 ## 五、外部驗收項目
 
@@ -160,7 +168,7 @@ S6→S7 之間不要隔超過 5 分鐘。若 A 波上線時用的 release 已經
 **R0 先判斷現在是哪一版**
 ```bash
 $L status                                       # current、含 auth.php、金鑰、目錄、v4sso.jsp、nginx 登入段
-sudo cat /var/www/tb-v4/current/.tbv4_commit    # fd25236… ＝登入版；ROLLBACK_REL ＝上線前
+sudo cat /var/www/tb-v4/current/.tbv4_commit    # 51959b8… ＝登入版；ROLLBACK_REL ＝上線前（應是 r2 2a227df 以後）
 sudo tail -3 /var/www/tb-v4/.release_history
 sudo nginx -T 2>/dev/null | grep -c 'tbv4-auth managed by'
 ```
@@ -209,6 +217,8 @@ pool 與目錄不用還原：新 pool 設定對 A 波無害，目錄是空的。
 
 原始輸出：`sim/phaseW.txt`、`phaseL.txt`、`phaseL2.txt`、`phaseR.txt`、`teardown.txt`。
 
+**併入 r2 之後（2027-01-02 23:3x）補做**：51959b8 在 bruno-lab 解開跑 `gen_redirects --check`（6 條規則、6 個舊路徑）、單元 93／93、19／19、PHP lint 30 檔 0 失敗、兩支腳本 `bash -n`、verse-tool＝hold、v4sso.jsp sha 不變（`test_unit_merged.txt`）；`auth_conflicts` 對 vm05 真實設定與注入反證（`test_auth_conflicts.txt`）。A 波 r2 本身的模擬 67/67 見 A 波送審包（`~/agent-work/lanes/v4a_0102/`）。
+
 ## 八、沒演練到／已知限制
 
 1. **PHP 8.3 沒實跑**（測試站只有 8.5）：S7 的 code 步驟會用正式站 php8.3 跑 `php -l`，有錯不切換。已 grep 過 v4/ 沒有 8.4 以後的函式與語法。
@@ -218,3 +228,4 @@ pool 與目錄不用還原：新 pool 設定對 A 波無害，目錄是空的。
 5. 正式站舊站的 `dbLoader.jsp`、`authToken.jsp` 與測試站不同（設定值），v4sso.jsp 用到的 `loggedIn`、`rsp`、`username`、`tbCookieLogin` 在正式站都有（只 grep 函式名）；`login.jsp`、`login_check.jsp`、`util.jsp` 兩邊 sha 相同。
 6. 正式站帳號測試需要正式站帳號（第五節 B 的 ⚠️）。
 7. `login_check.jsp` 的 backurl 開放轉址（sqli38）仍在正式站，本流程不依賴它（回跳寫死 /web/v4sso.jsp），是既有問題。
+8. **51959b8（併 r2 後）沒有重跑整套模擬與 e2e**：merge 只改 A 波轉址表、部署腳本 legacy_conflicts、測試，不碰登入檔（`git diff 3718a7b 51959b8 -- v4/auth.php v4/inc/auth.php deploy/oldsite tests/auth_e2e.py` 為空）；上面第七節的登入演練結果沿用 fd25236。
